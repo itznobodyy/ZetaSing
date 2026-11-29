@@ -29,20 +29,6 @@ Su objetivo es ofrecer una experiencia limpia, intuitiva y accesible, permitiend
 
 ⸻
 
-✨ Características
-
-	Característica	Descripción
-📲	ESign	Acceso a la sección de ESign y sus recursos
-✍️	KSign	Catálogo dedicado a KSign
-🌐	DNS	Acceso a perfiles y configuración DNS
-🔐	Certificados	Recursos de certificados para firma manual
-📦	Instalación directa	Enlaces de instalación disponibles
-📖	Guías	Instrucciones y ayuda para el proceso de instalación
-🔎	Navegación sencilla	Encuentra los recursos fácilmente
-📱	Diseño adaptable	Interfaz pensada para dispositivos móviles
-
-⸻
-
 📱 Compatibilidad
 
 <p align="center">
