@@ -136,9 +136,6 @@ Tecnología	Uso
 
 ⸻
 
-<p align="center">
-  <b>✨ Simple. Moderno. ZetaSing.</b>
-</p>
-<p align="center">
-  Hecho con 🖤 por <a href="https://github.com/itznobodyy">Zeta</a>
+ <p align="center">
+  🧟‍♂️ Hecho por <a href="https://github.com/itznobodyy">Zeta/Itznobodyy</a>
 </p>
