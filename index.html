@@ -801,6 +801,7 @@ en:{
  'sign.otaNote':'Open this page on your iOS device to install via OTA.',
  'sign.signedWith':'Signed with ZetaSing','sign.statusOk':'Ready','sign.statusFail':'Failed',
  'sign.errUpload':'Could not host the file. You can still download it.',
+ 'sign.retry':'Retry','sign.errHost':'Could not host the file on any provider. Tap retry on the item.',
  'sign.aboutT':'Where it runs','sign.aboutH':'On your device, not on a server',
  'sign.aboutP':'The engine is zsign compiled to WebAssembly and it runs inside this page. The .p12 and the profile never leave the phone. The only thing that is uploaded is the .ipa once signed, because the iOS installer needs an https address to fetch it: it goes to a temporary host and expires in 72 hours.',
  'sign.close':'Close',
@@ -901,6 +902,7 @@ es:{
  'sign.otaNote':'Abre esta página en tu dispositivo iOS para instalar por OTA.',
  'sign.signedWith':'Firmado con ZetaSing','sign.statusOk':'Listo','sign.statusFail':'Falló',
  'sign.errUpload':'No se pudo alojar el archivo. Aún puedes descargarlo.',
+ 'sign.retry':'Reintentar','sign.errHost':'No se pudo alojar el archivo en ningún proveedor. Toca reintentar en el elemento.',
  'sign.aboutT':'Dónde se firma','sign.aboutH':'En tu dispositivo, no en un servidor',
  'sign.aboutP':'El motor es zsign compilado a WebAssembly y se ejecuta dentro de esta página. El .p12 y el perfil no salen del teléfono. Lo único que se sube es el .ipa ya firmado, porque el instalador de iOS necesita una dirección https de la que descargarlo: va a un alojamiento temporal y caduca en 72 horas.',
  'sign.close':'Cerrar',
@@ -1448,22 +1450,52 @@ async function readMeta(bytes){
 }
 
 /* ---------- alojamiento ---------- */
-async function upload(file){
-  try{
+const HOSTS = [
+  { name:'0x0',       url:'https://0x0.st', field:'file' },
+  { name:'uguu',      url:'https://uguu.se/upload.php', field:'files[]' },
+  { name:'tmpfiles',  url:'https://tmpfiles.org/api/v1/upload', field:'file', json:true },
+  { name:'litterbox', url:'https://litterbox.catbox.moe/resources/internals/api.php', field:'fileToUpload', extra:{ reqtype:'fileupload', time:'72h' } }
+];
+
+function uploadOne(host, file, onPct){
+  return new Promise((resolve, reject) => {
     const fd = new FormData();
-    fd.append('reqtype', 'fileupload');
-    fd.append('time', '72h');
-    fd.append('fileToUpload', file);
-    const r = await fetch('https://litterbox.catbox.moe/resources/internals/api.php', { method:'POST', body: fd });
-    const txt = (await r.text()).trim();
-    if (/^https:\/\//.test(txt)) return txt;
-  }catch(e){}
-  const fd2 = new FormData();
-  fd2.append('file', file);
-  const r2 = await fetch('https://0x0.st', { method:'POST', body: fd2 });
-  const t2 = (await r2.text()).trim();
-  if (/^https:\/\//.test(t2)) return t2;
-  throw new Error('upload');
+    if (host.extra) for (const k in host.extra) fd.append(k, host.extra[k]);
+    fd.append(host.field, file, file.name);
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', host.url);
+    xhr.timeout = 150000;
+    xhr.upload.onprogress = e => { if (e.lengthComputable && onPct) onPct(Math.round(e.loaded / e.total * 100)); };
+    xhr.onload = () => {
+      const txt = (xhr.responseText || '').trim();
+      let u = '';
+      if (host.json){
+        try {
+          const j = JSON.parse(txt);
+          u = (j && j.data && j.data.url) || '';
+          if (u && u.indexOf('tmpfiles.org/') > -1 && u.indexOf('/dl/') === -1) u = u.replace('tmpfiles.org/', 'tmpfiles.org/dl/');
+        } catch(e){}
+      } else {
+        u = txt;
+      }
+      const m = u.match(/https?:\/\/[^\s"'<>]+/);
+      u = m ? m[0] : '';
+      if (xhr.status >= 200 && xhr.status < 300 && /^https?:\/\//.test(u)) resolve(u);
+      else reject(new Error(host.name + ' HTTP ' + xhr.status));
+    };
+    xhr.onerror = () => reject(new Error(host.name + ' red'));
+    xhr.ontimeout = () => reject(new Error(host.name + ' timeout'));
+    xhr.send(fd);
+  });
+}
+
+async function upload(file, onPct){
+  const errs = [];
+  for (const h of HOSTS){
+    try { return await uploadOne(h, file, onPct); }
+    catch(e){ errs.push(e.message); }
+  }
+  throw new Error('host: ' + errs.join(' · '));
 }
 
 function buildManifest(rec){
@@ -1504,14 +1536,32 @@ function renderSigned(){
         ? '<path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/>'
         : '<circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2" stroke-linecap="round"/>'}</svg></span>
       <div class="fn"><b>${esc(r.name)}</b><span>${r.status === 'ready' ? tt('sign.statusOk') : r.status === 'failed' ? tt('sign.statusFail') : tt('sign.working')}</span></div>
-      ${r.status === 'ready' ? '<button class="fx" style="pointer-events:none;border:0;background:none">&rsaquo;</button>' : ''}
+      ${r.status === 'ready' ? '<button class="fx" style="pointer-events:none;border:0;background:none">&rsaquo;</button>' : r.status === 'failed' ? `<button class="fx" data-retry="${r.id}" title="${tt('sign.retry')}">&#8635;</button>` : ''}
     </div>`).join('');
 }
 
 el('signedList').addEventListener('click', e => {
+  const rb = e.target.closest('[data-retry]');
+  if (rb){ retryHost(rb.dataset.retry); return; }
   const row = e.target.closest('[data-open]'); if (!row) return;
   openDetail(row.dataset.open);
 });
+
+async function retryHost(id){
+  const rec = S.signed.find(x => x.id === id);
+  if (!rec || rec.status !== 'failed' || !rec.blob) return;
+  rec.status = 'signing'; rec.err = ''; renderSigned();
+  try{
+    ovl(tt('sign.hosting'));
+    const pct = p => ovl(tt('sign.hosting') + ' ' + p + '%');
+    rec.ipaUrl = await upload(new File([rec.blob], rec.fileName), pct);
+    rec.plistUrl = await upload(new File([buildManifest(rec)], 'manifest.plist', { type:'application/xml' }));
+    rec.status = 'ready'; ovlOff(); renderSigned(); openDetail(rec.id);
+  }catch(err){
+    rec.status = 'failed'; rec.err = err.message;
+    ovl(tt('sign.errHost'), true); renderSigned();
+  }
+}
 
 /* ---------- detalle ---------- */
 function openDetail(id){
@@ -1615,13 +1665,14 @@ el('signGo').addEventListener('click', async () => {
 
         ovl(tt('sign.hosting'));
         await new Promise(res => requestAnimationFrame(() => setTimeout(res, 40)));
-        rec.ipaUrl = await upload(new File([rec.blob], rec.fileName));
+        const pct = p => ovl(tt('sign.hosting') + ' ' + p + '%');
+        rec.ipaUrl = await upload(new File([rec.blob], rec.fileName), pct);
         rec.plistUrl = await upload(new File([buildManifest(rec)], 'manifest.plist', { type: 'application/xml' }));
         rec.status = 'ready';
       }catch(e){
         rec.status = 'failed';
         rec.err = e && e.message ? e.message : String(e);
-        if (rec.err === 'upload') rec.err = tt('sign.errUpload');
+        if (rec.err.indexOf('host:') === 0) rec.err = tt('sign.errHost');
       }
       renderSigned();
     }
