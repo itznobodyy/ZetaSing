@@ -798,14 +798,14 @@ en:{
  'sign.missing':'Missing:','sign.ready':'Everything loaded. Ready to sign.',
  'sign.readyN':'{n} IPA ready to sign',
  'sign.loading':'Loading the signing engine…','sign.working':'Signing…','sign.prep':'Preparing the manifest…',
- 'sign.uploading':'Uploading the signed IPA…',
+ 'sign.uploading':'Uploading the signed IPA',
  'sign.signedApps':'Signed apps','sign.signMore':'Sign more','sign.back':'Back',
  'sign.installApp':'Install app','sign.downloadIpa':'Download IPA','sign.qr':'QR code',
  'sign.copyUrl':'Copy URL','sign.copyDl':'Copy DL link',
  'sign.otaNote':'Open this page on your iOS device to install via OTA.',
  'sign.signedWith':'Signed with ZetaSing','sign.statusOk':'Ready','sign.statusFail':'Failed',
  'sign.errUpload':'Could not host the file. You can still download it.',
- 'sign.retry':'Retry','sign.errHost':'Could not upload to catbox. Tap retry on the item.',
+ 'sign.retry':'Retry','sign.errHost':'Could not upload to any provider. Tap retry on the item.',
  'sign.profExpired':'The provisioning profile is expired. iOS will reject the install.',
  'sign.profNoAppId':'The profile has no application-identifier; the bundle ID was generated.',
  'sign.aboutT':'Where it runs','sign.aboutH':'On your device, not on a server',
@@ -903,14 +903,14 @@ es:{
  'sign.missing':'Falta:','sign.ready':'Todo cargado. Listo para firmar.',
  'sign.readyN':'{n} IPA listo para firmar',
  'sign.loading':'Cargando el motor de firma…','sign.working':'Firmando…','sign.prep':'Preparando el manifiesto…',
- 'sign.uploading':'Subiendo el IPA firmado…',
+ 'sign.uploading':'Subiendo el IPA firmado',
  'sign.signedApps':'Apps firmadas','sign.signMore':'Firmar más','sign.back':'Volver',
  'sign.installApp':'Instalar app','sign.downloadIpa':'Descargar IPA','sign.qr':'Código QR',
  'sign.copyUrl':'Copiar URL','sign.copyDl':'Copiar enlace de descarga',
  'sign.otaNote':'Abre esta página en tu dispositivo iOS para instalar por OTA.',
  'sign.signedWith':'Firmado con ZetaSing','sign.statusOk':'Listo','sign.statusFail':'Falló',
  'sign.errUpload':'No se pudo alojar el archivo. Aún puedes descargarlo.',
- 'sign.retry':'Reintentar','sign.errHost':'No se pudo subir a catbox. Toca reintentar en el elemento.',
+ 'sign.retry':'Reintentar','sign.errHost':'No se pudo subir a ningún proveedor. Toca reintentar en el elemento.',
  'sign.profExpired':'El perfil de aprovisionamiento está caducado. iOS rechazará la instalación.',
  'sign.profNoAppId':'El perfil no trae application-identifier; el bundle ID se generó.',
  'sign.aboutT':'Dónde se firma','sign.aboutH':'En tu dispositivo, no en un servidor',
@@ -1258,10 +1258,15 @@ applyLang();
 const ZSIGN_URL = 'https://cdn.jsdelivr.net/npm/zsign-wasm@0.0.4/dist/runtime.js';
 const JSZIP_URL = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm';
 
-/* Host fijo: solo se sube aquí, sin reintentos que dupliquen la subida. */
-const HOST = { name:'catbox', url:'https://catbox.moe/user/api.php', field:'fileToUpload', extra:{ reqtype:'fileupload' } };
+/* Proveedores en orden. max = MB admitidos; si un host da 413 se descarta. */
+const HOSTS = [
+  { id:'uguu',   name:'uguu',      url:'https://uguu.se/upload.php', field:'files[]', max:120 },
+  { id:'temp',   name:'temp.sh',   url:'https://temp.sh/upload', field:'file', max:3000 },
+  { id:'litter', name:'litterbox', url:'https://litterbox.catbox.moe/resources/internals/api.php', field:'fileToUpload', extra:{ reqtype:'fileupload', time:'72h' }, max:900 },
+  { id:'catbox', name:'catbox',    url:'https://catbox.moe/user/api.php', field:'fileToUpload', extra:{ reqtype:'fileupload' }, max:190 }
+];
+const blocked = new Set();
 
-/* Ponlo a true para servir el IPA desde tu dominio vía /api/ipa. */
 const USE_IPA_PROXY = false;
 
 const tt = k => (window.__t ? window.__t(k) : k);
@@ -1468,7 +1473,6 @@ function readBplist(buf){
   return parse(top);
 }
 
-/* Puntúa nombres de imagen para quedarse con el icono real de la app. */
 function pickIconName(zip, dir){
   const names = Object.keys(zip.files).filter(n => !zip.files[n].dir);
   let best = null, bestScore = -1;
@@ -1531,15 +1535,15 @@ async function readMeta(bytes){
   return meta;
 }
 
-/* ---------- subida (un solo host) ---------- */
-function uploadOne(file, onPct){
+/* ---------- subida con reservas ---------- */
+function uploadOne(host, file, onPct){
   return new Promise((resolve, reject) => {
     const fd = new FormData();
-    if (HOST.extra) for (const k in HOST.extra) fd.append(k, HOST.extra[k]);
-    fd.append(HOST.field, file, file.name);
+    if (host.extra) for (const k in host.extra) fd.append(k, host.extra[k]);
+    fd.append(host.field, file, file.name);
     const xhr = new XMLHttpRequest();
-    xhr.open('POST', HOST.url);
-    xhr.timeout = 240000;
+    xhr.open('POST', host.url);
+    xhr.timeout = 300000;
     xhr.upload.onprogress = e => { if (e.lengthComputable && onPct) onPct(Math.round(e.loaded / e.total * 100)); };
     xhr.onload = () => {
       const txt = (xhr.responseText || '').trim();
@@ -1548,12 +1552,31 @@ function uploadOne(file, onPct){
       if (xhr.status >= 200 && xhr.status < 300 && /^https?:\/\//.test(u)) resolve(u);
       else reject(new Error('HTTP ' + xhr.status));
     };
-    xhr.onerror = () => reject(new Error('red'));
+    xhr.onerror = () => reject(new Error('bloqueado'));
     xhr.ontimeout = () => reject(new Error('timeout'));
     xhr.send(fd);
   });
 }
-const upload = (file, onPct) => uploadOne(file, onPct);
+
+async function upload(file, label, prefer){
+  const sizeMb = file.size / 1048576;
+  let list = HOSTS.filter(h => h.max >= sizeMb && !blocked.has(h.id));
+  if (prefer && !blocked.has(prefer.id) && prefer.max >= sizeMb) list = [prefer, ...list.filter(h => h.id !== prefer.id)];
+  if (!list.length) throw new Error('host: ningún proveedor admite ' + mb(file.size));
+
+  const errs = [];
+  for (let i = 0; i < list.length; i++){
+    const h = list[i];
+    try {
+      const url = await uploadOne(h, file, p => ovl(`${label} · ${h.name} (${i + 1}/${list.length}) · ${p}% · ${mb(file.size)}`));
+      return { url, host: h };
+    } catch(e){
+      errs.push(h.name + ' ' + e.message);
+      if (/413/.test(e.message)) blocked.add(h.id);
+    }
+  }
+  throw new Error('host: ' + errs.join(' · '));
+}
 
 /* ---------- manifiesto en el propio dominio ---------- */
 function manifestUrl(rec){
@@ -1603,12 +1626,11 @@ async function retryHost(id){
   if (!rec || rec.status !== 'failed' || !rec.blob) return;
   rec.status = 'signing'; rec.err = ''; renderSigned();
   try{
-    if (!rec.iconUrl && rec.iconBlob){
-      try { rec.iconUrl = await upload(new File([rec.iconBlob], 'icon.png', { type:'image/png' })); } catch(e){}
+    const up = await upload(new File([rec.blob], rec.fileName), tt('sign.uploading'));
+    rec.ipaRaw = up.url;
+    if (rec.iconBlob){
+      try { rec.iconUrl = (await upload(new File([rec.iconBlob], 'icon.png', { type:'image/png' }), tt('sign.prep'), up.host)).url; } catch(e){}
     }
-    ovl(tt('sign.uploading') + ' 0%');
-    const pct = p => ovl(tt('sign.uploading') + ' ' + p + '% · ' + mb(rec.blob.size));
-    rec.ipaRaw = await upload(new File([rec.blob], rec.fileName), pct);
     rec.ipaUrl = USE_IPA_PROXY ? location.origin + '/api/ipa?u=' + encodeURIComponent(rec.ipaRaw) : rec.ipaRaw;
     rec.plistUrl = manifestUrl(rec);
     rec.status = 'ready'; ovlOff(); renderSigned(); openDetail(rec.id);
@@ -1706,7 +1728,6 @@ el('signGo').addEventListener('click', async () => {
 
         const meta = await readMeta(it.bytes);
 
-        /* nombre: el del IPA, nunca el del archivo ni el favicon */
         if (nameOv) rec.name = nameOv;
         else if (meta.name) rec.name = meta.name;
         rec.ver = meta.ver || verOv || '1.0';
@@ -1738,23 +1759,20 @@ el('signGo').addEventListener('click', async () => {
         rec.blobUrl = URL.createObjectURL(rec.blob);
         rec.fileName = safe(rec.name) + '.ipa';
 
-        ovl(tt('sign.prep'));
+        const up = await upload(new File([rec.blob], rec.fileName), tt('sign.uploading'));
+        rec.ipaRaw = up.url;
+
         rec.iconUrl = location.origin + '/img/icon.png';
         if (rec.iconBlob){
-          try { rec.iconUrl = await upload(new File([rec.iconBlob], 'icon.png', { type:'image/png' })); } catch(e){}
+          try { rec.iconUrl = (await upload(new File([rec.iconBlob], 'icon.png', { type:'image/png' }), tt('sign.prep'), up.host)).url; } catch(e){}
         }
 
-        ovl(tt('sign.uploading') + ' 0%');
-        await new Promise(res => requestAnimationFrame(() => setTimeout(res, 40)));
-        const pct = p => ovl(tt('sign.uploading') + ' ' + p + '% · ' + mb(rec.blob.size));
-        rec.ipaRaw = await upload(new File([rec.blob], rec.fileName), pct);
         rec.ipaUrl = USE_IPA_PROXY ? location.origin + '/api/ipa?u=' + encodeURIComponent(rec.ipaRaw) : rec.ipaRaw;
         rec.plistUrl = manifestUrl(rec);
         rec.status = 'ready';
       }catch(e){
         rec.status = 'failed';
         rec.err = e && e.message ? e.message : String(e);
-        if (rec.err.indexOf('host:') === 0) rec.err = tt('sign.errHost');
       }
       renderSigned();
     }
