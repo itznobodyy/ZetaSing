@@ -262,6 +262,7 @@ footer{margin-top:64px;padding:44px 20px 34px;border-top:1px solid var(--line);b
 .toast.on{transform:translate(-50%,0);opacity:1}
 
 /* ============ FIRMADOR ============ */
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .scard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;overflow:hidden;box-shadow:0 8px 22px -20px rgba(120,60,40,.7)}
 .shead{width:100%;display:flex;align-items:center;gap:10px;padding:16px 18px;background:none;border:0;cursor:pointer;text-align:left}
 .snum{font-family:var(--h);font-weight:800;font-size:10px;letter-spacing:.14em;color:#e59a85}
@@ -282,11 +283,11 @@ footer{margin-top:64px;padding:44px 20px 34px;border-top:1px solid var(--line);b
 .sdrop b{font-family:var(--h);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
 .sdrop span{font-size:14px;color:var(--muted)}
 .sdrop small{font-family:ui-monospace,monospace;font-size:11px;color:#a98d82;background:var(--soft);padding:5px 12px;border-radius:8px;margin-top:4px;max-width:100%}
-.sdrop.empty-b svg{display:none}
 .urlrow{display:flex;gap:8px}
 .urlrow input{flex:1;min-width:0;padding:11px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:15px;color:var(--ink);outline:none;font-family:var(--f)}
 .urlrow input:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(239,77,63,.12)}
 .files{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.files:empty{display:none}
 .filerow{display:flex;align-items:center;gap:11px;padding:12px 14px;background:#fffaf6;border:1px solid var(--line);border-radius:12px}
 .filerow .fi{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:8px;background:var(--soft)}
 .filerow .fi svg{width:15px;height:15px;stroke:var(--acc);fill:none;stroke-width:1.8}
@@ -298,7 +299,7 @@ footer{margin-top:64px;padding:44px 20px 34px;border-top:1px solid var(--line);b
 .filerow.ok{border-color:#bfe8d4;background:#f3fbf7}
 .filerow.ok .fi{background:#dcf4e8}
 .filerow.bad{border-color:#f6c6bd;background:#fff4f1}
-.addmore{width:100%;margin-top:10px;padding:11px;border:1px dashed var(--line);background:none;border-radius:10px;font-family:var(--h);font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+.addmore{display:block;text-align:center;width:100%;margin-top:10px;padding:11px;border:1px dashed var(--line);background:none;border-radius:10px;font-family:var(--h);font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);cursor:pointer}
 .addmore:hover{color:var(--acc);border-color:#f3c3b0}
 .field{margin-top:14px}
 .field label{display:flex;justify-content:space-between;gap:10px;font-family:var(--h);font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
@@ -556,14 +557,15 @@ details.adv .inner{padding:0 18px 18px}
             <button type="button" class="sbtn" data-mode="url" data-i18n="sign.url">URL</button>
           </div>
           <div id="ipaFileBox">
-            <div class="sdrop" id="ipaDrop" tabindex="0" role="button">
+            <label class="sdrop" id="ipaDrop" for="ipaInput" tabindex="0">
               <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
               <b id="ipaDropTitle" data-i18n="sign.drop">Drop the .ipa here</b>
               <span data-i18n="sign.or">or tap to browse</span>
               <small data-i18n="sign.multi">.ipa / .tipa · multiple files supported</small>
-            </div>
+            </label>
             <div class="files" id="ipaList"></div>
-            <button class="addmore" type="button" id="addMore" data-i18n="sign.addMore">+ Add more IPAs</button>
+            <label class="addmore" id="addMore" for="ipaInput" data-i18n="sign.addMore">+ Add more IPAs</label>
+            <input id="ipaInput" class="sr" type="file" multiple accept="*/*">
           </div>
           <div id="ipaUrlBox" hidden>
             <div class="urlrow">
@@ -571,7 +573,6 @@ details.adv .inner{padding:0 18px 18px}
               <button type="button" class="btn" id="ipaFetch" data-i18n="sign.fetch">Fetch</button>
             </div>
           </div>
-          <input id="ipaInput" type="file" multiple accept=".ipa,.tipa,application/octet-stream" hidden>
         </div>
       </section>
 
@@ -583,18 +584,18 @@ details.adv .inner{padding:0 18px 18px}
         </button>
         <div class="sbody">
           <div class="files" id="assetList"></div>
-          <div class="sdrop" id="provDrop" tabindex="0" role="button" style="margin-top:10px">
+          <label class="sdrop" id="provDrop" for="provInput" tabindex="0" style="margin-top:10px">
             <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M12 10v4M10 12h4" stroke-linecap="round"/></svg>
             <b data-i18n="sign.provDrop">Mobile Provision</b>
             <small data-i18n="sign.provType">.mobileprovision</small>
-          </div>
-          <input id="provInput" type="file" accept=".mobileprovision,.provisionprofile,application/octet-stream" hidden>
-          <div class="sdrop" id="p12Drop" tabindex="0" role="button" style="margin-top:10px">
+          </label>
+          <input id="provInput" class="sr" type="file" accept="*/*">
+          <label class="sdrop" id="p12Drop" for="p12Input" tabindex="0" style="margin-top:10px">
             <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke-linecap="round"/></svg>
             <b data-i18n="sign.p12Drop">P12 Certificate</b>
             <small data-i18n="sign.p12Type">.p12</small>
-          </div>
-          <input id="p12Input" type="file" accept=".p12,.pfx,application/octet-stream" hidden>
+          </label>
+          <input id="p12Input" class="sr" type="file" accept="*/*">
           <div class="field">
             <label for="p12Pw"><span data-i18n="sign.pw">P12 password</span><span data-i18n="sign.pwHint">Required if set</span></label>
             <div class="pwrow">
@@ -1319,7 +1320,6 @@ async function addIpas(files){
   renderIpas();
 }
 el('ipaInput').addEventListener('change', e => { addIpas([...e.target.files]); e.target.value = ''; });
-el('addMore').addEventListener('click', () => el('ipaInput').click());
 
 el('ipaMode').addEventListener('click', e => {
   const b = e.target.closest('.sbtn'); if (!b) return;
@@ -1361,7 +1361,7 @@ el('p12Input').addEventListener('change', e => { takeP12(e.target.files[0]); e.t
 
 [['ipaDrop','ipaInput'],['provDrop','provInput'],['p12Drop','p12Input']].forEach(([dId, iId]) => {
   const d = el(dId), i = el(iId);
-  d.addEventListener('click', () => i.click());
+  if (!d || !i) return;
   d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); i.click(); } });
   ['dragenter','dragover'].forEach(ev => d.addEventListener(ev, e => { e.preventDefault(); d.classList.add('over'); }));
   ['dragleave','dragend'].forEach(ev => d.addEventListener(ev, () => d.classList.remove('over')));
@@ -1621,7 +1621,7 @@ el('signGo').addEventListener('click', async () => {
       }catch(e){
         rec.status = 'failed';
         rec.err = e && e.message ? e.message : String(e);
-        if (rec.status === 'failed' && rec.err === 'upload') rec.err = tt('sign.errUpload');
+        if (rec.err === 'upload') rec.err = tt('sign.errUpload');
       }
       renderSigned();
     }
