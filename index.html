@@ -333,7 +333,7 @@ details.adv .inner{padding:0 18px 18px}
 .detail h3{font-family:var(--d);font-weight:900;font-size:26px;color:var(--ink);line-height:1.1;word-break:break-word}
 .detail .dv{font-family:ui-monospace,monospace;font-size:13px;color:var(--muted);margin-top:6px}
 .detail .db{font-family:ui-monospace,monospace;font-size:12px;color:#a98d82;margin-top:3px;word-break:break-all}
-.dinstall{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;padding:18px;border:0;border-radius:14px;background:linear-gradient(135deg,#f2415f,#b02de0);color:#fff;font-family:var(--h);font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 14px 30px -16px rgba(176,45,224,.95)}
+.dinstall{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;padding:18px;border:0;border-radius:14px;background:linear-gradient(135deg,#f2415f,#b02de0);color:#fff;font-family:var(--h);font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 14px 30px -16px rgba(176,45,224,.95);text-decoration:none}
 .dinstall svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2}
 .dbtn{width:100%;display:flex;align-items:center;justify-content:center;margin-top:10px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-family:var(--h);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 .dbtn:hover{border-color:var(--acc);color:var(--acc)}
@@ -781,6 +781,7 @@ en:{
  'esign.desc':'17 company certificates served straight from the official server. If a seal fails or gets revoked, go down the list and try the next one.',
  'ksign.desc':'17 company certificates served straight from the official server. Stable alternative: if a seal gets revoked, switch to the next.',
  'warn':'You are outside Safari on iPhone. OTA links <b>only launch from Safari</b>.',
+ 'warn.standalone':'You are inside the home screen icon (app mode). OTA links <b>only launch from Safari</b>: open this page in Safari.',
  'bar.seals':'seals','bar.first':'install the profile first','search.ph':'Search company…','badge.new':'NEW','card.install':'Install',
  'sign.eyebrow':'Local signing · WASM','sign.title':'Sign',
  'sign.desc':'Sign an .ipa with your own .p12 certificate and .mobileprovision profile. The signing runs in this browser; nothing of yours is uploaded.',
@@ -795,6 +796,7 @@ en:{
  'sign.missing':'Missing:','sign.ready':'Everything loaded. Ready to sign.',
  'sign.readyN':'{n} IPA ready to sign',
  'sign.loading':'Loading the signing engine…','sign.working':'Signing…','sign.hosting':'Hosting the manifest…',
+ 'sign.uploading':'Uploading the signed IPA…',
  'sign.signedApps':'Signed apps','sign.signMore':'Sign more','sign.back':'Back',
  'sign.installApp':'Install app','sign.downloadIpa':'Download IPA','sign.qr':'QR code',
  'sign.copyUrl':'Copy URL','sign.copyDl':'Copy DL link',
@@ -882,6 +884,7 @@ es:{
  'esign.desc':'17 certificados de empresa servidos directamente desde el servidor oficial. Si un sello falla o se revoca, baja y prueba el siguiente.',
  'ksign.desc':'17 certificados de empresa servidos directamente desde el servidor oficial. Alternativa estable: si un sello se revoca, cambia al siguiente.',
  'warn':'Estás fuera de Safari en iPhone. Los enlaces OTA <b>solo se lanzan desde Safari</b>.',
+ 'warn.standalone':'Estás dentro del icono de inicio (modo app). Los enlaces OTA <b>solo se lanzan desde Safari</b>: abre esta página en Safari.',
  'bar.seals':'sellos','bar.first':'instala el perfil primero','search.ph':'Buscar empresa…','badge.new':'NUEVO','card.install':'Instalar',
  'sign.eyebrow':'Firma local · WASM','sign.title':'Firmar',
  'sign.desc':'Firma un .ipa con tu propio certificado .p12 y tu perfil .mobileprovision. La firma se ejecuta en este navegador; no se sube nada tuyo.',
@@ -896,6 +899,7 @@ es:{
  'sign.missing':'Falta:','sign.ready':'Todo cargado. Listo para firmar.',
  'sign.readyN':'{n} IPA listo para firmar',
  'sign.loading':'Cargando el motor de firma…','sign.working':'Firmando…','sign.hosting':'Alojando el manifiesto…',
+ 'sign.uploading':'Subiendo el IPA firmado…',
  'sign.signedApps':'Apps firmadas','sign.signMore':'Firmar más','sign.back':'Volver',
  'sign.installApp':'Instalar app','sign.downloadIpa':'Descargar IPA','sign.qr':'Código QR',
  'sign.copyUrl':'Copiar URL','sign.copyDl':'Copiar enlace de descarga',
@@ -1081,6 +1085,7 @@ const CERTS = [
 const $=s=>document.querySelector(s);
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const isSafari=isIOS&&/^((?!CriOS|FxiOS|EdgiOS|OPiOS|Mercury|GSA).)*Safari/i.test(navigator.userAgent);
+const isStandalone=window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
 const toast=m=>{const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(el._h);el._h=setTimeout(()=>el.classList.remove('on'),1700)};
 function copy(v,msg){const d=()=>toast(msg||t('toast.copy'));
  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(v).then(d).catch(fb)}else fb();
@@ -1117,7 +1122,7 @@ function applyLang(){
   lb.textContent=t('lang.btn');
   lb.setAttribute('aria-label',t('lang.aria'));
   $('#themeBtn').setAttribute('aria-label',t('theme.aria'));
-  renderGrids(); renderCerts(); route();
+  renderGrids(); renderCerts(); setWarn(); route();
   if(window.__signLang) window.__signLang();
 }
 $('#langBtn').onclick=()=>{
@@ -1208,6 +1213,19 @@ $('#dlProfile').addEventListener('click', async () => {
   toast(t('toast.profile'));
 });
 
+/* ================= AVISOS ================= */
+function setWarn(){
+  const msg = isStandalone ? t('warn.standalone') : t('warn');
+  [['#warnBox','#warnTxt'],['#warnBoxK','#warnTxtK']].forEach(([b,p])=>{
+    const box=$(b), par=$(p);
+    if(!box) return;
+    if(par) par.innerHTML=msg;
+    box.classList.toggle('show', !isSafari || isStandalone);
+  });
+}
+$('#warnX').onclick=()=>$('#warnBox').classList.remove('show');
+$('#warnXK').onclick=()=>$('#warnBoxK').classList.remove('show');
+
 /* ================= MODAL ================= */
 const modal=$('#modal');
 function openModal(u){$('#mUrl').textContent=u;$('#mGo').href=u;modal.classList.add('on')}
@@ -1219,13 +1237,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remo
 document.addEventListener('click',e=>{
   const p=e.target.closest('.pw[data-pw]'); if(p){copy(p.dataset.pw,t('toast.pw'));return}
   const i=e.target.closest('.install[data-url]'); if(!i)return;
-  if(isSafari){window.location.href=i.dataset.url;return}
+  if(isSafari&&!isStandalone){window.location.href=i.dataset.url;return}
   e.preventDefault(); openModal(i.dataset.url);
 });
-
-if(!isSafari){['#warnBox','#warnBoxK'].forEach(id=>{const el=$(id); if(el) el.classList.add('show')})}
-$('#warnX').onclick=()=>$('#warnBox').classList.remove('show');
-$('#warnXK').onclick=()=>$('#warnBoxK').classList.remove('show');
 
 /* ================= INIT ================= */
 filt('#qE','#gridE'); filt('#qK','#gridK');
@@ -1237,6 +1251,12 @@ applyLang();
 <script type="module">
 const ZSIGN_URL = 'https://cdn.jsdelivr.net/npm/zsign-wasm@0.0.4/dist/runtime.js';
 const JSZIP_URL = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm';
+
+/* Ponlo a true para que el IPA se sirva desde tu propio dominio vía /api/ipa.
+   Evita hotlinking bloqueado, Content-Disposition y bloqueos por User-Agent,
+   a cambio de consumir ancho de banda de la función. */
+const USE_IPA_PROXY = false;
+
 const tt = k => (window.__t ? window.__t(k) : k);
 const el = id => document.getElementById(id);
 const S = { ipas: [], prov: null, provName:'', p12: null, p12Name:'', signed: [], busy: false, view: null };
@@ -1449,12 +1469,12 @@ async function readMeta(bytes){
   return meta;
 }
 
-/* ---------- alojamiento ---------- */
+/* ---------- alojamiento del IPA ---------- */
 const HOSTS = [
-  { name:'0x0',       url:'https://0x0.st', field:'file' },
+  { name:'litterbox', url:'https://litterbox.catbox.moe/resources/internals/api.php', field:'fileToUpload', extra:{ reqtype:'fileupload', time:'72h' } },
+  { name:'catbox',    url:'https://catbox.moe/user/api.php', field:'fileToUpload', extra:{ reqtype:'fileupload' } },
   { name:'uguu',      url:'https://uguu.se/upload.php', field:'files[]' },
-  { name:'tmpfiles',  url:'https://tmpfiles.org/api/v1/upload', field:'file', json:true },
-  { name:'litterbox', url:'https://litterbox.catbox.moe/resources/internals/api.php', field:'fileToUpload', extra:{ reqtype:'fileupload', time:'72h' } }
+  { name:'tmpfiles',  url:'https://tmpfiles.org/api/v1/upload', field:'file', json:true }
 ];
 
 function uploadOne(host, file, onPct){
@@ -1498,22 +1518,15 @@ async function upload(file, onPct){
   throw new Error('host: ' + errs.join(' · '));
 }
 
-function buildManifest(rec){
-  const icon = location.origin + '/img/icon.png';
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0"><dict><key>items</key><array><dict>
-<key>assets</key><array>
-<dict><key>kind</key><string>software-package</string><key>url</key><string>${esc(rec.ipaUrl)}</string></dict>
-<dict><key>kind</key><string>display-image</string><key>url</key><string>${icon}</string></dict>
-<dict><key>kind</key><string>full-size-image</string><key>url</key><string>${icon}</string></dict>
-</array>
-<key>metadata</key><dict>
-<key>bundle-identifier</key><string>${esc(rec.bid)}</string>
-<key>bundle-version</key><string>${esc(rec.ver)}</string>
-<key>kind</key><string>software</string>
-<key>title</key><string>${esc(rec.name)}</string>
-</dict></dict></array></dict></plist>`;
+/* ---------- manifiesto (mismo dominio, sin subirlo) ---------- */
+function manifestUrl(rec){
+  const q = new URLSearchParams({
+    ipa: rec.ipaUrl,
+    bid: rec.bid || 'com.zetasing.app',
+    name: rec.name || 'App',
+    ver: rec.ver || '1.0'
+  });
+  return location.origin + '/api/manifest?' + q.toString();
 }
 
 /* ---------- motor ---------- */
@@ -1552,10 +1565,11 @@ async function retryHost(id){
   if (!rec || rec.status !== 'failed' || !rec.blob) return;
   rec.status = 'signing'; rec.err = ''; renderSigned();
   try{
-    ovl(tt('sign.hosting'));
-    const pct = p => ovl(tt('sign.hosting') + ' ' + p + '%');
-    rec.ipaUrl = await upload(new File([rec.blob], rec.fileName), pct);
-    rec.plistUrl = await upload(new File([buildManifest(rec)], 'manifest.plist', { type:'application/xml' }));
+    ovl(tt('sign.uploading') + ' 0%');
+    const pct = p => ovl(tt('sign.uploading') + ' ' + p + '% · ' + mb(rec.blob.size));
+    rec.ipaRaw = await upload(new File([rec.blob], rec.fileName), pct);
+    rec.ipaUrl = USE_IPA_PROXY ? location.origin + '/api/ipa?u=' + encodeURIComponent(rec.ipaRaw) : rec.ipaRaw;
+    rec.plistUrl = manifestUrl(rec);
     rec.status = 'ready'; ovlOff(); renderSigned(); openDetail(rec.id);
   }catch(err){
     rec.status = 'failed'; rec.err = err.message;
@@ -1573,11 +1587,11 @@ function openDetail(id){
     <div class="dicon">${r.icon ? `<img src="${r.icon}" alt="">` : `<img src="/img/icon.png" alt="">`}</div>
     <h3>${esc(r.name)}</h3>
     <p class="dv">v${esc(r.ver || '1.0')}</p>
-    <p class="db">${esc(r.bid)}</p>
-    <button class="dinstall" id="dInstall">
+    <p class="db">${esc(r.bid || '')}</p>
+    <a class="dinstall" id="dInstall" href="${install}">
       <svg viewBox="0 0 24 24"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 21h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
       ${tt('sign.installApp')}
-    </button>
+    </a>
     <button class="dbtn" id="dDownload">${tt('sign.downloadIpa')}</button>
     <div class="dgrid">
       <button class="dbtn" id="dQr">${tt('sign.qr')}</button>
@@ -1590,10 +1604,9 @@ function openDetail(id){
     <button class="dback" id="dBack">&lsaquo; ${tt('sign.back')}</button>`;
   box.classList.add('on');
 
-  el('dInstall').onclick = () => {
-    if (isSafari) location.href = install;
-    else if (window.__openModal) window.__openModal(install);
-  };
+  el('dInstall').addEventListener('click', e => {
+    if (!isSafari || isStandalone){ e.preventDefault(); if (window.__openModal) window.__openModal(install); }
+  });
   el('dDownload').onclick = () => {
     const a = document.createElement('a');
     a.href = r.blobUrl; a.download = r.fileName;
@@ -1604,7 +1617,7 @@ function openDetail(id){
     el('dQr').classList.toggle('on', q.classList.contains('on'));
   };
   el('dCopyUrl').onclick = () => navigator.clipboard?.writeText(install).then(() => toastCopy());
-  el('dCopyDl').onclick = () => navigator.clipboard?.writeText(r.ipaUrl).then(() => toastCopy());
+  el('dCopyDl').onclick = () => navigator.clipboard?.writeText(r.ipaRaw || r.ipaUrl).then(() => toastCopy());
   el('dBack').onclick = () => { box.classList.remove('on'); S.view = null; };
   box.scrollIntoView({ behavior:'smooth', block:'center' });
 }
@@ -1644,7 +1657,10 @@ el('signGo').addEventListener('click', async () => {
         if (nameOv) rec.name = nameOv;
         else if (meta.name) rec.name = meta.name;
         rec.ver = verOv || meta.ver || '1.0';
-        rec.bid = bidOv || meta.bid || '';
+
+        /* el bundle id del manifest SIEMPRE debe coincidir con el firmado */
+        const finalBid = bidOv || meta.bid || ('com.zetasing.' + Math.random().toString(36).slice(2, 8));
+        rec.bid = finalBid;
         rec.icon = meta.icon;
 
         const out = await r.signIpa(it.bytes, {
@@ -1654,7 +1670,7 @@ el('signGo').addEventListener('click', async () => {
           adhoc: false,
           forceSign: true,
           zipLevel: 6,
-          bundleId: bidOv,
+          bundleId: finalBid,
           displayName: nameOv,
           bundleVersion: verOv
         });
@@ -1663,11 +1679,12 @@ el('signGo').addEventListener('click', async () => {
         rec.blobUrl = URL.createObjectURL(rec.blob);
         rec.fileName = safe(rec.name) + '.ipa';
 
-        ovl(tt('sign.hosting'));
+        ovl(tt('sign.uploading') + ' 0%');
         await new Promise(res => requestAnimationFrame(() => setTimeout(res, 40)));
-        const pct = p => ovl(tt('sign.hosting') + ' ' + p + '%');
-        rec.ipaUrl = await upload(new File([rec.blob], rec.fileName), pct);
-        rec.plistUrl = await upload(new File([buildManifest(rec)], 'manifest.plist', { type: 'application/xml' }));
+        const pct = p => ovl(tt('sign.uploading') + ' ' + p + '% · ' + mb(rec.blob.size));
+        rec.ipaRaw = await upload(new File([rec.blob], rec.fileName), pct);
+        rec.ipaUrl = USE_IPA_PROXY ? location.origin + '/api/ipa?u=' + encodeURIComponent(rec.ipaRaw) : rec.ipaRaw;
+        rec.plistUrl = manifestUrl(rec);
         rec.status = 'ready';
       }catch(e){
         rec.status = 'failed';
