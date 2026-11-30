@@ -262,56 +262,93 @@ footer{margin-top:64px;padding:44px 20px 34px;border-top:1px solid var(--line);b
 .toast.on{transform:translate(-50%,0);opacity:1}
 
 /* ============ FIRMADOR ============ */
-.sstep{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:0 8px 22px -20px rgba(120,60,40,.7)}
-.shead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.snum{font-family:var(--d);font-weight:900;font-size:15px;color:#f0a58f;line-height:1}
-.shead h3{font-family:var(--h);font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
-.stag{font-family:var(--h);font-size:8px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:999px;margin-left:auto;white-space:nowrap}
-.stag.req{background:var(--acc);color:#fff}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:14px;overflow:hidden;box-shadow:0 12px 30px -26px rgba(120,60,40,.9)}
+.shead{display:flex;align-items:center;gap:11px;padding:18px}
+.snum{font-family:var(--h);font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--acc);opacity:.65}
+.shead h3{font-family:var(--h);font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);flex:1}
+.stag{font-family:var(--h);font-size:8px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:6px;white-space:nowrap}
+.stag.req{background:#efe4ff;color:#7b4ddb}
 .stag.opt{background:var(--soft);color:var(--deep)}
-.seg2{display:inline-flex;gap:4px;padding:3px;background:var(--soft);border-radius:999px;margin-bottom:12px}
-.sbtn{border:0;background:none;font-family:var(--h);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:8px 16px;border-radius:999px;color:var(--muted);cursor:pointer}
-.sbtn.on{background:var(--card);color:var(--acc);box-shadow:0 2px 8px -4px rgba(120,60,40,.5)}
-.sdrop{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:24px 16px;border:2px dashed #f3c3b0;border-radius:14px;background:#fffaf6;cursor:pointer;transition:.25s}
-.sdrop:hover,.sdrops.over{border-color:var(--acc);background:#fff1e8}
-.sdrop.over{border-color:var(--acc);background:#fff1e8}
-.sdrop svg{width:24px;height:24px;stroke:var(--acc);fill:none;stroke-width:1.8}
-.sdrop b{font-family:var(--h);font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
-.sdrop span{font-size:13.5px;color:var(--muted)}
-.sdrop small{font-family:ui-monospace,monospace;font-size:11px;color:#a98d82;background:var(--soft);padding:3px 10px;border-radius:999px;margin-top:2px}
+.schev{width:26px;height:26px;flex:none;display:grid;place-items:center;border:0;background:none;color:var(--muted);cursor:pointer;transition:transform .3s var(--e)}
+.schev svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.schev[aria-expanded="false"]{transform:rotate(-90deg)}
+.sbody{padding:0 18px 18px}
+.sbody[hidden]{display:none}
+.seg2{display:flex;gap:8px;margin-bottom:14px}
+.sbtn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:none;font-family:var(--h);font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:12px 18px;border-radius:11px;color:var(--muted);cursor:pointer;transition:.22s}
+.sbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sbtn.on{color:var(--acc);border-color:var(--acc);background:rgba(239,77,63,.06)}
+.sdrop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:34px 18px;border:1.5px solid var(--acc);border-radius:14px;background:#fffaf7;cursor:pointer;transition:.25s}
+.sdrop:hover,.sdrop.over{background:#fff1e8}
+.sdrop .big{font-family:var(--h);font-size:15px;font-weight:800;letter-spacing:.02em;color:var(--ink)}
+.sdrop .sub2{font-size:13.5px;color:var(--muted)}
+.sdrop small{font-family:ui-monospace,monospace;font-size:11px;color:#a98d82;background:#fdeee7;padding:5px 12px;border-radius:6px;margin-top:4px;line-height:1.5}
+.sdrop.filled{padding:30px 18px}
+.sdrop.filled .big{font-family:ui-monospace,monospace;font-size:13px;word-break:break-all;max-width:100%;letter-spacing:0}
+.sdrop .xcorner{position:absolute;top:10px;right:10px;width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--muted);cursor:pointer}
+.sdrop .xcorner:hover{color:var(--acc);border-color:#f6b7a3}
+.sdrop .xcorner svg{width:13px;height:13px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.sdrop .clock{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.8}
+.ipachip{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fffaf7;margin-top:10px}
+.ipachip svg{width:18px;height:18px;flex:none;stroke:#a78bfa;fill:none;stroke-width:1.8}
+.ipachip .nm{flex:1;min-width:0}
+.ipachip .nm b{display:block;font-family:var(--h);font-size:13px;font-weight:700;color:var(--ink);word-break:break-all;line-height:1.35}
+.ipachip .nm span{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--muted)}
+.ipachip button{width:28px;height:28px;flex:none;border:0;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.ipachip button:hover{color:var(--acc)}
+.ipachip button svg{width:14px;height:14px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.addmore{width:100%;margin-top:10px;padding:13px;border:1px dashed #e5c9bd;border-radius:12px;background:none;font-family:var(--h);font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:.22s}
+.addmore:hover{color:var(--acc);border-color:var(--acc)}
 .urlrow{display:flex;gap:8px}
-.urlrow input{flex:1;min-width:0;padding:11px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:15px;color:var(--ink);outline:none;font-family:var(--f)}
+.urlrow input{flex:1;min-width:0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:11px;font-size:15px;color:var(--ink);outline:none;font-family:var(--f)}
 .urlrow input:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(239,77,63,.12)}
-.picked{display:none;margin-top:10px;font-family:ui-monospace,monospace;font-size:11.5px;color:var(--deep);background:var(--soft);border-radius:8px;padding:7px 10px;word-break:break-all}
-.picked.on{display:block}
-.field{margin-top:12px}
-.field label{display:flex;justify-content:space-between;gap:10px;font-family:var(--h);font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field{margin-top:14px}
+.field label{display:flex;justify-content:space-between;gap:10px;font-family:var(--h);font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .pwrow{display:flex;gap:8px}
-.pwrow input{flex:1;min-width:0;padding:11px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:15px;color:var(--ink);outline:none;font-family:var(--f)}
+.pwrow input{flex:1;min-width:0;padding:13px 14px;background:var(--card);border:1px solid var(--line);border-radius:11px;font-size:15px;color:var(--ink);outline:none;font-family:var(--f)}
 .pwrow input:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(239,77,63,.12)}
-.pwrow button{width:44px;flex:none;border:1px solid var(--line);background:var(--card);border-radius:10px;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.pwrow button{width:44px;flex:none;border:1px solid var(--line);background:var(--card);border-radius:11px;color:var(--muted);cursor:pointer;display:grid;place-items:center}
 .pwrow button:hover{color:var(--acc);border-color:#f6b7a3}
-details.adv{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
-details.adv summary{cursor:pointer;list-style:none;font-family:var(--h);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:10px}
+details.adv{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:14px;overflow:hidden}
+details.adv summary{cursor:pointer;list-style:none;padding:18px;display:flex;align-items:center;gap:11px}
 details.adv summary::-webkit-details-marker{display:none}
-details.adv summary .stag{margin-left:auto}
-details.adv[open] summary{margin-bottom:4px}
-.hint{display:flex;gap:10px;align-items:flex-start;padding:13px 15px;border-radius:12px;background:#fff1e8;border:1px solid #f9cdb9;border-left:4px solid var(--acc);font-size:14.5px;color:#6b4137;margin-bottom:14px}
-.hint.ok{background:#eefaf3;border-color:#bfe8d4;border-left-color:var(--mint);color:#17684a}
-.hint svg{width:16px;height:16px;flex:none;margin-top:2px;stroke:currentColor;fill:none;stroke-width:2}
-.signbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--h);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:16px;border:0;border-radius:14px;color:#fff;background:linear-gradient(135deg,var(--acc),var(--deep));cursor:pointer;transition:.25s;box-shadow:0 10px 24px -14px rgba(192,42,34,.9)}
-.signbtn:disabled{background:var(--soft);color:#c0a79c;box-shadow:none;cursor:not-allowed}
-.signbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
-.outbox{display:none;margin-top:14px;padding:18px;border-radius:14px;background:#eefaf3;border:1px solid #bfe8d4}
-.outbox.on{display:block}
-.outbox b{display:block;font-family:var(--h);font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#17684a;margin-bottom:6px}
-.outbox p{font-size:14px;color:#2c6b52;margin-bottom:12px}
-.outbox .acts{gap:8px}
+details.adv summary h3{font-family:var(--h);font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);flex:1}
+details.adv summary .arrow{width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+details.adv[open] summary .arrow{transform:rotate(90deg)}
+details.adv .sbody{padding:0 18px 18px}
+.signbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;font-family:var(--h);font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:20px;border:0;border-radius:14px;color:#fff;background:linear-gradient(135deg,#f0573f,#ef4d3f 45%,#d9422f);cursor:pointer;transition:.25s;box-shadow:0 14px 30px -16px rgba(239,77,63,.95)}
+.signbtn:disabled{background:#efe3db;color:#b9a49a;box-shadow:none;cursor:not-allowed}
+.signbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.signedbox{display:none;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.signedbox.on{display:block}
+.signedbox>h3{font-family:var(--h);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin-bottom:14px}
+.rescard{border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center;margin-bottom:12px;background:#fffdfa}
+.rescard .ricon{width:84px;height:84px;border-radius:22px;margin:0 auto 14px;display:grid;place-items:center;background:linear-gradient(150deg,#fff1e8,#ffe0d2);border:1px solid var(--line);overflow:hidden}
+.rescard .ricon img{width:56px;height:56px;border-radius:14px}
+.rescard h4{font-family:var(--d);font-weight:900;font-size:23px;color:var(--ink);letter-spacing:-.4px;line-height:1.15;word-break:break-word}
+.rescard .ver{font-family:ui-monospace,monospace;font-size:13px;color:var(--muted);margin-top:4px}
+.rescard .bid{font-family:ui-monospace,monospace;font-size:11.5px;color:#b39a91;margin-top:2px;word-break:break-all}
+.installbig{width:100%;margin-top:18px;padding:19px;border:0;border-radius:13px;font-family:var(--h);font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;cursor:pointer;background:linear-gradient(90deg,#f0573f,#ef4d3f 40%,#f5842e);box-shadow:0 16px 34px -14px rgba(239,77,63,.85)}
+.installbig:disabled{background:#efe3db;color:#b9a49a;box-shadow:none}
+.dlbtn{width:100%;margin-top:9px;padding:15px;border:1px solid var(--line);border-radius:13px;background:var(--card);font-family:var(--h);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--body);cursor:pointer}
+.dlbtn:hover{border-color:var(--acc);color:var(--acc)}
+.qrrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}
+.qrbtn{padding:14px 6px;border:1px solid var(--line);border-radius:12px;background:none;font-family:var(--h);font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);cursor:pointer;line-height:1.35}
+.qrbtn:hover,.qrbtn.on{border-color:var(--acc);color:var(--acc)}
+.qrbox{display:none;margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fffdfa}
+.qrbox.on{display:block}
+.qrbox img{width:100%;max-width:250px;margin:0 auto;border-radius:8px}
+.resnote{font-size:13px;color:var(--muted);margin-top:16px;padding-top:14px;border-top:1px solid var(--line);line-height:1.6}
+.signedwith{font-family:var(--h);font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#b39a91;margin-top:12px}
+.signedwith b{color:var(--acc)}
+.signmore{width:100%;padding:18px;border:0;border-radius:13px;font-family:var(--h);font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#ef4d3f,#c02a22);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.signmore svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sstatus{display:flex;align-items:center;gap:11px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fffaf7;margin-bottom:12px;font-family:var(--h);font-size:13px;font-weight:600;color:var(--body)}
+.sstatus .sp{width:17px;height:17px;flex:none;border:2px solid #f4d8cc;border-top-color:var(--acc);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 .ovl{position:fixed;inset:0;z-index:1200;display:none;place-items:center;padding:24px;background:rgba(60,25,15,.55);backdrop-filter:blur(6px)}
 .ovl.on{display:grid}
 .ovl .box{width:min(400px,100%);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center;box-shadow:0 40px 80px -30px rgba(90,40,20,.6)}
-.spin{width:34px;height:34px;margin:0 auto 14px;border:3px solid var(--soft);border-top-color:var(--acc);border-radius:50%;animation:sp .8s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
 .ovl p{font-size:14.5px;color:var(--muted)}
 .ovl p.err{color:var(--deep);word-break:break-word;margin-bottom:14px}
 .ovl .btn{width:100%;justify-content:center}
@@ -363,17 +400,21 @@ details.adv[open] summary{margin-bottom:4px}
 [data-theme="dark"] .close{background:#241b19}
 [data-theme="dark"] .toast{background:#f7ede5;color:#141010}
 [data-theme="dark"] .tool:hover{color:#141010}
-[data-theme="dark"] .sdrop{background:#1a1414;border-color:#4a2f28}
-[data-theme="dark"] .sdrop:hover,[data-theme="dark"] .sdrop.over{background:#2a1b17;border-color:var(--acc)}
-[data-theme="dark"] .seg2{background:#2a1c1a}
-[data-theme="dark"] .sbtn.on{background:#1a1414}
+[data-theme="dark"] .sdrops{background:#1a1414;border-color:var(--acc)}
+[data-theme="dark"] .sdrop:hover,[data-theme="dark"] .sdrop.over{background:#2a1b17}
+[data-theme="dark"] .sdrop small{background:#2a1c1a;color:#9c8b81}
+[data-theme="dark"] .sdrop .xcorner{background:#241b19}
+[data-theme="dark"] .sbtn.on{background:rgba(255,106,86,.1)}
+[data-theme="dark"] .stag.req{background:#2c1f45;color:#b79bf0}
 [data-theme="dark"] .urlrow input,[data-theme="dark"] .pwrow input{background:#1a1414}
-[data-theme="dark"] .hint{background:#2a1b17;border-color:#4a2f28;color:#dcc6ba}
-[data-theme="dark"] .hint.ok{background:#14251d;border-color:#245039;border-left-color:var(--mint);color:#7fd8b0}
-[data-theme="dark"] .outbox{background:#14251d;border-color:#245039}
-[data-theme="dark"] .outbox b{color:#7fd8b0}
-[data-theme="dark"] .outbox p{color:#9ecfb8}
+[data-theme="dark"] .ipachip{background:#1a1414}
+[data-theme="dark"] .addmore{border-color:#4a2f28}
 [data-theme="dark"] .signbtn:disabled{background:#2a1c1a;color:#7d6d65}
+[data-theme="dark"] .rescard{background:#1a1414}
+[data-theme="dark"] .rescard .ricon{background:linear-gradient(150deg,#2a1c1a,#1a1414)}
+[data-theme="dark"] .qrbox{background:#1a1414}
+[data-theme="dark"] .sstatus{background:#1a1414}
+[data-theme="dark"] .installbig:disabled{background:#2a1c1a;color:#7d6d65}
 [data-theme="dark"] .ovl .box{background:var(--card)}
 </style>
 </head>
@@ -489,7 +530,7 @@ details.adv[open] summary{margin-bottom:4px}
     <div class="warn"><div class="warn-box" id="warnBoxK"><p id="warnTxtK" data-i18n="warn">You are outside Safari on iPhone. OTA links <b>only launch from Safari</b>.</p><button class="warn-x" id="warnXK" aria-label="Close">&times;</button></div></div>
     <div class="wrap">
       <div class="bar"><div class="cnt"><b id="nK">0</b> <span data-i18n="bar.seals">seals</span> · <a href="#/dns" data-i18n="bar.first">install the profile first</a></div>
-      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="qK" type="search" data-i18n-ph="search.ph" placeholder="Search company…" aria-label="Search"></div></div>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="qK" type="search" data-i18n-ph="search.ph" placeholder="Search company…" aria-hidden="true"></div></div>
       <div class="grid" id="gridK"></div>
     </div>
   </div>
@@ -497,96 +538,106 @@ details.adv[open] summary{margin-bottom:4px}
   <div class="view" data-view="sign">
     <header class="phead" style="display:block">
       <span class="eyebrow" data-i18n="sign.eyebrow">Local signing · WASM</span><h1 data-i18n="sign.title">Sign</h1>
-      <p data-i18n="sign.desc">Sign an .ipa with your own .p12 certificate and .mobileprovision profile. Everything runs in this browser: nothing is uploaded anywhere.</p>
+      <p data-i18n="sign.desc">Sign an .ipa with your own .p12 certificate and .mobileprovision profile. The signing runs in this browser.</p>
     </header>
-    <div class="wrap" style="max-width:820px">
-      <div class="sstep">
-        <div class="shead"><span class="snum">01</span><h3 data-i18n="sign.s1">Select IPA</h3><span class="stag req" data-i18n="sign.req">Required</span></div>
-        <div class="seg2" id="ipaMode">
-          <button type="button" class="sbtn on" data-mode="file" data-i18n="sign.file">File</button>
-          <button type="button" class="sbtn" data-mode="url" data-i18n="sign.url">URL</button>
+    <div class="wrap" style="max-width:760px">
+
+      <div class="scard">
+        <div class="shead">
+          <span class="snum">01</span><h3 data-i18n="sign.s1">Select IPA</h3>
+          <span class="stag req" data-i18n="sign.req">Required</span>
+          <button class="schev" type="button" aria-expanded="true" aria-controls="b1" data-t="b1"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
         </div>
-        <div id="ipaFileBox">
-          <div class="sdrops sdrop" id="ipaDrop" tabindex="0" role="button">
-            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
-            <b data-i18n="sign.drop">Drop the .ipa here</b>
-            <span data-i18n="sign.or">or tap to browse</span>
-            <small data-i18n="sign.types">.ipa · .tipa</small>
+        <div class="sbody" id="b1">
+          <div class="seg2" id="ipaMode">
+            <button type="button" class="sbtn on" data-mode="file"><svg viewBox="0 0 24 24"><path d="M14 3v5h5"/><path d="M6 3h8l5 5v13H6z"/></svg><span data-i18n="sign.file">File</span></button>
+            <button type="button" class="sbtn" data-mode="url"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg><span data-i18n="sign.url">URL</span></button>
           </div>
-        </div>
-        <div id="ipaUrlBox" hidden>
-          <div class="urlrow">
-            <input id="ipaUrl" type="url" inputmode="url" placeholder="https://…/app.ipa">
-            <button type="button" class="btn" id="ipaFetch" data-i18n="sign.fetch">Fetch</button>
+          <div id="ipaFileBox">
+            <div class="sdrop" id="ipaDrop" tabindex="0" role="button">
+              <span class="big" id="ipaBig"></span>
+              <span class="sub2" data-i18n="sign.or">or click to browse</span>
+              <small data-i18n="sign.types">.ipa / .tipa · multiple files supported</small>
+            </div>
+            <div id="ipaChips"></div>
+            <button class="addmore" type="button" id="ipaMore" hidden data-i18n="sign.addMore">+ Add more IPAs</button>
           </div>
+          <div id="ipaUrlBox" hidden>
+            <div class="urlrow">
+              <input id="ipaUrl" type="url" inputmode="url" placeholder="https://…/app.ipa">
+              <button type="button" class="btn" id="ipaFetch" data-i18n="sign.fetch">Fetch</button>
+            </div>
+          </div>
+          <input id="ipaInput" type="file" accept=".ipa,.tipa,application/octet-stream" multiple hidden>
         </div>
-        <p class="picked" id="ipaName"></p>
-        <input id="ipaInput" type="file" accept=".ipa,.tipa,application/octet-stream" hidden>
       </div>
 
-      <div class="sstep">
-        <div class="shead"><span class="snum">02</span><h3 data-i18n="sign.s2">Signing assets</h3><span class="stag req" data-i18n="sign.req">Required</span></div>
-        <div class="sdrops sdrop" id="provDrop" tabindex="0" role="button">
-          <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M12 10v4M10 12h4" stroke-linecap="round"/></svg>
-          <b data-i18n="sign.provDrop">Mobile Provision</b>
-          <small data-i18n="sign.provType">.mobileprovision</small>
+      <div class="scard">
+        <div class="shead">
+          <span class="snum">02</span><h3 data-i18n="sign.s2">Signing assets</h3>
+          <span class="stag req" data-i18n="sign.req">Required</span>
+          <button class="schev" type="button" aria-expanded="true" aria-controls="b2" data-t="b2"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
         </div>
-        <input id="provInput" type="file" accept=".mobileprovision,.provisionprofile,application/octet-stream" hidden>
-        <p class="picked" id="provName"></p>
-        <div class="sdrops sdrop" id="p12Drop" tabindex="0" role="button" style="margin-top:12px">
-          <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke-linecap="round"/></svg>
-          <b data-i18n="sign.p12Drop">P12 Certificate</b>
-          <small data-i18n="sign.p12Type">.p12</small>
-        </div>
-        <input id="p12Input" type="file" accept=".p12,.pfx,application/octet-stream" hidden>
-        <p class="picked" id="p12Name"></p>
-        <div class="field">
-          <label for="p12Pw"><span data-i18n="sign.pw">P12 password</span><span data-i18n="sign.pwHint">Required if set</span></label>
-          <div class="pwrow">
-            <input id="p12Pw" type="password" autocomplete="off" spellcheck="false" placeholder="••••••">
-            <button type="button" id="pwEye" aria-label="Show password"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg></button>
+        <div class="sbody" id="b2">
+          <div class="sdrop" id="provDrop" tabindex="0" role="button">
+            <svg class="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>
+            <span class="big" data-i18n="sign.provDrop">Mobile Provision</span>
+            <small data-i18n="sign.provType">.mobileprovision</small>
+          </div>
+          <input id="provInput" type="file" accept=".mobileprovision,.provisionprofile,application/octet-stream" hidden>
+
+          <div class="sdrop" id="p12Drop" tabindex="0" role="button" style="margin-top:12px">
+            <svg class="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>
+            <span class="big" data-i18n="sign.p12Drop">P12 Certificate</span>
+            <small data-i18n="sign.p12Type">.p12</small>
+          </div>
+          <input id="p12Input" type="file" accept=".p12,.pfx,application/octet-stream" hidden>
+
+          <div class="field">
+            <label for="p12Pw"><span data-i18n="sign.pw">P12 password</span><span data-i18n="sign.pwHint">Required if set</span></label>
+            <div class="pwrow">
+              <input id="p12Pw" type="password" autocomplete="off" spellcheck="false" placeholder="••••••••">
+              <button type="button" id="pwEye" aria-label="Show password"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg></button>
+            </div>
           </div>
         </div>
       </div>
 
       <details class="adv">
-        <summary><span class="snum">03</span><span data-i18n="sign.s3">Advanced options</span><span class="stag opt" data-i18n="sign.opt">Optional</span></summary>
-        <div class="field">
-          <label for="advBid" data-i18n="sign.bid">Bundle ID</label>
-          <div class="urlrow"><input id="advBid" type="text" autocomplete="off" spellcheck="false" placeholder="com.example.app"></div>
-        </div>
-        <div class="field">
-          <label for="advName" data-i18n="sign.name">Display name</label>
-          <div class="urlrow"><input id="advName" type="text" autocomplete="off" maxlength="40" placeholder="My App"></div>
-        </div>
-        <div class="field">
-          <label for="advVer" data-i18n="sign.ver">Version</label>
-          <div class="urlrow"><input id="advVer" type="text" autocomplete="off" inputmode="numeric" placeholder="2.0"></div>
+        <summary>
+          <span class="snum">03</span><h3 data-i18n="sign.s3">Advanced options</h3>
+          <span class="stag opt" data-i18n="sign.opt">Optional</span>
+          <svg class="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+        </summary>
+        <div class="sbody">
+          <div class="field">
+            <label for="advBid" data-i18n="sign.bid">Bundle ID</label>
+            <div class="urlrow"><input id="advBid" type="text" autocomplete="off" spellcheck="false" placeholder="com.example.app"></div>
+          </div>
+          <div class="field">
+            <label for="advName" data-i18n="sign.name">Display name</label>
+            <div class="urlrow"><input id="advName" type="text" autocomplete="off" maxlength="40" placeholder="My App"></div>
+          </div>
+          <div class="field">
+            <label for="advVer" data-i18n="sign.ver">Version</label>
+            <div class="urlrow"><input id="advVer" type="text" autocomplete="off" inputmode="numeric" placeholder="1.0"></div>
+          </div>
         </div>
       </details>
 
-      <div class="hint" id="signHint">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1" stroke-linecap="round"/></svg>
-        <span id="signHintTxt"></span>
-      </div>
-
       <button class="signbtn" id="signGo" disabled>
-        <svg viewBox="0 0 24 24"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 21h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span data-i18n="sign.go">Sign application</span>
+        <span id="signGoTxt" data-i18n="sign.go">Sign application</span>
+        <svg viewBox="0 0 24 24"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></svg>
       </button>
 
-      <div class="outbox" id="outBox">
-        <b data-i18n="sign.doneT">Signed</b>
-        <p data-i18n="sign.doneBody">Your .ipa is signed and ready. Download it, or open the share sheet and send it to ESign or KSign to install it.</p>
-        <div class="acts">
-          <a class="btn solid" id="outDl" download="signed.ipa" data-i18n="sign.download">Download .ipa</a>
-          <button class="btn" id="outShare" data-i18n="sign.share">Share / open in signer</button>
-          <button class="btn" id="outReset" data-i18n="sign.again">Sign another</button>
-        </div>
+      <div class="signedbox" id="signedBox">
+        <h3 data-i18n="sign.signedApps">Signed apps</h3>
+        <div id="signedList"></div>
+        <button class="signmore" type="button" id="signMore"><span data-i18n="sign.signMore">Sign more</span><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 3v6h-6"/></svg></button>
       </div>
 
-      <div class="head" style="margin-top:36px"><h2><small data-i18n="sign.aboutT">How it works</small><span data-i18n="sign.aboutH">Local, not server</span></h2></div>
-      <p style="color:var(--muted);font-size:15.5px" data-i18n="sign.aboutP">The engine is zsign compiled to WebAssembly and it runs on your device. The .p12 and the profile never leave the phone. The result is signed with your certificate, so it installs as long as the certificate is valid and the device UDID is registered in the profile.</p>
+      <div class="head" style="margin-top:36px"><h2><small data-i18n="sign.aboutT">Where it runs</small><span data-i18n="sign.aboutH">On your device, not on a server</span></h2></div>
+      <p style="color:var(--muted);font-size:15.5px" data-i18n="sign.aboutP">The engine is zsign compiled to WebAssembly and it runs inside this page. The .p12 and the profile never leave the phone. So that the OTA install can work, only the already-signed .ipa is uploaded to a temporary host and disappears from there on its own.</p>
     </div>
   </div>
 
@@ -659,7 +710,7 @@ details.adv[open] summary{margin-bottom:4px}
         <div class="step"><h4 data-i18n="gs1.t">Load the certificate</h4><p data-i18n="gs1.d">Download a package from <a href="#/certs">Certificates</a> and unzip it in Files.</p></div>
         <div class="step"><h4 data-i18n="gs2.t">Import it into the app</h4><p data-i18n="gs2.d">In the certificates section import the <code>.p12</code> and <code>.mobileprovision</code> with its password.</p></div>
         <div class="step"><h4 data-i18n="gs3.t">Sign the IPA</h4><p data-i18n="gs3.d">Add the IPA, choose the certificate and sign. When done, install the result.</p></div>
-        <div class="step"><h4 data-i18n="gs4.t">Or use the web signer</h4><p data-i18n="gs4.d">The <a href="#/sign">Sign</a> section signs the .ipa right here, without opening ESign or KSign.</p></div>
+        <div class="step"><h4 data-i18n="gs4.t">Or use the web signer</h4><p data-i18n="gs4.d">The <a href="#/sign">Sign</a> section signs the .ipa right here and installs it straight from the same page.</p></div>
       </div>
 
       <div class="head" style="margin-top:40px"><h2><small data-i18n="guide.faqSmall">Asking the seal</small><span data-i18n="guide.faqH">Frequent questions</span></h2></div>
@@ -695,7 +746,6 @@ details.adv[open] summary{margin-bottom:4px}
 
 <div class="ovl" id="ovl">
   <div class="box">
-    <div class="spin" id="ovlSpin"></div>
     <p id="ovlTxt"></p>
     <button class="btn" id="ovlClose" hidden data-i18n="sign.close">Close</button>
   </div>
@@ -726,26 +776,27 @@ en:{
  'warn':'You are outside Safari on iPhone. OTA links <b>only launch from Safari</b>.',
  'bar.seals':'seals','bar.first':'install the profile first','search.ph':'Search company…','badge.new':'NEW','card.install':'Install',
  'sign.eyebrow':'Local signing · WASM','sign.title':'Sign',
- 'sign.desc':'Sign an .ipa with your own .p12 certificate and .mobileprovision profile. Everything runs in this browser: nothing is uploaded anywhere.',
+ 'sign.desc':'Sign an .ipa with your own .p12 certificate and .mobileprovision profile. The signing runs in this browser.',
  'sign.s1':'Select IPA','sign.s2':'Signing assets','sign.s3':'Advanced options',
  'sign.req':'Required','sign.opt':'Optional','sign.file':'File','sign.url':'URL','sign.fetch':'Fetch',
- 'sign.drop':'Drop the .ipa here','sign.or':'or tap to browse','sign.types':'.ipa · .tipa',
+ 'sign.or':'or click to browse','sign.types':'.ipa / .tipa · multiple files supported','sign.addMore':'+ Add more IPAs',
  'sign.provDrop':'Mobile Provision','sign.provType':'.mobileprovision',
  'sign.p12Drop':'P12 Certificate','sign.p12Type':'.p12',
  'sign.pw':'P12 password','sign.pwHint':'Required if set',
  'sign.bid':'Bundle ID','sign.name':'Display name','sign.ver':'Version',
- 'sign.go':'Sign application',
- 'sign.missing':'Missing:','sign.ready':'All three files loaded. Ready to sign.',
- 'sign.loading':'Loading the signing engine…','sign.working':'Signing, do not close this tab…',
- 'sign.doneT':'Signed','sign.doneBody':'Your .ipa is signed and ready. Download it, or open the share sheet and send it to ESign or KSign to install it.',
- 'sign.download':'Download .ipa','sign.share':'Share / open in signer','sign.again':'Sign another',
- 'sign.aboutT':'How it works','sign.aboutH':'Local, not server',
- 'sign.aboutP':'The engine is zsign compiled to WebAssembly and it runs on your device. The .p12 and the profile never leave the phone. The result is signed with your certificate, so it installs as long as the certificate is valid and the device UDID is registered in the profile.',
+ 'sign.go':'Sign application','sign.signing':'Signing…','sign.uploading':'Publishing for OTA…',
+ 'sign.signedApps':'Signed apps','sign.signMore':'Sign more',
+ 'sign.install':'Install App','sign.download':'Download IPA','sign.qr':'QR Code','sign.copyUrl':'Copy URL','sign.copyDl':'Copy DL Link',
+ 'sign.openIos':'Open this page on your iOS device to install via OTA.','sign.signedWith':'Signed with',
+ 'sign.noIpa':'1 IPA ready to sign','sign.nIpa':'IPAs ready to sign',
+ 'sign.done':'Ready','sign.pubErr':'Could not publish for OTA. Use Download IPA.',
+ 'sign.aboutT':'Where it runs','sign.aboutH':'On your device, not on a server',
+ 'sign.aboutP':'The engine is zsign compiled to WebAssembly and it runs inside this page. The .p12 and the profile never leave the phone. So that the OTA install can work, only the already-signed .ipa is uploaded to a temporary host and disappears from there on its own.',
  'sign.close':'Close',
  'sign.errEngine':'The signing engine could not be loaded. Check your connection and try again.',
  'sign.errIpa':'That file is not an .ipa.','sign.errProv':'That file is not a .mobileprovision.','sign.errP12':'That file is not a .p12.',
  'sign.needAll':'Select the IPA, the mobileprovision and the p12 first.',
- 'sign.fetched':'Fetched from URL','sign.errFetch':'Could not fetch that URL (CORS or 404).',
+ 'sign.errFetch':'Could not fetch that URL (CORS or 404).',
  'dns.eyebrow':'Step zero · required','dns.title':'DNS Profile',
  'dns.desc':'The ZetaSing profile configures the device DNS and also puts ZetaSing on your home screen with its icon, like an app. It is installed once.',
  'panel.t':'Install ZetaSing profile',
@@ -783,7 +834,7 @@ en:{
  'gs1.t':'Load the certificate','gs1.d':'Download a package from <a href="#/certs">Certificates</a> and unzip it in Files.',
  'gs2.t':'Import it into the app','gs2.d':'In the certificates section import the <code>.p12</code> and <code>.mobileprovision</code> with its password.',
  'gs3.t':'Sign the IPA','gs3.d':'Add the IPA, choose the certificate and sign. When done, install the result.',
- 'gs4.t':'Or use the web signer','gs4.d':'The <a href="#/sign">Sign</a> section signs the .ipa right here, without opening ESign or KSign.',
+ 'gs4.t':'Or use the web signer','gs4.d':'The <a href="#/sign">Sign</a> section signs the .ipa right here and installs it straight from the same page.',
  'guide.faqSmall':'Asking the seal','guide.faqH':'Frequent questions',
  'f1.q':'Nothing happens when I tap "Install"','f1.a':'It is almost always one of two: you are not in Safari, or the DNS profile is missing. Open the page in Safari and try again.',
  'f2.q':'"Cannot connect to server"','f2.a':'The DNS is missing or the OTA server is saturated. Install the profile, restart and try another certificate.',
@@ -821,26 +872,27 @@ es:{
  'warn':'Estás fuera de Safari en iPhone. Los enlaces OTA <b>solo se lanzan desde Safari</b>.',
  'bar.seals':'sellos','bar.first':'instala el perfil primero','search.ph':'Buscar empresa…','badge.new':'NUEVO','card.install':'Instalar',
  'sign.eyebrow':'Firma local · WASM','sign.title':'Firmar',
- 'sign.desc':'Firma un .ipa con tu propio certificado .p12 y tu perfil .mobileprovision. Todo se ejecuta en este navegador: no se sube nada a ningún sitio.',
+ 'sign.desc':'Firma un .ipa con tu propio certificado .p12 y tu perfil .mobileprovision. La firma se ejecuta en este navegador.',
  'sign.s1':'Selecciona el IPA','sign.s2':'Archivos de firma','sign.s3':'Opciones avanzadas',
  'sign.req':'Obligatorio','sign.opt':'Opcional','sign.file':'Archivo','sign.url':'URL','sign.fetch':'Traer',
- 'sign.drop':'Suelta aquí el .ipa','sign.or':'o toca para buscarlo','sign.types':'.ipa · .tipa',
+ 'sign.or':'o toca para buscarlo','sign.types':'.ipa / .tipa · varios archivos','sign.addMore':'+ Añadir más IPAs',
  'sign.provDrop':'Mobile Provision','sign.provType':'.mobileprovision',
  'sign.p12Drop':'Certificado P12','sign.p12Type':'.p12',
  'sign.pw':'Contraseña del P12','sign.pwHint':'Obligatoria si tiene',
  'sign.bid':'Bundle ID','sign.name':'Nombre visible','sign.ver':'Versión',
- 'sign.go':'Firmar aplicación',
- 'sign.missing':'Falta:','sign.ready':'Los tres archivos están cargados. Listo para firmar.',
- 'sign.loading':'Cargando el motor de firma…','sign.working':'Firmando, no cierres esta pestaña…',
- 'sign.doneT':'Firmado','sign.doneBody':'Tu .ipa está firmado y listo. Descárgalo, o abre el menú de compartir y mándalo a ESign o KSign para instalarlo.',
- 'sign.download':'Descargar .ipa','sign.share':'Compartir / abrir en el firmador','sign.again':'Firmar otro',
- 'sign.aboutT':'Cómo funciona','sign.aboutH':'Local, no servidor',
- 'sign.aboutP':'El motor es zsign compilado a WebAssembly y se ejecuta en tu dispositivo. El .p12 y el perfil no salen del teléfono. El resultado queda firmado con tu certificado, así que se instala mientras el certificado sea válido y el UDID del dispositivo esté en el perfil.',
+ 'sign.go':'Firmar aplicación','sign.signing':'Firmando…','sign.uploading':'Publicando para OTA…',
+ 'sign.signedApps':'Apps firmadas','sign.signMore':'Firmar más',
+ 'sign.install':'Instalar app','sign.download':'Descargar IPA','sign.qr':'Código QR','sign.copyUrl':'Copiar URL','sign.copyDl':'Copiar enlace DL',
+ 'sign.openIos':'Abre esta página en tu dispositivo iOS para instalar por OTA.','sign.signedWith':'Firmado con',
+ 'sign.noIpa':'1 IPA listo para firmar','sign.nIpa':'IPAs listos para firmar',
+ 'sign.done':'Listo','sign.pubErr':'No se pudo publicar para OTA. Usa Descargar IPA.',
+ 'sign.aboutT':'Dónde se firma','sign.aboutH':'En tu dispositivo, no en un servidor',
+ 'sign.aboutP':'El motor es zsign compilado a WebAssembly y se ejecuta dentro de esta página. El .p12 y el perfil no salen del teléfono. Para que la instalación OTA funcione, solo se sube el .ipa ya firmado a un host temporal, del que desaparece solo.',
  'sign.close':'Cerrar',
  'sign.errEngine':'No se pudo cargar el motor de firma. Revisa tu conexión e inténtalo otra vez.',
  'sign.errIpa':'Ese archivo no es un .ipa.','sign.errProv':'Ese archivo no es un .mobileprovision.','sign.errP12':'Ese archivo no es un .p12.',
  'sign.needAll':'Selecciona primero el IPA, el mobileprovision y el p12.',
- 'sign.fetched':'Descargado desde la URL','sign.errFetch':'No se pudo descargar esa URL (CORS o 404).',
+ 'sign.errFetch':'No se pudo descargar esa URL (CORS o 404).',
  'dns.eyebrow':'Paso cero · obligatorio','dns.title':'Perfil DNS',
  'dns.desc':'El perfil de ZetaSing configura el DNS del dispositivo y, además, deja ZetaSing en tu pantalla de inicio con su icono, como una app. Se instala una sola vez.',
  'panel.t':'Instalar perfil ZetaSing',
@@ -878,7 +930,7 @@ es:{
  'gs1.t':'Carga el certificado','gs1.d':'Descarga un paquete de <a href="#/certs">Certificados</a> y descomprímelo en Archivos.',
  'gs2.t':'Impórtalo en la app','gs2.d':'En la sección de certificados importa el <code>.p12</code> y el <code>.mobileprovision</code> con su contraseña.',
  'gs3.t':'Firma la IPA','gs3.d':'Añade el IPA, elige el certificado y firma. Al terminar, instala el resultado.',
- 'gs4.t':'O usa el firmador web','gs4.d':'La sección <a href="#/sign">Firmar</a> firma el .ipa aquí mismo, sin abrir ESign ni KSign.',
+ 'gs4.t':'O usa el firmador web','gs4.d':'La sección <a href="#/sign">Firmar</a> firma el .ipa aquí mismo y lo instala desde la misma página.',
  'guide.faqSmall':'Consultas al sello','guide.faqH':'Preguntas frecuentes',
  'f1.q':'No pasa nada al pulsar «Instalar»','f1.a':'Casi siempre es una de dos: no estás en Safari, o falta el perfil DNS. Abre la página desde Safari y vuelve a intentarlo.',
  'f2.q':'Sale «No se puede conectar con el servidor»','f2.a':'Falta el DNS o el servidor OTA está saturado. Instala el perfil, reinicia y prueba otro certificado.',
@@ -1016,6 +1068,7 @@ const toast=m=>{const el=$('#toast');el.textContent=m;el.classList.add('on');cle
 function copy(v,msg){const d=()=>toast(msg||t('toast.copy'));
  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(v).then(d).catch(fb)}else fb();
  function fb(){const a=document.createElement('textarea');a.value=v;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();try{document.execCommand('copy');d()}catch(e){toast('…')}a.remove()}}
+window.__copy = copy;
 const IC_DL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>';
 
 function card(d,img){
@@ -1163,207 +1216,358 @@ window.addEventListener('hashchange',route);
 applyLang();
 </script>
 
-<!-- ================= FIRMADOR (módulo) ================= -->
+<!-- ================= FIRMADOR ================= -->
 <script type="module">
 const ZSIGN_URL = 'https://cdn.jsdelivr.net/npm/zsign-wasm@0.0.4/dist/runtime.js';
+const SITE = 'https://zeta-sing.vercel.app';
 const tt = k => (window.__t ? window.__t(k) : k);
 const el = id => document.getElementById(id);
-const S = { ipa:null, ipaName:'', prov:null, p12:null, out:null, outName:'', busy:false };
+const S = { ipas: [], prov: null, provName: '', p12: null, p12Name: '', results: [], busy: false };
 
-/* ---- aviso de faltantes ---- */
-function missingList(){
+/* ---------- plegado ---------- */
+document.querySelectorAll('.schev').forEach(b => {
+  b.addEventListener('click', () => {
+    const body = el(b.dataset.t);
+    const open = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', String(!open));
+    body.hidden = open;
+  });
+});
+
+/* ---------- estado del botón ---------- */
+function missing(){
   const m = [];
-  if(!S.ipa) m.push('IPA');
-  if(!S.prov) m.push('mobileprovision');
-  if(!S.p12) m.push('p12');
+  if (!S.ipas.length) m.push('IPA');
+  if (!S.prov) m.push('mobileprovision');
+  if (!S.p12) m.push('p12');
   return m;
 }
-function updateHint(){
-  const hint = el('signHint'), txt = el('signHintTxt'), go = el('signGo');
-  if(!hint || !txt) return;
-  const miss = missingList();
-  go.disabled = S.busy || miss.length > 0;
-  hint.classList.toggle('ok', miss.length === 0);
-  txt.textContent = miss.length ? tt('sign.missing') + ' ' + miss.join(', ') : tt('sign.ready');
+function paintIpa(){
+  const n = S.ipas.length;
+  const big = el('ipaBig');
+  big.textContent = n ? (n === 1 ? tt('sign.noIpa') : n + ' ' + tt('sign.nIpa')) : '';
+  el('ipaDrop').classList.toggle('filled', n > 0);
+  el('ipaMore').hidden = n === 0;
+  el('ipaChips').innerHTML = S.ipas.map((f, i) =>
+    `<div class="ipachip"><svg viewBox="0 0 24 24"><path d="M14 3v5h5"/><path d="M6 3h8l5 5v13H6z"/></svg>
+     <div class="nm"><b>${f.name}</b><span>${(f.size / 1048576).toFixed(2)} MB</span></div>
+     <button type="button" data-rm="${i}"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`).join('');
 }
-window.__signLang = updateHint;
+function paintAssets(){
+  [['provDrop', S.provName, 'prov'], ['p12Drop', S.p12Name, 'p12']].forEach(([id, name, key]) => {
+    const d = el(id);
+    const base = key === 'prov' ? tt('sign.provDrop') : tt('sign.p12Drop');
+    const small = key === 'prov' ? tt('sign.provType') : tt('sign.p12Type');
+    if (name) {
+      d.classList.add('filled');
+      d.innerHTML = `<button class="xcorner" type="button" data-clear="${key}" aria-label="Remove"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button><span class="big">${name}</span>`;
+    } else {
+      d.classList.remove('filled');
+      d.innerHTML = `<svg class="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span class="big">${base}</span><small>${small}</small>`;
+    }
+  });
+}
+function updateGo(){
+  const go = el('signGo');
+  go.disabled = S.busy || missing().length > 0;
+  el('signGoTxt').textContent = S.busy ? tt('sign.signing') : tt('sign.go');
+}
 
-/* ---- overlay ---- */
+/* ---------- overlay ---------- */
 function ovl(text, isErr){
-  const o = el('ovl'), s = el('ovlSpin'), p = el('ovlTxt'), c = el('ovlClose');
+  const o = el('ovl');
   o.classList.add('on');
-  s.style.display = isErr ? 'none' : '';
-  p.className = isErr ? 'err' : '';
-  p.textContent = text;
-  c.hidden = !isErr;
+  el('ovlTxt').className = isErr ? 'err' : '';
+  el('ovlTxt').textContent = text;
+  el('ovlClose').hidden = !isErr;
 }
 function ovlOff(){ el('ovl').classList.remove('on'); }
 el('ovlClose').onclick = ovlOff;
 
-/* ---- helpers ---- */
-const extOk = (n, list) => list.some(e => n.toLowerCase().endsWith(e));
-async function readBytes(file){
-  const buf = await file.arrayBuffer();
-  return new Uint8Array(buf);
+/* ---------- helpers ---------- */
+const okExt = (n, l) => l.some(e => n.toLowerCase().endsWith(e));
+const isZip = b => b.length > 4 && b[0] === 0x50 && b[1] === 0x4B;
+async function addIpa(file){
+  if (!file) return;
+  if (!okExt(file.name, ['.ipa', '.tipa'])) { ovl(tt('sign.errIpa'), true); return; }
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  if (!isZip(bytes)) { ovl(tt('sign.errIpa'), true); return; }
+  S.ipas.push({ bytes, name: file.name, size: file.size });
+  paintIpa(); updateGo();
 }
-function setPicked(id, name){
-  const p = el(id);
-  p.textContent = name || '';
-  p.classList.toggle('on', !!name);
-}
-function resetAll(){
-  S.ipa = S.prov = S.p12 = null; S.ipaName = '';
-  setPicked('ipaName',''); setPicked('provName',''); setPicked('p12Name','');
-  el('ipaInput').value = ''; el('provInput').value = ''; el('p12Input').value = '';
-  el('p12Pw').value = '';
-  el('outBox').classList.remove('on');
-  updateHint();
-}
+el('ipaInput').addEventListener('change', async e => {
+  for (const f of e.target.files) await addIpa(f);
+  e.target.value = '';
+});
+el('ipaChips').addEventListener('click', e => {
+  const b = e.target.closest('[data-rm]'); if (!b) return;
+  S.ipas.splice(+b.dataset.rm, 1); paintIpa(); updateGo();
+});
+el('ipaMore').addEventListener('click', () => el('ipaInput').click());
 
-/* ---- selección: IPA por archivo ---- */
-async function takeIpa(file){
-  if(!file) return;
-  if(!extOk(file.name, ['.ipa','.tipa'])){ ovl(tt('sign.errIpa'), true); return; }
-  S.ipa = await readBytes(file);
-  if(S.ipa.length < 4 || S.ipa[0] !== 0x50 || S.ipa[1] !== 0x4B){ S.ipa = null; ovl(tt('sign.errIpa'), true); return; }
-  S.ipaName = file.name;
-  setPicked('ipaName', file.name + ' · ' + (file.size/1048576).toFixed(1) + ' MB');
-  updateHint();
-}
-el('ipaInput').addEventListener('change', e => takeIpa(e.target.files[0]));
+el('provInput').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  if (!okExt(f.name, ['.mobileprovision', '.provisionprofile'])) { ovl(tt('sign.errProv'), true); return; }
+  S.prov = new Uint8Array(await f.arrayBuffer());
+  S.provName = f.name; paintAssets(); updateGo();
+});
+el('p12Input').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  if (!okExt(f.name, ['.p12', '.pfx'])) { ovl(tt('sign.errP12'), true); return; }
+  S.p12 = new Uint8Array(await f.arrayBuffer());
+  S.p12Name = f.name; paintAssets(); updateGo();
+});
 
-/* ---- selección: IPA por URL ---- */
+/* ---------- modo archivo / url ---------- */
 el('ipaMode').addEventListener('click', e => {
-  const b = e.target.closest('.sbtn'); if(!b) return;
+  const b = e.target.closest('.sbtn'); if (!b) return;
   el('ipaMode').querySelectorAll('.sbtn').forEach(x => x.classList.toggle('on', x === b));
-  const url = b.dataset.mode === 'url';
-  el('ipaFileBox').hidden = url;
-  el('ipaUrlBox').hidden = !url;
+  const u = b.dataset.mode === 'url';
+  el('ipaFileBox').hidden = u;
+  el('ipaUrlBox').hidden = !u;
 });
 el('ipaFetch').addEventListener('click', async () => {
-  const u = el('ipaUrl').value.trim();
-  if(!u) return;
-  ovl(tt('sign.loading'));
-  try{
-    const r = await fetch(u);
-    if(!r.ok) throw 0;
+  const u = el('ipaUrl').value.trim(); if (!u) return;
+  ovl(tt('sign.fetch') + '…');
+  try {
+    const r = await fetch(u); if (!r.ok) throw 0;
     const bytes = new Uint8Array(await r.arrayBuffer());
-    if(bytes.length < 4 || bytes[0] !== 0x50 || bytes[1] !== 0x4B) throw 0;
-    S.ipa = bytes;
-    S.ipaName = (u.split('/').pop() || 'app.ipa').split('?')[0];
-    setPicked('ipaName', tt('sign.fetched') + ' · ' + S.ipaName + ' · ' + (bytes.length/1048576).toFixed(1) + ' MB');
-    ovlOff(); updateHint();
-  }catch(e){ ovl(tt('sign.errFetch'), true); }
+    if (!isZip(bytes)) throw 0;
+    const name = (u.split('/').pop() || 'app.ipa').split('?')[0];
+    S.ipas.push({ bytes, name, size: bytes.length });
+    paintIpa(); updateGo(); ovlOff();
+  } catch { ovl(tt('sign.errFetch'), true); }
 });
 
-/* ---- selección: prov y p12 ---- */
-async function takeProv(file){
-  if(!file) return;
-  if(!extOk(file.name, ['.mobileprovision','.provisionprofile'])){ ovl(tt('sign.errProv'), true); return; }
-  S.prov = await readBytes(file);
-  setPicked('provName', file.name); updateHint();
-}
-async function takeP12(file){
-  if(!file) return;
-  if(!extOk(file.name, ['.p12','.pfx'])){ ovl(tt('sign.errP12'), true); return; }
-  S.p12 = await readBytes(file);
-  setPicked('p12Name', file.name); updateHint();
-}
-el('provInput').addEventListener('change', e => takeProv(e.target.files[0]));
-el('p12Input').addEventListener('change', e => takeP12(e.target.files[0]));
-
-/* ---- drop zones ---- */
-[['ipaDrop','ipaInput'],['provDrop','provInput'],['p12Drop','p12Input']].forEach(([dropId, inputId]) => {
-  const d = el(dropId), i = el(inputId);
-  d.addEventListener('click', () => i.click());
-  d.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); i.click(); } });
-  ['dragenter','dragover'].forEach(ev => d.addEventListener(ev, e => { e.preventDefault(); d.classList.add('over'); }));
-  ['dragleave','dragend'].forEach(ev => d.addEventListener(ev, () => d.classList.remove('over')));
-  d.addEventListener('drop', e => {
+/* ---------- drop ---------- */
+[['ipaDrop', 'ipa'], ['provDrop', 'prov'], ['p12Drop', 'p12']].forEach(([id, kind]) => {
+  const d = el(id);
+  d.addEventListener('click', e => {
+    if (e.target.closest('[data-clear]')) return;
+    el(kind === 'ipa' ? 'ipaInput' : kind + 'Input').click();
+  });
+  d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); d.click(); } });
+  ['dragenter', 'dragover'].forEach(ev => d.addEventListener(ev, e => { e.preventDefault(); d.classList.add('over'); }));
+  ['dragleave', 'dragend'].forEach(ev => d.addEventListener(ev, () => d.classList.remove('over')));
+  d.addEventListener('drop', async e => {
     e.preventDefault(); d.classList.remove('over');
-    const f = e.dataTransfer.files[0];
-    if(inputId === 'ipaInput') takeIpa(f);
-    else if(inputId === 'provInput') takeProv(f);
-    else takeP12(f);
+    const f = e.dataTransfer.files[0]; if (!f) return;
+    if (kind === 'ipa') await addIpa(f);
+    else {
+      el(kind + 'Input').files = e.dataTransfer.files;
+      el(kind + 'Input').dispatchEvent(new Event('change'));
+    }
   });
 });
+el('p12Drop').addEventListener('click', e => {
+  const c = e.target.closest('[data-clear]');
+  if (c) { e.stopPropagation(); S[c.dataset.clear] = null; S[c.dataset.clear + 'Name'] = ''; paintAssets(); updateGo(); }
+}, true);
 
-/* ---- ver contraseña ---- */
 el('pwEye').addEventListener('click', () => {
-  const i = el('p12Pw');
-  i.type = i.type === 'password' ? 'text' : 'password';
+  const i = el('p12Pw'); i.type = i.type === 'password' ? 'text' : 'password';
 });
 
-/* ---- motor ---- */
+/* ---------- motor ---------- */
 let engine = null;
 async function getEngine(){
-  if(engine) return engine;
+  if (engine) return engine;
   const mod = await import(/* @vite-ignore */ ZSIGN_URL);
   engine = await mod.ZsignWasmResigner.create();
-  try { engine.setLogLevel(0); } catch(e) {}
+  try { engine.setLogLevel(0); } catch {}
   return engine;
 }
 
-/* ---- firmar ---- */
-el('signGo').addEventListener('click', async () => {
-  if(S.busy) return;
-  if(missingList().length){ ovl(tt('sign.needAll'), true); return; }
-  S.busy = true; updateHint();
-  el('outBox').classList.remove('on');
+/* ---------- host temporal ---------- */
+const HOSTS = [
+  async (blob, name) => {
+    const fd = new FormData(); fd.append('file', blob, name);
+    const r = await fetch('https://0x0.st', { method: 'POST', body: fd });
+    if (!r.ok) throw 0;
+    const u = (await r.text()).trim();
+    if (!u.startsWith('https://')) throw 0;
+    return u;
+  },
+  async (blob, name) => {
+    const fd = new FormData();
+    fd.append('reqtype', 'fileupload'); fd.append('fileToUpload', blob, name);
+    const r = await fetch('https://catbox.moe/user/api.php', { method: 'POST', body: fd });
+    if (!r.ok) throw 0;
+    const u = (await r.text()).trim();
+    if (!u.startsWith('https://')) throw 0;
+    return u;
+  },
+  async (blob, name) => {
+    const fd = new FormData(); fd.append('file', blob, name);
+    const r = await fetch('https://tmpfiles.org/api/v1/upload', { method: 'POST', body: fd });
+    if (!r.ok) throw 0;
+    const j = await r.json();
+    const u = j && j.data && j.data.url;
+    if (!u) throw 0;
+    return u.replace('tmpfiles.org/', 'tmpfiles.org/dl/');
+  }
+];
+async function upload(blob, name){
+  for (const h of HOSTS){
+    try { return await h(blob, name); } catch {}
+  }
+  throw new Error('upload');
+}
 
-  try{
-    ovl(tt('sign.loading'));
+/* ---------- plist + shim ---------- */
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function buildPlist(ipaUrl, bundleId, title, version){
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict><key>items</key><array><dict>
+<key>assets</key><array>
+<dict><key>kind</key><string>software-package</string><key>url</key><string>${esc(ipaUrl)}</string></dict>
+<dict><key>kind</key><string>display-image</string><key>needs-shine</key><false/><key>url</key><string>${SITE}/img/icon.png</string></dict>
+<dict><key>kind</key><string>full-size-image</string><key>needs-shine</key><false/><key>url</key><string>${SITE}/img/icon.png</string></dict>
+</array>
+<key>metadata</key><dict>
+<key>bundle-identifier</key><string>${esc(bundleId)}</string>
+<key>bundle-version</key><string>${esc(version)}</string>
+<key>kind</key><string>software</string>
+<key>title</key><string>${esc(title)}</string>
+</dict></dict></array></dict></plist>`;
+}
+function buildShim(itms, title){
+  return `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install ${esc(title)}</title>
+<style>body{font-family:-apple-system,system-ui,sans-serif;background:#141010;color:#f7ede5;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:24px}
+a{display:inline-block;margin-top:18px;padding:16px 30px;border-radius:14px;background:linear-gradient(135deg,#f0573f,#ef4d3f);color:#fff;text-decoration:none;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+p{color:#9c8b81;font-size:14px}</style>
+<p>Opening the installer…</p><a href="${esc(itms)}">Install ${esc(title)}</a>
+<script>location.href=${JSON.stringify(itms)}</script>`;
+}
+function bundleFromProv(bytes){
+  try {
+    const s = new TextDecoder('latin1').decode(bytes);
+    const m = s.match(/<key>application-identifier<\/key>\s*<string>([^<]+)<\/string>/);
+    if (m) return m[1].split('.').slice(1).join('.');
+  } catch {}
+  return 'com.zetasing.app';
+}
+
+/* ---------- resultados ---------- */
+function paintResults(){
+  const box = el('signedBox'), list = el('signedList');
+  box.classList.toggle('on', S.results.length > 0);
+  list.innerHTML = S.results.map((r, i) => {
+    const ready = !!r.itms;
+    return `<div class="rescard">
+      <div class="ricon"><img src="/img/icon.png" alt=""></div>
+      <h4>${esc(r.title)}</h4>
+      <div class="ver">v${esc(r.version)}</div>
+      <div class="bid">${esc(r.bundle)}</div>
+      ${r.pending ? `<div class="sstatus" style="margin-top:16px"><span class="sp"></span><span>${tt('sign.uploading')}</span></div>` : ''}
+      <button class="installbig" data-inst="${i}" ${ready ? '' : 'disabled'}>${tt('sign.install')}</button>
+      <button class="dlbtn" data-dl="${i}">${tt('sign.download')}</button>
+      <div class="qrrow">
+        <button class="qrbtn" data-qr="${i}" ${ready ? '' : 'disabled'}>${tt('sign.qr')}</button>
+        <button class="qrbtn" data-cu="${i}" ${ready ? '' : 'disabled'}>${tt('sign.copyUrl')}</button>
+        <button class="qrbtn" data-cd="${i}" ${ready ? '' : 'disabled'}>${tt('sign.copyDl')}</button>
+      </div>
+      <div class="qrbox" id="qr${i}"></div>
+      <p class="resnote">${r.err ? tt('sign.pubErr') : tt('sign.openIos')}</p>
+      <div class="signedwith">${tt('sign.signedWith')} <b>ZetaSing</b></div>
+    </div>`;
+  }).join('');
+}
+window.__signLang = () => { paintIpa(); paintAssets(); updateGo(); paintResults(); };
+
+el('signedList').addEventListener('click', e => {
+  const inst = e.target.closest('[data-inst]');
+  const dl = e.target.closest('[data-dl]');
+  const qr = e.target.closest('[data-qr]');
+  const cu = e.target.closest('[data-cu]');
+  const cd = e.target.closest('[data-cd]');
+  if (inst) { const r = S.results[+inst.dataset.inst]; if (r && r.itms) location.href = r.itms; return; }
+  if (dl) { const r = S.results[+dl.dataset.dl]; if (r) { const a = document.createElement('a'); a.href = URL.createObjectURL(r.blob); a.download = r.fileName; a.click(); } return; }
+  if (qr) {
+    const i = +qr.dataset.qr, box = el('qr' + i);
+    const on = box.classList.toggle('on');
+    if (on && !box.innerHTML) {
+      const r = S.results[i];
+      const img = document.createElement('img');
+      img.alt = 'QR';
+      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=8&data=' + encodeURIComponent(r.page || r.itms);
+      box.appendChild(img);
+    }
+    return;
+  }
+  if (cu) { const r = S.results[+cu.dataset.cu]; if (r) window.__copy(r.page || r.itms); return; }
+  if (cd) { const r = S.results[+cd.dataset.cd]; if (r) window.__copy(r.itms); return; }
+});
+
+/* ---------- firmar ---------- */
+el('signGo').addEventListener('click', async () => {
+  if (S.busy) return;
+  if (missing().length) { ovl(tt('sign.needAll'), true); return; }
+  S.busy = true; updateGo();
+
+  const bundleAdv = el('advBid').value.trim();
+  const nameAdv = el('advName').value.trim();
+  const verAdv = el('advVer').value.trim();
+  const pass = el('p12Pw').value || '';
+  const fallbackBundle = bundleFromProv(S.prov);
+
+  try {
+    ovl(tt('sign.signing') + '…');
     const r = await getEngine();
 
-    ovl(tt('sign.working'));
-    await new Promise(res => requestAnimationFrame(() => setTimeout(res, 60)));
+    for (let i = 0; i < S.ipas.length; i++) {
+      const item = S.ipas[i];
+      el('signGoTxt').textContent = tt('sign.signing') + ' ' + (i + 1) + '/' + S.ipas.length;
+      el('ovlTxt').textContent = tt('sign.signing') + ' ' + (i + 1) + '/' + S.ipas.length;
+      await new Promise(res => requestAnimationFrame(() => setTimeout(res, 40)));
 
-    const out = await r.signIpa(S.ipa, {
-      pkey: S.p12,
-      prov: S.prov,
-      password: el('p12Pw').value || '',
-      adhoc: false,
-      forceSign: true,
-      zipLevel: 6,
-      bundleId: el('advBid').value.trim(),
-      displayName: el('advName').value.trim(),
-      bundleVersion: el('advVer').value.trim()
-    });
+      const base = item.name.replace(/\.(ipa|tipa)$/i, '');
+      const bundle = bundleAdv || fallbackBundle;
+      const title = nameAdv || base;
+      const version = verAdv || '1.0';
 
-    S.out = new Blob([out], { type: 'application/octet-stream' });
-    S.outName = (S.ipaName.replace(/\.(ipa|tipa)$/i, '') || 'app') + '-signed.ipa';
+      const out = await r.signIpa(item.bytes, {
+        pkey: S.p12, prov: S.prov, password: pass,
+        adhoc: false, forceSign: true, zipLevel: 6,
+        bundleId: bundleAdv, displayName: nameAdv, bundleVersion: verAdv
+      });
 
-    const link = el('outDl');
-    link.href = URL.createObjectURL(S.out);
-    link.download = S.outName;
-    el('outBox').classList.add('on');
+      const res = {
+        blob: new Blob([out], { type: 'application/octet-stream' }),
+        fileName: base + '-signed.ipa',
+        title, version, bundle, itms: '', page: '', pending: true
+      };
+      S.results.push(res); paintResults();
+      el('signedBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      try {
+        const ipaUrl = await upload(res.blob, res.fileName);
+        const plistUrl = await upload(new Blob([buildPlist(ipaUrl, bundle, title, version)], { type: 'application/xml' }), 'manifest.plist');
+        res.itms = 'itms-services://?action=download-manifest&url=' + encodeURIComponent(plistUrl);
+        res.page = await upload(new Blob([buildShim(res.itms, title)], { type: 'text/html' }), 'install.html');
+      } catch {
+        res.err = true;
+      }
+      res.pending = false;
+      paintResults();
+    }
     ovlOff();
-    el('outBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }catch(err){
-    ovl((err && err.message ? err.message : String(err)), true);
-  }finally{
-    S.busy = false; updateHint();
+  } catch (err) {
+    ovl(err && err.message ? err.message : String(err), true);
+  } finally {
+    S.busy = false; updateGo();
   }
 });
 
-/* ---- compartir ---- */
-el('outShare').addEventListener('click', async () => {
-  if(!S.out) return;
-  const file = new File([S.out], S.outName, { type: 'application/octet-stream' });
-  if(navigator.canShare && navigator.canShare({ files: [file] })){
-    try { await navigator.share({ files: [file], title: S.outName }); return; } catch(e) {}
-  }
-  el('outDl').click();
-});
-
-el('outReset').addEventListener('click', () => {
-  resetAll();
-  el('ipaUrl').value = '';
-  el('advBid').value = ''; el('advName').value = ''; el('advVer').value = '';
+el('signMore').addEventListener('click', () => {
+  S.ipas = []; S.results = [];
+  paintIpa(); paintResults(); updateGo();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-updateHint();
+paintIpa(); paintAssets(); updateGo(); paintResults();
 </script>
 </body>
 </html>
