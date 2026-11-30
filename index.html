@@ -805,7 +805,7 @@ en:{
  'sign.otaNote':'Open this page on your iOS device to install via OTA.',
  'sign.signedWith':'Signed with ZetaSing','sign.statusOk':'Ready','sign.statusFail':'Failed',
  'sign.errUpload':'Could not host the file. You can still download it.',
- 'sign.retry':'Retry','sign.errHost':'Could not upload to any provider. Tap retry on the item.',
+ 'sign.retry':'Retry','sign.errHost':'Could not upload the file. Check your connection and tap retry on the item.',
  'sign.profExpired':'The provisioning profile is expired. iOS will reject the install.',
  'sign.profNoAppId':'The profile has no application-identifier; the bundle ID was generated.',
  'sign.aboutT':'Where it runs','sign.aboutH':'On your device, not on a server',
@@ -910,7 +910,7 @@ es:{
  'sign.otaNote':'Abre esta página en tu dispositivo iOS para instalar por OTA.',
  'sign.signedWith':'Firmado con ZetaSing','sign.statusOk':'Listo','sign.statusFail':'Falló',
  'sign.errUpload':'No se pudo alojar el archivo. Aún puedes descargarlo.',
- 'sign.retry':'Reintentar','sign.errHost':'No se pudo subir a ningún proveedor. Toca reintentar en el elemento.',
+ 'sign.retry':'Reintentar','sign.errHost':'No se pudo subir el archivo. Revisa la conexión y toca reintentar en el elemento.',
  'sign.profExpired':'El perfil de aprovisionamiento está caducado. iOS rechazará la instalación.',
  'sign.profNoAppId':'El perfil no trae application-identifier; el bundle ID se generó.',
  'sign.aboutT':'Dónde se firma','sign.aboutH':'En tu dispositivo, no en un servidor',
@@ -1258,14 +1258,20 @@ applyLang();
 const ZSIGN_URL = 'https://cdn.jsdelivr.net/npm/zsign-wasm@0.0.4/dist/runtime.js';
 const JSZIP_URL = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm';
 
-/* Proveedores en orden. max = MB admitidos; si un host da 413 se descarta. */
+/* 1º: subida directa a Vercel Blob desde el navegador.
+   Si falla o no hay token, se cae a los proveedores gratuitos. */
+const USE_BLOB = true;
+const BLOB_ROUTE = '/api/blob-upload';
+
 const HOSTS = [
-  { id:'uguu',   name:'uguu',      url:'https://uguu.se/upload.php', field:'files[]', max:120 },
-  { id:'temp',   name:'temp.sh',   url:'https://temp.sh/upload', field:'file', max:3000 },
-  { id:'litter', name:'litterbox', url:'https://litterbox.catbox.moe/resources/internals/api.php', field:'fileToUpload', extra:{ reqtype:'fileupload', time:'72h' }, max:900 },
-  { id:'catbox', name:'catbox',    url:'https://catbox.moe/user/api.php', field:'fileToUpload', extra:{ reqtype:'fileupload' }, max:190 }
+  { id:'litter',   name:'litterbox', url:'https://litterbox.catbox.moe/resources/internals/api.php', field:'fileToUpload', extra:{ reqtype:'fileupload', time:'72h' }, max:900 },
+  { id:'tmpfiles', name:'tmpfiles',  url:'https://tmpfiles.org/api/v1/upload', field:'file', json:true, max:95 },
+  { id:'uguu',     name:'uguu',      url:'https://uguu.se/upload.php', field:'files[]', max:120 },
+  { id:'temp',     name:'temp.sh',   url:'https://temp.sh/upload', field:'file', max:3000 },
+  { id:'catbox',   name:'catbox',    url:'https://catbox.moe/user/api.php', field:'fileToUpload', extra:{ reqtype:'fileupload' }, max:190 }
 ];
 const blocked = new Set();
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const USE_IPA_PROXY = false;
 
@@ -1535,7 +1541,20 @@ async function readMeta(bytes){
   return meta;
 }
 
-/* ---------- subida con reservas ---------- */
+/* ---------- subida ---------- */
+let blobLib = null;
+async function blobUpload(file, label){
+  if (!blobLib) blobLib = await import('https://esm.sh/@vercel/blob/client');
+  const name = 'zs/' + Date.now() + '-' + (file.name || 'file.bin').replace(/[^\w.\-]+/g, '_');
+  const res = await blobLib.upload(name, file, {
+    access: 'public',
+    handleUploadUrl: BLOB_ROUTE,
+    contentType: file.type || 'application/octet-stream',
+    onUploadProgress: e => ovl(`${label} · vercel · ${Math.round(e.percentage || 0)}% · ${mb(file.size)}`)
+  });
+  return res.url;
+}
+
 function uploadOne(host, file, onPct){
   return new Promise((resolve, reject) => {
     const fd = new FormData();
@@ -1543,12 +1562,22 @@ function uploadOne(host, file, onPct){
     fd.append(host.field, file, file.name);
     const xhr = new XMLHttpRequest();
     xhr.open('POST', host.url);
-    xhr.timeout = 300000;
+    xhr.timeout = 600000;
     xhr.upload.onprogress = e => { if (e.lengthComputable && onPct) onPct(Math.round(e.loaded / e.total * 100)); };
     xhr.onload = () => {
       const txt = (xhr.responseText || '').trim();
-      const m = txt.match(/https?:\/\/[^\s"'<>]+/);
-      const u = m ? m[0] : '';
+      let u = '';
+      if (host.json){
+        try {
+          const j = JSON.parse(txt);
+          u = (j && j.data && j.data.url) || '';
+          if (u && u.indexOf('tmpfiles.org/') > -1 && u.indexOf('/dl/') === -1) u = u.replace('tmpfiles.org/', 'tmpfiles.org/dl/');
+        } catch(e){}
+      } else {
+        u = txt;
+      }
+      const m = u.match(/https?:\/\/[^\s"'<>]+/);
+      u = m ? m[0] : '';
       if (xhr.status >= 200 && xhr.status < 300 && /^https?:\/\//.test(u)) resolve(u);
       else reject(new Error('HTTP ' + xhr.status));
     };
@@ -1560,20 +1589,33 @@ function uploadOne(host, file, onPct){
 
 async function upload(file, label, prefer){
   const sizeMb = file.size / 1048576;
+  const errs = [];
+
+  if (USE_BLOB){
+    try { return { url: await blobUpload(file, label), host: { id:'blob', name:'vercel', max:400 } }; }
+    catch(e){ errs.push('vercel ' + (e && e.message ? e.message : 'error')); }
+  }
+
   let list = HOSTS.filter(h => h.max >= sizeMb && !blocked.has(h.id));
-  if (prefer && !blocked.has(prefer.id) && prefer.max >= sizeMb) list = [prefer, ...list.filter(h => h.id !== prefer.id)];
+  if (prefer && prefer.id !== 'blob' && !blocked.has(prefer.id) && prefer.max >= sizeMb){
+    list = [prefer, ...list.filter(h => h.id !== prefer.id)];
+  }
   if (!list.length) throw new Error('host: ningún proveedor admite ' + mb(file.size));
 
-  const errs = [];
   for (let i = 0; i < list.length; i++){
     const h = list[i];
-    try {
-      const url = await uploadOne(h, file, p => ovl(`${label} · ${h.name} (${i + 1}/${list.length}) · ${p}% · ${mb(file.size)}`));
-      return { url, host: h };
-    } catch(e){
-      errs.push(h.name + ' ' + e.message);
-      if (/413/.test(e.message)) blocked.add(h.id);
+    let last = null;
+    for (let attempt = 0; attempt < 2; attempt++){
+      try {
+        const url = await uploadOne(h, file, p => ovl(`${label} · ${h.name} (${i + 1}/${list.length}) · ${p}% · ${mb(file.size)}`));
+        return { url, host: h };
+      } catch(e){
+        last = e;
+        if (/413/.test(e.message)) { blocked.add(h.id); break; }
+        if (attempt === 0) await sleep(900);
+      }
     }
+    errs.push(h.name + ' ' + (last ? last.message : 'error'));
   }
   throw new Error('host: ' + errs.join(' · '));
 }
