@@ -344,6 +344,7 @@ details.adv .inner{padding:0 18px 18px}
 .qrbox.on{display:block}
 .qrbox img{width:100%;max-width:230px;margin:0 auto;border-radius:8px}
 .dnote{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.dwarn{margin-top:12px;padding:11px 13px;border-radius:10px;background:#fff1e8;border:1px solid #f9cdb9;border-left:3px solid var(--acc);font-size:13.5px;color:#6b4137;text-align:left}
 .dbrand{margin-top:14px;font-family:var(--h);font-size:9.5px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
 .dbrand b{color:var(--acc)}
 .dback{margin-top:16px;background:none;border:0;font-family:var(--h);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);cursor:pointer}
@@ -418,6 +419,7 @@ details.adv .inner{padding:0 18px 18px}
 [data-theme="dark"] .signbtn:disabled{background:#2a1c1a;color:#7d6d65}
 [data-theme="dark"] .qrbox{background:#fff}
 [data-theme="dark"] .dicon{background:#2a1c1a}
+[data-theme="dark"] .dwarn{background:#2a1b17;border-color:#4a2f28;color:#dcc6ba}
 [data-theme="dark"] .ovl .box{background:var(--card)}
 </style>
 </head>
@@ -795,7 +797,7 @@ en:{
  'sign.go':'Sign application','sign.signing':'Signing…',
  'sign.missing':'Missing:','sign.ready':'Everything loaded. Ready to sign.',
  'sign.readyN':'{n} IPA ready to sign',
- 'sign.loading':'Loading the signing engine…','sign.working':'Signing…','sign.hosting':'Hosting the manifest…',
+ 'sign.loading':'Loading the signing engine…','sign.working':'Signing…','sign.prep':'Preparing the manifest…',
  'sign.uploading':'Uploading the signed IPA…',
  'sign.signedApps':'Signed apps','sign.signMore':'Sign more','sign.back':'Back',
  'sign.installApp':'Install app','sign.downloadIpa':'Download IPA','sign.qr':'QR code',
@@ -803,7 +805,9 @@ en:{
  'sign.otaNote':'Open this page on your iOS device to install via OTA.',
  'sign.signedWith':'Signed with ZetaSing','sign.statusOk':'Ready','sign.statusFail':'Failed',
  'sign.errUpload':'Could not host the file. You can still download it.',
- 'sign.retry':'Retry','sign.errHost':'Could not host the file on any provider. Tap retry on the item.',
+ 'sign.retry':'Retry','sign.errHost':'Could not upload to catbox. Tap retry on the item.',
+ 'sign.profExpired':'The provisioning profile is expired. iOS will reject the install.',
+ 'sign.profNoAppId':'The profile has no application-identifier; the bundle ID was generated.',
  'sign.aboutT':'Where it runs','sign.aboutH':'On your device, not on a server',
  'sign.aboutP':'The engine is zsign compiled to WebAssembly and it runs inside this page. The .p12 and the profile never leave the phone. The only thing that is uploaded is the .ipa once signed, because the iOS installer needs an https address to fetch it: it goes to a temporary host and expires in 72 hours.',
  'sign.close':'Close',
@@ -898,7 +902,7 @@ es:{
  'sign.go':'Firmar aplicación','sign.signing':'Firmando…',
  'sign.missing':'Falta:','sign.ready':'Todo cargado. Listo para firmar.',
  'sign.readyN':'{n} IPA listo para firmar',
- 'sign.loading':'Cargando el motor de firma…','sign.working':'Firmando…','sign.hosting':'Alojando el manifiesto…',
+ 'sign.loading':'Cargando el motor de firma…','sign.working':'Firmando…','sign.prep':'Preparando el manifiesto…',
  'sign.uploading':'Subiendo el IPA firmado…',
  'sign.signedApps':'Apps firmadas','sign.signMore':'Firmar más','sign.back':'Volver',
  'sign.installApp':'Instalar app','sign.downloadIpa':'Descargar IPA','sign.qr':'Código QR',
@@ -906,7 +910,9 @@ es:{
  'sign.otaNote':'Abre esta página en tu dispositivo iOS para instalar por OTA.',
  'sign.signedWith':'Firmado con ZetaSing','sign.statusOk':'Listo','sign.statusFail':'Falló',
  'sign.errUpload':'No se pudo alojar el archivo. Aún puedes descargarlo.',
- 'sign.retry':'Reintentar','sign.errHost':'No se pudo alojar el archivo en ningún proveedor. Toca reintentar en el elemento.',
+ 'sign.retry':'Reintentar','sign.errHost':'No se pudo subir a catbox. Toca reintentar en el elemento.',
+ 'sign.profExpired':'El perfil de aprovisionamiento está caducado. iOS rechazará la instalación.',
+ 'sign.profNoAppId':'El perfil no trae application-identifier; el bundle ID se generó.',
  'sign.aboutT':'Dónde se firma','sign.aboutH':'En tu dispositivo, no en un servidor',
  'sign.aboutP':'El motor es zsign compilado a WebAssembly y se ejecuta dentro de esta página. El .p12 y el perfil no salen del teléfono. Lo único que se sube es el .ipa ya firmado, porque el instalador de iOS necesita una dirección https de la que descargarlo: va a un alojamiento temporal y caduca en 72 horas.',
  'sign.close':'Cerrar',
@@ -1252,9 +1258,10 @@ applyLang();
 const ZSIGN_URL = 'https://cdn.jsdelivr.net/npm/zsign-wasm@0.0.4/dist/runtime.js';
 const JSZIP_URL = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm';
 
-/* Ponlo a true para que el IPA se sirva desde tu propio dominio vía /api/ipa.
-   Evita hotlinking bloqueado, Content-Disposition y bloqueos por User-Agent,
-   a cambio de consumir ancho de banda de la función. */
+/* Host fijo: solo se sube aquí, sin reintentos que dupliquen la subida. */
+const HOST = { name:'catbox', url:'https://catbox.moe/user/api.php', field:'fileToUpload', extra:{ reqtype:'fileupload' } };
+
+/* Ponlo a true para servir el IPA desde tu dominio vía /api/ipa. */
 const USE_IPA_PROXY = false;
 
 const tt = k => (window.__t ? window.__t(k) : k);
@@ -1406,7 +1413,28 @@ document.querySelectorAll('[data-collapse]').forEach(b => {
   b.addEventListener('click', () => el(b.dataset.collapse).classList.toggle('collapsed'));
 });
 
-/* ---------- metadatos del IPA ---------- */
+/* ---------- leer el .mobileprovision ---------- */
+function parseProfile(bytes){
+  const txt = new TextDecoder('latin1').decode(bytes);
+  const g = re => { const m = txt.match(re); return m ? m[1].trim() : ''; };
+  const out = {
+    appId: g(/<key>application-identifier<\/key>\s*<string>([^<]+)<\/string>/),
+    name: g(/<key>Name<\/key>\s*<string>([^<]+)<\/string>/),
+    team: g(/<key>TeamIdentifier<\/key>\s*<array>\s*<string>([^<]+)<\/string>/),
+    exp: 0
+  };
+  const d = g(/<key>ExpirationDate<\/key>\s*<date>([^<]+)<\/date>/);
+  if (d) out.exp = Date.parse(d) || 0;
+  return out;
+}
+
+/* El bundle id SIEMPRE tiene que casar con el perfil. */
+function resolveBid(prof, original){
+  if (prof.appId && !prof.appId.endsWith('.*')) return prof.appId.replace(/^[A-Z0-9]{10}\./, '');
+  return original || ('com.zetasing.' + Math.random().toString(36).slice(2, 8));
+}
+
+/* ---------- metadatos + icono del IPA ---------- */
 function readBplist(buf){
   const n = buf.length;
   const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
@@ -1440,91 +1468,101 @@ function readBplist(buf){
   return parse(top);
 }
 
+/* Puntúa nombres de imagen para quedarse con el icono real de la app. */
+function pickIconName(zip, dir){
+  const names = Object.keys(zip.files).filter(n => !zip.files[n].dir);
+  let best = null, bestScore = -1;
+  for (const n of names){
+    const base = n.split('/').pop().toLowerCase();
+    if (!/\.(png|jpg|jpeg)$/.test(base)) continue;
+    let s = 0;
+    const inApp = n.startsWith(dir);
+    if (/^itunesartwork/.test(base)) s += 140;
+    if (/^appicon/.test(base)) s += 110;
+    if (/^icon/.test(base)) s += 60;
+    else if (/icon/.test(base)) s += 30;
+    if (/@3x/.test(base)) s += 25;
+    else if (/@2x/.test(base)) s += 12;
+    const m = base.match(/(\d{2,4})x(\d{2,4})/);
+    if (m){ const w = +m[1], h = +m[2]; if (w === h) s += Math.min(w, 512) / 6; }
+    if (!inApp && !/^itunesartwork/.test(base)) s -= 50;
+    if (s > bestScore){ bestScore = s; best = n; }
+  }
+  return bestScore > 0 ? best : null;
+}
+
 async function readMeta(bytes){
-  const meta = { name:'', ver:'', bid:'', icon:null };
-  try{
+  const meta = { name:'', ver:'', build:'', bid:'', iconBlob:null };
+  let zip;
+  try {
     const { default: JSZip } = await import(JSZIP_URL);
-    const zip = await JSZip.loadAsync(bytes);
-    const infoPath = Object.keys(zip.files).find(n => /^Payload\/[^/]+\.app\/Info\.plist$/.test(n));
-    if (!infoPath) return meta;
-    const raw = await zip.file(infoPath).async('uint8array');
-    let plist = null;
-    if (raw[0] === 0x62 && raw[1] === 0x70){ plist = readBplist(raw); }
-    else {
-      const txt = new TextDecoder().decode(raw);
-      const g = k => { const m = txt.match(new RegExp('<key>' + k + '</key>\\s*<string>([^<]*)</string>')); return m ? m[1] : ''; };
-      plist = { CFBundleDisplayName: g('CFBundleDisplayName'), CFBundleName: g('CFBundleName'), CFBundleShortVersionString: g('CFBundleShortVersionString'), CFBundleVersion: g('CFBundleVersion'), CFBundleIdentifier: g('CFBundleIdentifier') };
+    zip = await JSZip.loadAsync(bytes);
+  } catch(e){ return meta; }
+
+  try {
+    const files = Object.keys(zip.files);
+    const infoPath = files.find(n => /^Payload\/[^/]+\.app\/Info\.plist$/.test(n))
+      || files.find(n => /^Payload\/.+\.app\/Info\.plist$/.test(n));
+    if (infoPath){
+      const raw = await zip.file(infoPath).async('uint8array');
+      let plist = null;
+      if (raw[0] === 0x62 && raw[1] === 0x70){ plist = readBplist(raw); }
+      else {
+        const txt = new TextDecoder().decode(raw);
+        const g = k => { const m = txt.match(new RegExp('<key>' + k + '</key>\\s*<string>([^<]*)</string>')); return m ? m[1] : ''; };
+        plist = { CFBundleDisplayName: g('CFBundleDisplayName'), CFBundleName: g('CFBundleName'), CFBundleShortVersionString: g('CFBundleShortVersionString'), CFBundleVersion: g('CFBundleVersion'), CFBundleIdentifier: g('CFBundleIdentifier') };
+      }
+      if (plist){
+        meta.name = plist.CFBundleDisplayName || plist.CFBundleName || '';
+        meta.ver = plist.CFBundleShortVersionString || '';
+        meta.build = plist.CFBundleVersion || '';
+        meta.bid = plist.CFBundleIdentifier || '';
+      }
     }
-    meta.name = plist.CFBundleDisplayName || plist.CFBundleName || '';
-    meta.ver = plist.CFBundleShortVersionString || plist.CFBundleVersion || '';
-    meta.bid = plist.CFBundleIdentifier || '';
-    const dir = infoPath.replace(/Info\.plist$/, '');
-    const iconPath = Object.keys(zip.files).find(n => n.startsWith(dir) && /^(AppIcon|Icon)[^/]*\.png$/i.test(n.replace(dir, '')))
-      || Object.keys(zip.files).find(n => /^iTunesArtwork/i.test(n));
+
+    const dir = infoPath ? infoPath.replace(/Info\.plist$/, '') : (files.find(n => /^Payload\/[^/]+\.app\//.test(n)) || '').replace(/(^Payload\/[^/]+\.app\/).*$/, '$1');
+    const iconPath = pickIconName(zip, dir);
     if (iconPath){
       const ib = await zip.file(iconPath).async('uint8array');
-      meta.icon = URL.createObjectURL(new Blob([ib], { type: 'image/png' }));
+      const type = /\.jpe?g$/i.test(iconPath) ? 'image/jpeg' : 'image/png';
+      meta.iconBlob = new Blob([ib], { type });
     }
-  }catch(e){}
+  } catch(e){}
   return meta;
 }
 
-/* ---------- alojamiento del IPA ---------- */
-const HOSTS = [
-  { name:'litterbox', url:'https://litterbox.catbox.moe/resources/internals/api.php', field:'fileToUpload', extra:{ reqtype:'fileupload', time:'72h' } },
-  { name:'catbox',    url:'https://catbox.moe/user/api.php', field:'fileToUpload', extra:{ reqtype:'fileupload' } },
-  { name:'uguu',      url:'https://uguu.se/upload.php', field:'files[]' },
-  { name:'tmpfiles',  url:'https://tmpfiles.org/api/v1/upload', field:'file', json:true }
-];
-
-function uploadOne(host, file, onPct){
+/* ---------- subida (un solo host) ---------- */
+function uploadOne(file, onPct){
   return new Promise((resolve, reject) => {
     const fd = new FormData();
-    if (host.extra) for (const k in host.extra) fd.append(k, host.extra[k]);
-    fd.append(host.field, file, file.name);
+    if (HOST.extra) for (const k in HOST.extra) fd.append(k, HOST.extra[k]);
+    fd.append(HOST.field, file, file.name);
     const xhr = new XMLHttpRequest();
-    xhr.open('POST', host.url);
-    xhr.timeout = 150000;
+    xhr.open('POST', HOST.url);
+    xhr.timeout = 240000;
     xhr.upload.onprogress = e => { if (e.lengthComputable && onPct) onPct(Math.round(e.loaded / e.total * 100)); };
     xhr.onload = () => {
       const txt = (xhr.responseText || '').trim();
-      let u = '';
-      if (host.json){
-        try {
-          const j = JSON.parse(txt);
-          u = (j && j.data && j.data.url) || '';
-          if (u && u.indexOf('tmpfiles.org/') > -1 && u.indexOf('/dl/') === -1) u = u.replace('tmpfiles.org/', 'tmpfiles.org/dl/');
-        } catch(e){}
-      } else {
-        u = txt;
-      }
-      const m = u.match(/https?:\/\/[^\s"'<>]+/);
-      u = m ? m[0] : '';
+      const m = txt.match(/https?:\/\/[^\s"'<>]+/);
+      const u = m ? m[0] : '';
       if (xhr.status >= 200 && xhr.status < 300 && /^https?:\/\//.test(u)) resolve(u);
-      else reject(new Error(host.name + ' HTTP ' + xhr.status));
+      else reject(new Error('HTTP ' + xhr.status));
     };
-    xhr.onerror = () => reject(new Error(host.name + ' red'));
-    xhr.ontimeout = () => reject(new Error(host.name + ' timeout'));
+    xhr.onerror = () => reject(new Error('red'));
+    xhr.ontimeout = () => reject(new Error('timeout'));
     xhr.send(fd);
   });
 }
+const upload = (file, onPct) => uploadOne(file, onPct);
 
-async function upload(file, onPct){
-  const errs = [];
-  for (const h of HOSTS){
-    try { return await uploadOne(h, file, onPct); }
-    catch(e){ errs.push(e.message); }
-  }
-  throw new Error('host: ' + errs.join(' · '));
-}
-
-/* ---------- manifiesto (mismo dominio, sin subirlo) ---------- */
+/* ---------- manifiesto en el propio dominio ---------- */
 function manifestUrl(rec){
   const q = new URLSearchParams({
     ipa: rec.ipaUrl,
     bid: rec.bid || 'com.zetasing.app',
     name: rec.name || 'App',
-    ver: rec.ver || '1.0'
+    ver: rec.build || '1',
+    icon: rec.iconUrl || ''
   });
   return location.origin + '/api/manifest?' + q.toString();
 }
@@ -1565,6 +1603,9 @@ async function retryHost(id){
   if (!rec || rec.status !== 'failed' || !rec.blob) return;
   rec.status = 'signing'; rec.err = ''; renderSigned();
   try{
+    if (!rec.iconUrl && rec.iconBlob){
+      try { rec.iconUrl = await upload(new File([rec.iconBlob], 'icon.png', { type:'image/png' })); } catch(e){}
+    }
     ovl(tt('sign.uploading') + ' 0%');
     const pct = p => ovl(tt('sign.uploading') + ' ' + p + '% · ' + mb(rec.blob.size));
     rec.ipaRaw = await upload(new File([rec.blob], rec.fileName), pct);
@@ -1583,15 +1624,19 @@ function openDetail(id){
   S.view = id;
   const install = 'itms-services://?action=download-manifest&url=' + encodeURIComponent(r.plistUrl);
   const box = el('detailBox');
+  const warn = [];
+  if (r.profExp && r.profExp < Date.now()) warn.push(`<div class="dwarn">${tt('sign.profExpired')}</div>`);
+  if (r.profNoAppId) warn.push(`<div class="dwarn">${tt('sign.profNoAppId')}</div>`);
   box.innerHTML = `
-    <div class="dicon">${r.icon ? `<img src="${r.icon}" alt="">` : `<img src="/img/icon.png" alt="">`}</div>
+    <div class="dicon"><img src="${r.icon || '/img/icon.png'}" alt=""></div>
     <h3>${esc(r.name)}</h3>
-    <p class="dv">v${esc(r.ver || '1.0')}</p>
+    <p class="dv">v${esc(r.ver || '1.0')}${r.build && r.build !== r.ver ? ' · ' + esc(r.build) : ''}</p>
     <p class="db">${esc(r.bid || '')}</p>
     <a class="dinstall" id="dInstall" href="${install}">
       <svg viewBox="0 0 24 24"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 21h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
       ${tt('sign.installApp')}
     </a>
+    ${warn.join('')}
     <button class="dbtn" id="dDownload">${tt('sign.downloadIpa')}</button>
     <div class="dgrid">
       <button class="dbtn" id="dQr">${tt('sign.qr')}</button>
@@ -1639,13 +1684,19 @@ el('signGo').addEventListener('click', async () => {
   const bidOv = el('advBid').value.trim();
   const nameOv = el('advName').value.trim();
   const verOv = el('advVer').value.trim();
+  const prof = parseProfile(S.prov);
 
   try{
     ovl(tt('sign.loading'));
     const r = await getEngine();
 
     for (const it of S.ipas){
-      const rec = { id: 'a' + Date.now() + Math.floor(Math.random() * 1e6), name: stripExt(it.name), ver:'', bid:'', icon:null, status:'signing' };
+      const rec = {
+        id: 'a' + Date.now() + Math.floor(Math.random() * 1e6),
+        name: stripExt(it.name), ver:'', build:'', bid:'', icon:null, iconUrl:'', iconBlob:null,
+        profExp: prof.exp, profNoAppId: !prof.appId,
+        status:'signing'
+      };
       S.signed.unshift(rec);
       renderSigned();
 
@@ -1654,14 +1705,22 @@ el('signGo').addEventListener('click', async () => {
         await new Promise(res => requestAnimationFrame(() => setTimeout(res, 40)));
 
         const meta = await readMeta(it.bytes);
+
+        /* nombre: el del IPA, nunca el del archivo ni el favicon */
         if (nameOv) rec.name = nameOv;
         else if (meta.name) rec.name = meta.name;
-        rec.ver = verOv || meta.ver || '1.0';
+        rec.ver = meta.ver || verOv || '1.0';
+        rec.build = verOv || meta.build || '1';
 
-        /* el bundle id del manifest SIEMPRE debe coincidir con el firmado */
-        const finalBid = bidOv || meta.bid || ('com.zetasing.' + Math.random().toString(36).slice(2, 8));
+        const finalBid = bidOv && (!prof.appId || prof.appId.endsWith('.*'))
+          ? bidOv
+          : resolveBid(prof, meta.bid);
         rec.bid = finalBid;
-        rec.icon = meta.icon;
+
+        if (meta.iconBlob){
+          rec.iconBlob = meta.iconBlob;
+          rec.icon = URL.createObjectURL(meta.iconBlob);
+        }
 
         const out = await r.signIpa(it.bytes, {
           pkey: S.p12,
@@ -1671,13 +1730,19 @@ el('signGo').addEventListener('click', async () => {
           forceSign: true,
           zipLevel: 6,
           bundleId: finalBid,
-          displayName: nameOv,
-          bundleVersion: verOv
+          displayName: nameOv || meta.name || '',
+          bundleVersion: rec.build
         });
 
         rec.blob = new Blob([out], { type: 'application/octet-stream' });
         rec.blobUrl = URL.createObjectURL(rec.blob);
         rec.fileName = safe(rec.name) + '.ipa';
+
+        ovl(tt('sign.prep'));
+        rec.iconUrl = location.origin + '/img/icon.png';
+        if (rec.iconBlob){
+          try { rec.iconUrl = await upload(new File([rec.iconBlob], 'icon.png', { type:'image/png' })); } catch(e){}
+        }
 
         ovl(tt('sign.uploading') + ' 0%');
         await new Promise(res => requestAnimationFrame(() => setTimeout(res, 40)));
