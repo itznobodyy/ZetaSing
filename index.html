@@ -601,7 +601,7 @@ details.adv .inner{padding:0 18px 18px}
           <div class="field">
             <label for="p12Pw"><span data-i18n="sign.pw">P12 password</span><span data-i18n="sign.pwHint">Required if set</span></label>
             <div class="pwrow">
-              <input id="p12Pw" type="password" autocomplete="off" spellcheck="false" placeholder="••••••">
+              <input id="p12Pw" name="p12-passphrase" type="password" autocomplete="new-password" spellcheck="false" placeholder="••••••">
               <button type="button" id="pwEye" aria-label="Show password"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg></button>
             </div>
           </div>
@@ -811,7 +811,7 @@ en:{
  'sign.aboutT':'Where it runs','sign.aboutH':'On your device, not on a server',
  'sign.aboutP':'The engine is zsign compiled to WebAssembly and it runs inside this page. The .p12 and the profile never leave the phone. The only thing that is uploaded is the .ipa once signed, because the iOS installer needs an https address to fetch it: it goes to a temporary host and expires in 72 hours.',
  'sign.close':'Close',
- 'sign.errIpa':'That file is not an .ipa.','sign.errProv':'That file is not a .mobileprovision.','sign.errP12':'That file is not a .p12.',
+ 'sign.errIpa':'That file is not an .ipa.','sign.errProv':'That file is not a .mobileprovision.','sign.errP12':'That file is not a .p12.','sign.errBundleId':'Could not read the IPA bundle ID. Enter it in Advanced options and try again.',
  'sign.needAll':'Select an IPA, the mobileprovision and the p12 first.',
  'sign.fetched':'Fetched','sign.errFetch':'Could not fetch that URL (CORS or 404).',
  'sign.remove':'Remove',
@@ -916,7 +916,7 @@ es:{
  'sign.aboutT':'Dónde se firma','sign.aboutH':'En tu dispositivo, no en un servidor',
  'sign.aboutP':'El motor es zsign compilado a WebAssembly y se ejecuta dentro de esta página. El .p12 y el perfil no salen del teléfono. Lo único que se sube es el .ipa ya firmado, porque el instalador de iOS necesita una dirección https de la que descargarlo: va a un alojamiento temporal y caduca en 72 horas.',
  'sign.close':'Cerrar',
- 'sign.errIpa':'Ese archivo no es un .ipa.','sign.errProv':'Ese archivo no es un .mobileprovision.','sign.errP12':'Ese archivo no es un .p12.',
+ 'sign.errIpa':'Ese archivo no es un .ipa.','sign.errProv':'Ese archivo no es un .mobileprovision.','sign.errP12':'Ese archivo no es un .p12.','sign.errBundleId':'No se pudo leer el bundle ID de la IPA. Escríbelo en Opciones avanzadas e inténtalo de nuevo.',
  'sign.needAll':'Selecciona primero un IPA, el mobileprovision y el p12.',
  'sign.fetched':'Descargado','sign.errFetch':'No se pudo descargar esa URL (CORS o 404).',
  'sign.remove':'Quitar',
@@ -1442,25 +1442,47 @@ function parseProfile(bytes){
 /* El bundle id SIEMPRE tiene que casar con el perfil. */
 function resolveBid(prof, original){
   if (prof.appId && !prof.appId.endsWith('.*')) return prof.appId.replace(/^[A-Z0-9]{10}\./, '');
-  return original || ('com.zetasing.' + Math.random().toString(36).slice(2, 8));
+  return original || '';
 }
 
 /* ---------- metadatos + icono del IPA ---------- */
 function readBplist(buf){
+  if (buf.length < 40) throw new Error('Invalid binary plist');
   const n = buf.length;
   const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
   const tr = n - 32;
   const offSize = buf[tr + 6], refSize = buf[tr + 7];
-  const num = dv.getUint32(tr + 8), top = dv.getUint32(tr + 16), tbl = dv.getUint32(tr + 24);
-  const ru = (p, s) => { let v = 0; for (let i = 0; i < s; i++) v = v * 256 + buf[p + i]; return v; };
+  const ru = (p, s) => {
+    if (!Number.isInteger(p) || !Number.isInteger(s) || s < 1 || s > 8 || p < 0 || p + s > n) throw new Error('Invalid binary plist offset');
+    let v = 0;
+    for (let i = 0; i < s; i++) v = v * 256 + buf[p + i];
+    if (!Number.isSafeInteger(v)) throw new Error('Invalid binary plist integer');
+    return v;
+  };
+  const num = ru(tr + 8, 8), top = ru(tr + 16, 8), tbl = ru(tr + 24, 8);
+  if (!offSize || offSize > 8 || !refSize || refSize > 8 || !num || top >= num || tbl >= tr
+      || num > Math.floor((tr - tbl) / offSize)) throw new Error('Invalid binary plist trailer');
   const offs = [];
-  for (let i = 0; i < num; i++) offs.push(ru(tbl + i * offSize, offSize));
+  for (let i = 0; i < num; i++){
+    const offset = ru(tbl + i * offSize, offSize);
+    if (offset >= tbl) throw new Error('Invalid binary plist object offset');
+    offs.push(offset);
+  }
   const cache = new Map();
   const parse = ref => {
     if (cache.has(ref)) return cache.get(ref);
+    if (!Number.isInteger(ref) || ref < 0 || ref >= offs.length) throw new Error('Invalid binary plist reference');
     const o = offs[ref], m = buf[o], ty = m >> 4, inf = m & 15;
     let p = o + 1, out;
-    const len = () => { if (inf === 15){ const s = 1 << buf[p]; const l = ru(p + 1, s); p += 1 + s; return l; } return inf; };
+    const len = () => {
+      if (inf !== 15) return inf;
+      const marker = buf[p++];
+      if ((marker >> 4) !== 1 || (marker & 15) > 3) throw new Error('Invalid binary plist length');
+      const size = 1 << (marker & 15);
+      const length = ru(p, size);
+      p += size;
+      return length;
+    };
     switch (ty){
       case 0x0: out = inf === 8 ? false : inf === 9 ? true : null; break;
       case 0x1: out = ru(p, 1 << inf); break;
@@ -1550,7 +1572,7 @@ async function blobUpload(file, label){
     access: 'public',
     handleUploadUrl: BLOB_ROUTE,
     contentType: file.type || 'application/octet-stream',
-    onUploadProgress: e => ovl(`${label} · vercel · ${Math.round(e.percentage || 0)}% · ${mb(file.size)}`)
+    onUploadProgress: e => ovl(`${label} · ${Math.round(e.percentage || 0)}% · ${mb(file.size)}`)
   });
   return res.url;
 }
@@ -1778,6 +1800,7 @@ el('signGo').addEventListener('click', async () => {
         const finalBid = bidOv && (!prof.appId || prof.appId.endsWith('.*'))
           ? bidOv
           : resolveBid(prof, meta.bid);
+        if (!finalBid) throw new Error(tt('sign.errBundleId'));
         rec.bid = finalBid;
 
         if (meta.iconBlob){
