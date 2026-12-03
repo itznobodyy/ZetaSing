@@ -806,7 +806,6 @@ en:{
  'sign.retry':'Retry','sign.errHost':'Could not upload the file. Check your connection and tap retry on the item.',
  'sign.profExpired':'The provisioning profile is expired. iOS will reject the install.',
  'sign.profNoAppId':'The IPA bundle ID is preserved. This profile has no application-identifier, so compatibility could not be checked.',
- 'sign.profMismatch':'The IPA bundle ID is preserved, but this provisioning profile does not allow it. iOS may refuse to install the signed app.',
  'sign.aboutT':'Where it runs','sign.aboutH':'On your device, not on a server',
  'sign.aboutP':'The engine is zsign compiled to WebAssembly and it runs inside this page. The .p12 and the profile never leave the phone. The only thing that is uploaded is the .ipa once signed, because the iOS installer needs an https address to fetch it: it goes to a temporary host and expires in 72 hours.',
  'sign.close':'Close',
@@ -912,7 +911,6 @@ es:{
  'sign.retry':'Reintentar','sign.errHost':'No se pudo subir el archivo. Revisa la conexión y toca reintentar en el elemento.',
  'sign.profExpired':'El perfil de aprovisionamiento está caducado. iOS rechazará la instalación.',
  'sign.profNoAppId':'Se conserva el bundle ID de la IPA. Este perfil no incluye application-identifier, así que no se pudo comprobar la compatibilidad.',
- 'sign.profMismatch':'Se conserva el bundle ID de la IPA, pero este perfil no lo permite. iOS podría rechazar la instalación de la app firmada.',
  'sign.aboutT':'Dónde se firma','sign.aboutH':'En tu dispositivo, no en un servidor',
  'sign.aboutP':'El motor es zsign compilado a WebAssembly y se ejecuta dentro de esta página. El .p12 y el perfil no salen del teléfono. Lo único que se sube es el .ipa ya firmado, porque el instalador de iOS necesita una dirección https de la que descargarlo: va a un alojamiento temporal y caduca en 72 horas.',
  'sign.close':'Cerrar',
@@ -1440,16 +1438,6 @@ function parseProfile(bytes){
   return out;
 }
 
-function profileAllowsBid(prof, bid){
-  if (!prof.appId) return null;
-  const teamPrefix = prof.team ? prof.team + '.' : '';
-  const profileBid = teamPrefix && prof.appId.startsWith(teamPrefix)
-    ? prof.appId.slice(teamPrefix.length)
-    : prof.appId.replace(/^[A-Z0-9]{10}\./, '');
-  const wildcardPrefix = profileBid === '*' ? '' : profileBid.endsWith('.*') ? profileBid.slice(0, -1) : null;
-  return wildcardPrefix === null ? bid === profileBid : bid.startsWith(wildcardPrefix);
-}
-
 /* ---------- metadatos + icono del IPA ---------- */
 function readBplist(buf){
   if (buf.length < 40) throw new Error('Invalid binary plist');
@@ -1718,7 +1706,6 @@ function openDetail(id){
   const warn = [];
   if (r.profExp && r.profExp < Date.now()) warn.push(`<div class="dwarn">${tt('sign.profExpired')}</div>`);
   if (r.profNoAppId) warn.push(`<div class="dwarn">${tt('sign.profNoAppId')}</div>`);
-  if (r.profMismatch) warn.push(`<div class="dwarn">${tt('sign.profMismatch')}</div>`);
   box.innerHTML = `
     <div class="dicon"><img src="${r.icon || '/img/icon.png'}" alt=""></div>
     <h3>${esc(r.name)}</h3>
@@ -1804,7 +1791,6 @@ el('signGo').addEventListener('click', async () => {
 
         const finalBid = meta.bid.trim();
         if (!finalBid) throw new Error(tt('sign.errBundleId'));
-        rec.profMismatch = profileAllowsBid(prof, finalBid) === false;
         rec.bid = finalBid;
 
         if (meta.iconBlob){
