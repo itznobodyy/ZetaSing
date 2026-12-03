@@ -423,6 +423,88 @@ details.adv .inner{padding:0 18px 18px}
 [data-theme="dark"] .dicon{background:#2a1c1a}
 [data-theme="dark"] .dwarn{background:#2a1b17;border-color:#4a2f28;color:#dcc6ba}
 [data-theme="dark"] .ovl .box{background:var(--card)}
+
+/* ============ VERIFICADOR ============ */
+.chk-zipbox{margin-top:10px;padding:12px 14px;border-radius:12px;background:#fffaf6;border:1px solid var(--line)}
+.chk-zipbox b{display:block;font-family:var(--h);font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+.chk-ziplist{display:flex;flex-wrap:wrap;gap:6px}
+.chk-zipbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:var(--h);font-size:11px;font-weight:700;padding:7px 12px;border-radius:9px;cursor:pointer;transition:.2s}
+.chk-zipbtn:hover,.chk-zipbtn.on{border-color:var(--acc);color:var(--acc);background:#fff1e8}
+.chk-res{display:none;margin-top:18px}
+.chk-res.on{display:block;animation:fade .35s var(--e)}
+.chk-hero{padding:22px 20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);border-top:4px solid var(--mint);box-shadow:0 12px 28px -22px rgba(120,60,40,.75);margin-bottom:12px}
+.chk-hero.invalid,.chk-hero.revoked,.chk-hero.expired{border-top-color:var(--acc);background:linear-gradient(180deg,#fff4f2,var(--card) 55%)}
+.chk-hero.warn{border-top-color:var(--gold);background:linear-gradient(180deg,#fff9ec,var(--card) 55%)}
+.chk-hero.valid{border-top-color:var(--mint);background:linear-gradient(180deg,#f1fbf6,var(--card) 55%)}
+.chk-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.chk-pill{display:inline-flex;align-items:center;gap:7px;font-family:var(--h);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.chk-pill.valid{background:#dcf4e8;color:#146446}
+.chk-pill.invalid,.chk-pill.revoked{background:#fde2de;color:#a8231c}
+.chk-pill.warn{background:#fef1d1;color:#8a5f0d}
+.chk-type{font-family:var(--h);font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--soft);padding:5px 10px;border-radius:999px}
+.chk-hero h2{font-family:var(--d);font-weight:900;font-size:clamp(22px,4.5vw,30px);line-height:1.12;color:var(--ink);word-break:break-word}
+.chk-sub{font-size:14.5px;color:var(--muted);margin-top:4px}
+.chk-sum{font-size:15px;color:var(--body);margin-top:10px}
+.chk-revbox{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff0ed;border:1px solid #f7c3ba;border-left:4px solid var(--acc);font-size:14px;color:#7a221b}
+.chk-revbox b{color:#5e140e}
+.chk-meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:12px}
+.chk-meter{padding:18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.chk-mhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.chk-mhead span{font-family:var(--h);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.chk-mhead b{font-family:var(--d);font-weight:900;font-size:24px;line-height:1;color:var(--ink)}
+.chk-mhead b.ok{color:#177d57}.chk-mhead b.warn{color:#b0730e}.chk-mhead b.bad{color:var(--deep)}
+.chk-bar{height:8px;border-radius:999px;background:var(--soft);overflow:hidden;margin-bottom:10px}
+.chk-fill{height:100%;border-radius:999px;background:var(--mint);transition:width .5s var(--e)}
+.chk-fill.warn{background:var(--gold)}.chk-fill.bad{background:var(--acc)}
+.chk-dates{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.chk-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:12px}
+.chk-card h3{font-family:var(--h);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:12px}
+.chk-list{display:flex;flex-direction:column;gap:8px}
+.chk-item{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:#fffaf6}
+.chk-item.ok{border-color:#bfe8d4;background:#f3fbf7}
+.chk-item.bad{border-color:#f6c6bd;background:#fff4f1}
+.chk-item.warn{border-color:#f3dca6;background:#fffaf0}
+.chk-ico{width:24px;height:24px;flex:none;border-radius:7px;display:grid;place-items:center;margin-top:1px}
+.chk-item.ok .chk-ico{background:#dcf4e8;color:#146446}
+.chk-item.bad .chk-ico{background:#fde2de;color:#a8231c}
+.chk-item.warn .chk-ico{background:#fef1d1;color:#8a5f0d}
+.chk-item.info .chk-ico{background:var(--soft);color:var(--deep)}
+.chk-ico svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2}
+.chk-item .ct b{display:block;font-family:var(--h);font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.chk-item .ct span{display:block;font-size:13.5px;color:var(--muted);margin-top:1px;word-break:break-word}
+.chk-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.chk-field{padding:10px 12px;border-radius:11px;background:#fffaf6;border:1px solid var(--line);min-width:0}
+.chk-field label{display:block;font-family:var(--h);font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.chk-field .v{font-size:13.5px;color:var(--ink);word-break:break-word}
+.chk-field .v.mono-v{font-family:ui-monospace,monospace;font-size:12px;word-break:break-all}
+.chk-copy{cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:color .2s}
+.chk-copy:hover{color:var(--acc)}
+.chk-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chk-tag{font-family:ui-monospace,monospace;font-size:11px;padding:4px 9px;border-radius:8px;background:var(--soft);color:var(--deep);border:1px solid var(--line)}
+.chk-udids{max-height:190px;overflow:auto;margin-top:8px;padding:10px;border-radius:10px;background:#fffaf6;border:1px solid var(--line);font-family:ui-monospace,monospace;font-size:11.5px;color:var(--body);line-height:1.7}
+.chk-udids .hit{background:#dcf4e8;color:#146446;padding:1px 5px;border-radius:5px;font-weight:700}
+.chk-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+.chk-act2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk-act2 .dbtn{margin-top:0}
+@media(max-width:520px){.chk-act2{grid-template-columns:1fr}}
+[data-theme="dark"] .chk-zipbox,[data-theme="dark"] .chk-field,[data-theme="dark"] .chk-item,[data-theme="dark"] .chk-udids{background:#1a1414}
+[data-theme="dark"] .chk-zipbtn:hover,[data-theme="dark"] .chk-zipbtn.on{background:#2a1b17}
+[data-theme="dark"] .chk-hero.valid{background:linear-gradient(180deg,#13241c,var(--card) 55%)}
+[data-theme="dark"] .chk-hero.invalid,[data-theme="dark"] .chk-hero.revoked,[data-theme="dark"] .chk-hero.expired{background:linear-gradient(180deg,#2a1614,var(--card) 55%)}
+[data-theme="dark"] .chk-hero.warn{background:linear-gradient(180deg,#282114,var(--card) 55%)}
+[data-theme="dark"] .chk-pill.valid{background:#193d2d;color:#7ee0b4}
+[data-theme="dark"] .chk-pill.invalid,[data-theme="dark"] .chk-pill.revoked{background:#421c18;color:#ff9d90}
+[data-theme="dark"] .chk-pill.warn{background:#3c2f14;color:#f3cb73}
+[data-theme="dark"] .chk-revbox{background:#2c1614;border-color:#5c2822;color:#ffb8ae}
+[data-theme="dark"] .chk-revbox b{color:#ffe0db}
+[data-theme="dark"] .chk-mhead b.ok{color:#7ee0b4}[data-theme="dark"] .chk-mhead b.warn{color:#f3cb73}[data-theme="dark"] .chk-mhead b.bad{color:#ff9d90}
+[data-theme="dark"] .chk-item.ok{background:#14251d;border-color:#245039}
+[data-theme="dark"] .chk-item.ok .chk-ico{background:#1c3a2b;color:#7ee0b4}
+[data-theme="dark"] .chk-item.bad{background:#2a1714;border-color:#5a2f28}
+[data-theme="dark"] .chk-item.bad .chk-ico{background:#421c18;color:#ff9d90}
+[data-theme="dark"] .chk-item.warn{background:#272013;border-color:#4e3f1d}
+[data-theme="dark"] .chk-item.warn .chk-ico{background:#3c2f14;color:#f3cb73}
+[data-theme="dark"] .chk-udids .hit{background:#1c3a2b;color:#7ee0b4}
 </style>
 </head>
 <body>
@@ -437,6 +519,7 @@ details.adv .inner{padding:0 18px 18px}
     <a href="#/esign" data-nav="esign">ESign</a>
     <a href="#/ksign" data-nav="ksign">KSign</a>
     <a href="#/sign" data-nav="sign" data-i18n="nav.sign">Sign</a>
+    <a href="#/check" data-nav="check" data-i18n="nav.check">Check</a>
     <a href="#/dns" data-nav="dns" data-i18n="nav.dns">DNS</a>
     <a href="#/certs" data-nav="certs" data-i18n="nav.certs">Certificates</a>
     <a href="#/guia" data-nav="guia" data-i18n="nav.guide">Guide</a>
@@ -647,6 +730,79 @@ details.adv .inner{padding:0 18px 18px}
     </div>
   </div>
 
+  <div class="view" data-view="check">
+    <header class="phead" style="display:block">
+      <span class="eyebrow" data-i18n="chk.eyebrow">Certificate inspector · OCSP</span><h1 data-i18n="chk.title">Check Cert</h1>
+      <p data-i18n="chk.desc">Inspect your .p12 certificate and .mobileprovision profile locally. Verify password, private key, days remaining, compatibility, and live Apple OCSP revocation status.</p>
+    </header>
+    <div class="wrap" style="max-width:820px">
+
+      <section class="scard" id="chkSec1">
+        <button class="shead" type="button" data-collapse="chkSec1">
+          <span class="snum">01</span><h3 data-i18n="chk.s1">Certificate files</h3>
+          <span class="stag req" data-i18n="chk.req">.P12 / Provision</span>
+          <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="sbody">
+          <div class="files" id="chkAssetList"></div>
+          <div class="chk-zipbox" id="chkZipBox" hidden></div>
+          <label class="sdrop" id="chkP12Drop" for="chkP12Input" tabindex="0" style="margin-top:10px">
+            <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke-linecap="round"/></svg>
+            <b data-i18n="chk.p12Drop">P12 Certificate</b>
+            <span data-i18n="sign.or">or tap to browse</span>
+            <small data-i18n="chk.p12Type">.p12 / .pfx (or .zip)</small>
+          </label>
+          <input id="chkP12Input" class="sr" type="file" accept="*/*">
+          <div class="field">
+            <label for="chkP12Pw"><span data-i18n="sign.pw">P12 password</span><span data-i18n="chk.pwHint">Leave blank if none</span></label>
+            <div class="pwrow">
+              <input id="chkP12Pw" class="secret-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="••••••">
+              <button type="button" id="chkPwEye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg></button>
+            </div>
+          </div>
+          <label class="sdrop" id="chkProvDrop" for="chkProvInput" tabindex="0" style="margin-top:14px">
+            <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M12 10v4M10 12h4" stroke-linecap="round"/></svg>
+            <b data-i18n="chk.provDrop">Mobile Provision</b>
+            <span data-i18n="sign.or">or tap to browse</span>
+            <small data-i18n="chk.provType">.mobileprovision (optional if .p12 loaded)</small>
+          </label>
+          <input id="chkProvInput" class="sr" type="file" accept="*/*">
+          <label class="addmore" for="chkZipInput" data-i18n="chk.zipBtn">+ Import from .zip package</label>
+          <input id="chkZipInput" class="sr" type="file" accept=".zip,application/zip,*/*">
+        </div>
+      </section>
+
+      <details class="adv">
+        <summary><span class="snum">02</span><span class="t" data-i18n="chk.s2">Extra checks</span><span class="stag opt" data-i18n="sign.opt">Optional</span><svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="inner">
+          <div class="field">
+            <label for="chkUdid"><span data-i18n="chk.udid">Device UDID</span><span data-i18n="chk.udidHint">For Ad-Hoc / Dev profiles</span></label>
+            <div class="urlrow"><input id="chkUdid" type="text" autocomplete="off" spellcheck="false" placeholder="00008110-001234567890001E"></div>
+          </div>
+          <div class="field">
+            <label for="chkBid"><span data-i18n="chk.bid">Test Bundle ID</span><span data-i18n="chk.bidHint">Check profile compatibility</span></label>
+            <div class="urlrow"><input id="chkBid" type="text" autocomplete="off" spellcheck="false" placeholder="com.example.app"></div>
+          </div>
+        </div>
+      </details>
+
+      <div class="hint" id="chkHint">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1" stroke-linecap="round"/></svg>
+        <span id="chkHintTxt"></span>
+      </div>
+
+      <button class="signbtn" id="chkGo" disabled>
+        <span id="chkGoTxt" data-i18n="chk.go">Check certificate</span>
+        <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <div class="chk-res" id="chkResult"></div>
+
+      <div class="head" style="margin-top:36px"><h2><small data-i18n="chk.aboutT">How it works</small><span data-i18n="chk.aboutH">Private key stays on your device</span></h2></div>
+      <p style="color:var(--muted);font-size:15.5px" data-i18n="chk.aboutP">Your .p12, password and private key are decrypted inside this browser and never leave your device. Only the public X.509 certificate (without private key) is sent to query Apple's live OCSP revocation server.</p>
+    </div>
+  </div>
+
   <div class="view" data-view="dns">
     <header class="phead" style="display:block">
       <span class="eyebrow" data-i18n="dns.eyebrow">Step zero · required</span><h1 data-i18n="dns.title">DNS Profile</h1>
@@ -734,7 +890,7 @@ details.adv .inner{padding:0 18px 18px}
 
 <footer>
   <div class="fb">ZetaSing</div>
-  <div class="fl"><a href="#/" data-i18n="nav.home">Home</a><a href="#/esign">ESign</a><a href="#/ksign">KSign</a><a href="#/sign" data-i18n="nav.sign">Sign</a><a href="#/dns" data-i18n="nav.dns">DNS</a><a href="#/certs" data-i18n="nav.certs">Certificates</a><a href="#/guia" data-i18n="nav.guide">Guide</a></div>
+  <div class="fl"><a href="#/" data-i18n="nav.home">Home</a><a href="#/esign">ESign</a><a href="#/ksign">KSign</a><a href="#/sign" data-i18n="nav.sign">Sign</a><a href="#/check" data-i18n="nav.check">Check</a><a href="#/dns" data-i18n="nav.dns">DNS</a><a href="#/certs" data-i18n="nav.certs">Certificates</a><a href="#/guia" data-i18n="nav.guide">Guide</a></div>
   <p class="disc" data-i18n="footer.disc"><b>Notice:</b> educational content for personal use. Apps, certificates and profiles belong to their owners. Plists are served from khoindvn's server. Use at your own risk.</p>
 </footer>
 
@@ -763,7 +919,7 @@ details.adv .inner{padding:0 18px 18px}
 const I18N = {
 en:{
  tick:'<b>ZetaSing</b> &nbsp;·&nbsp; Company certificates live &nbsp;·&nbsp; Direct OTA install &nbsp;·&nbsp; Own DNS profile &nbsp;·&nbsp; ESign &amp; KSign &nbsp;·&nbsp; No PC &nbsp;·&nbsp; <b>The seal is open</b> &nbsp;·&nbsp; Company certificates live &nbsp;·&nbsp; Direct OTA install &nbsp;·&nbsp;',
- 'nav.home':'Home','nav.dns':'DNS','nav.certs':'Certificates','nav.guide':'Guide','nav.sign':'Sign',
+ 'nav.home':'Home','nav.dns':'DNS','nav.certs':'Certificates','nav.guide':'Guide','nav.sign':'Sign','nav.check':'Check',
  'hero.eyebrow':'Blood seal · OTA',
  'hero.sub':'Install <em>ESign</em> and <em>KSign</em> on your iPhone with company certificates. No PC, no cables, no 7-day signatures. <em>The pact is signed here.</em>',
  'hero.cta3':'DNS Profile',
@@ -864,11 +1020,76 @@ en:{
  'modal.3':'Paste it in the address bar and tap "Go".','modal.4':'Confirm the install.','modal.open':'Open anyway',
  'toast.copy':'Copied','toast.pw':'Password copied','toast.profile':'Profile generated',
  'lang.btn':'ES','lang.aria':'Switch to Spanish','theme.aria':'Toggle dark mode',
- 't.home':'ZetaSing','t.esign':'ESign — ZetaSing','t.ksign':'KSign — ZetaSing','t.sign':'Sign — ZetaSing','t.dns':'DNS Profile — ZetaSing','t.certs':'Certificates .zip — ZetaSing','t.guia':'Guide — ZetaSing'
+ 'chk.eyebrow':'Certificate inspector · OCSP','chk.title':'Check Cert',
+ 'chk.desc':'Inspect your .p12 certificate and .mobileprovision profile locally. Verify password, private key, days remaining, compatibility, and live Apple OCSP revocation status.',
+ 'chk.s1':'Certificate files','chk.req':'.P12 / Provision','chk.s2':'Extra checks',
+ 'chk.p12Drop':'P12 Certificate','chk.p12Type':'.p12 / .pfx (or .zip)',
+ 'chk.provDrop':'Mobile Provision','chk.provType':'.mobileprovision (optional if .p12 loaded)',
+ 'chk.pwHint':'Leave blank if none','chk.zipBtn':'+ Import from .zip package',
+ 'chk.udid':'Device UDID','chk.udidHint':'For Ad-Hoc / Dev profiles',
+ 'chk.bid':'Test Bundle ID','chk.bidHint':'Check profile compatibility',
+ 'chk.go':'Check certificate','chk.checking':'Checking…',
+ 'chk.needFile':'Load a .p12 certificate, a .mobileprovision profile, or a .zip package.',
+ 'chk.readyBoth':'P12 and mobileprovision loaded. Ready for full verification.',
+ 'chk.readyP12':'P12 loaded (optional: add .mobileprovision for profile check). Ready to check.',
+ 'chk.readyProv':'Profile loaded (no .p12: private key will not be checked, embedded cert will be verified).',
+ 'chk.zipPick':'This .zip contains multiple certificates — pick one:',
+ 'chk.zipNone':'No .p12 or .mobileprovision files were found inside that .zip.',
+ 'chk.errZip':'Could not read that .zip file.',
+ 'chk.aboutT':'How it works','chk.aboutH':'Private key stays on your device',
+ 'chk.aboutP':'Your .p12, password and private key are decrypted inside this browser and never leave your device. Only the public X.509 certificate (without private key) is sent to query Apple\'s live OCSP revocation server.',
+ 'chk.loading':'Decrypting & analyzing certificate…','chk.ocspLoading':'Querying Apple OCSP server…',
+ 'chk.stValid':'Valid · Active','chk.stRevoked':'Revoked by Apple','chk.stExpired':'Expired',
+ 'chk.stInvalid':'Invalid / Mismatch','chk.stWarn':'Warning · Check details',
+ 'chk.sumValid':'Certificate is active on Apple OCSP, within validity dates, and ready to sign.',
+ 'chk.sumValidP12':'Certificate is active on Apple OCSP with a valid private key. Add a .mobileprovision to verify profile compatibility.',
+ 'chk.sumValidProv':'Embedded certificate is active on Apple OCSP and profile is valid (upload .p12 to also verify password & private key).',
+ 'chk.sumRevoked':'Apple revoked this certificate via OCSP. Apps signed with it cannot be verified or installed normally.',
+ 'chk.sumExpired':'The certificate or provisioning profile has expired.',
+ 'chk.sumMismatch':'The .p12 certificate does not match the provisioning profile.',
+ 'chk.sumBadP12':'Could not open the .p12 file or its private key is missing/invalid.',
+ 'chk.sumWarn':'Certificate parsed, but check the warnings below before signing.',
+ 'chk.revDetail':'Revoked on {date} · Reason: {reason}',
+ 'chk.certDays':'Certificate validity','chk.profDays':'Profile validity',
+ 'chk.daysLeft':'{n} days left','chk.dayLeft':'1 day left','chk.hoursLeft':'{n}h left',
+ 'chk.expiredDays':'Expired {n}d ago','chk.expiredToday':'Expired today','chk.notYet':'Starts in {n}d',
+ 'chk.issued':'Issued','chk.expires':'Expires','chk.expiresFirst':'Profile expires before the certificate.',
+ 'chk.diagTitle':'Verification checks','chk.certInfoTitle':'Certificate (X.509)','chk.profInfoTitle':'Provisioning profile',
+ 'chk.cP12':'P12 & private key','chk.cP12Ok':'Decrypted · {alg} private key matches certificate',
+ 'chk.cP12OkId':'Decrypted · {alg} private key linked by key ID','chk.cP12NoKey':'No private key found inside this .p12 (cannot sign apps)',
+ 'chk.cP12KeyMismatch':'Private key inside .p12 does not match the certificate','chk.cP12WrongPw':'Wrong password or corrupted .p12 file',
+ 'chk.cP12Skipped':'No .p12 uploaded (checked certificate embedded in .mobileprovision)',
+ 'chk.cOcsp':'Apple OCSP revocation','chk.cOcspGood':'Active (Good) · Verified live with Apple OCSP',
+ 'chk.cOcspRevoked':'Revoked by Apple ({reason})','chk.cOcspUnknown':'Apple OCSP returned "unknown" status',
+ 'chk.cOcspNoUrl':'No OCSP URL found in certificate','chk.cOcspNonApple':'Non-Apple OCSP responder ({url}) skipped',
+ 'chk.cOcspUnavail':'Could not verify OCSP ({msg})','chk.cDate':'Validity period',
+ 'chk.cDateOk':'Within validity window ({left})','chk.cDateExp':'Certificate expired ({left})','chk.cDateFuture':'Certificate is not valid yet',
+ 'chk.cIssuer':'Issuer','chk.cIssuerApple':'Issued by Apple ({issuer})','chk.cIssuerOther':'Non-Apple issuer: {issuer}',
+ 'chk.cProf':'Mobile Provision','chk.cProfOk':'{type} · active ({left})','chk.cProfExp':'{type} · profile expired ({left})',
+ 'chk.cMatch':'P12 ↔ Profile match','chk.cMatchOk':'P12 certificate is authorized in this provisioning profile',
+ 'chk.cMatchFail':'P12 certificate is NOT in this profile\'s DeveloperCertificates',
+ 'chk.cUdid':'Device UDID check','chk.cUdidOk':'UDID is registered in this profile ({n} devices)',
+ 'chk.cUdidAll':'Enterprise profile provisions all devices (UDID check not needed)',
+ 'chk.cUdidNone':'Profile has no ProvisionedDevices list ({type})',
+ 'chk.cUdidMiss':'UDID is NOT listed in this profile ({n} devices)',
+ 'chk.cBid':'Bundle ID compatibility','chk.cBidOk':'Allowed by profile ({appId})',
+ 'chk.cBidFail':'Blocked by profile (allows {appId})','chk.cBidNone':'Profile has no application-identifier',
+ 'chk.fCn':'Common name','chk.fType':'Certificate type','chk.fOrg':'Organization','chk.fTeam':'Team ID',
+ 'chk.fIssuer':'Issuer','chk.fSerial':'Serial number','chk.fKey':'Public key','chk.fSha1':'SHA-1 (tap to copy)',
+ 'chk.fSha256':'SHA-256 (tap to copy)','chk.fOcsp':'OCSP responder',
+ 'chk.pName':'Profile name','chk.pType':'Distribution type','chk.pAppId':'Application ID','chk.pAppName':'App ID name',
+ 'chk.pTeam':'Team','chk.pUuid':'Profile UUID','chk.pPlat':'Platforms','chk.pDevices':'Provisioned devices',
+ 'chk.pAllDev':'All devices (Enterprise)','chk.pEnts':'Entitlements',
+ 'chk.useSign':'Use in Sign →','chk.copySum':'Copy summary','chk.reset':'Check another',
+ 'chk.loadedSign':'Certificate loaded into Sign','chk.copiedSum':'Summary copied',
+ 'chk.tEnt':'Enterprise / In-House','chk.tAdhoc':'Ad Hoc','chk.tDev':'Development','chk.tAppstore':'App Store',
+ 'chk.cIosDist':'iOS Distribution','chk.cIosDev':'iOS Development','chk.cAppleDist':'Apple Distribution','chk.cMacDist':'Mac / Developer ID','chk.cOther':'Code Signing',
+ 'chk.showUdids':'View {n} registered UDIDs',
+ 't.home':'ZetaSing','t.esign':'ESign — ZetaSing','t.ksign':'KSign — ZetaSing','t.sign':'Sign — ZetaSing','t.check':'Cert Checker — ZetaSing','t.dns':'DNS Profile — ZetaSing','t.certs':'Certificates .zip — ZetaSing','t.guia':'Guide — ZetaSing'
 },
 es:{
  tick:'<b>ZetaSing</b> &nbsp;·&nbsp; Certificados de empresa vigentes &nbsp;·&nbsp; Instalación OTA directa &nbsp;·&nbsp; Perfil DNS propio &nbsp;·&nbsp; ESign &amp; KSign &nbsp;·&nbsp; Sin PC &nbsp;·&nbsp; <b>El sello está abierto</b> &nbsp;·&nbsp; Certificados de empresa vigentes &nbsp;·&nbsp; Instalación OTA directa &nbsp;·&nbsp;',
- 'nav.home':'Inicio','nav.dns':'DNS','nav.certs':'Certificados','nav.guide':'Guía','nav.sign':'Firmar',
+ 'nav.home':'Inicio','nav.dns':'DNS','nav.certs':'Certificados','nav.guide':'Guía','nav.sign':'Firmar','nav.check':'Verificar',
  'hero.eyebrow':'Sello de sangre · OTA',
  'hero.sub':'Instala <em>ESign</em> y <em>KSign</em> en tu iPhone con certificados de empresa. Sin PC, sin cables, sin firmas de siete días. <em>El pacto se firma aquí.</em>',
  'hero.cta3':'Perfil DNS',
@@ -969,7 +1190,72 @@ es:{
  'modal.3':'Pégalo en la barra de direcciones y pulsa «Ir».','modal.4':'Confirma la instalación.','modal.open':'Abrir igual',
  'toast.copy':'Copiado','toast.pw':'Contraseña copiada','toast.profile':'Perfil generado',
  'lang.btn':'EN','lang.aria':'Cambiar a inglés','theme.aria':'Cambiar modo oscuro',
- 't.home':'ZetaSing','t.esign':'ESign — ZetaSing','t.ksign':'KSign — ZetaSing','t.sign':'Firmar — ZetaSing','t.dns':'Perfil DNS — ZetaSing','t.certs':'Certificados .zip — ZetaSing','t.guia':'Guía — ZetaSing'
+ 'chk.eyebrow':'Inspector · OCSP','chk.title':'Verificar',
+ 'chk.desc':'Analiza tu certificado .p12 y tu perfil .mobileprovision en tu navegador. Comprueba contraseña, clave privada, días restantes, compatibilidad y estado real en Apple (OCSP).',
+ 'chk.s1':'Archivos del certificado','chk.req':'.P12 / Perfil','chk.s2':'Comprobaciones extra',
+ 'chk.p12Drop':'Certificado P12','chk.p12Type':'.p12 / .pfx (o .zip)',
+ 'chk.provDrop':'Mobile Provision','chk.provType':'.mobileprovision (opcional si subes .p12)',
+ 'chk.pwHint':'Déjalo vacío si no tiene','chk.zipBtn':'+ Importar desde paquete .zip',
+ 'chk.udid':'UDID del dispositivo','chk.udidHint':'Para perfiles Ad-Hoc / Dev',
+ 'chk.bid':'Probar Bundle ID','chk.bidHint':'Comprobar compatibilidad del perfil',
+ 'chk.go':'Comprobar certificado','chk.checking':'Comprobando…',
+ 'chk.needFile':'Carga un certificado .p12, un perfil .mobileprovision o un paquete .zip.',
+ 'chk.readyBoth':'P12 y mobileprovision cargados. Listo para verificación completa.',
+ 'chk.readyP12':'P12 cargado (opcional: añade .mobileprovision para revisar el perfil). Listo para comprobar.',
+ 'chk.readyProv':'Perfil cargado (sin .p12: no se validará clave privada, se comprobará el certificado incluido).',
+ 'chk.zipPick':'Este .zip contiene varios certificados — elige cuál cargar:',
+ 'chk.zipNone':'No se encontraron archivos .p12 ni .mobileprovision dentro del .zip.',
+ 'chk.errZip':'No se pudo leer ese archivo .zip.',
+ 'chk.aboutT':'Cómo funciona','chk.aboutH':'Tu clave privada no sale del dispositivo',
+ 'chk.aboutP':'Tu .p12, contraseña y clave privada se descifran únicamente dentro de este navegador y nunca salen de tu dispositivo. Solo se envía el certificado público X.509 (sin clave privada) para consultar en directo el servidor OCSP de Apple.',
+ 'chk.loading':'Descifrando y analizando certificado…','chk.ocspLoading':'Consultando servidor OCSP de Apple…',
+ 'chk.stValid':'Válido · Activo','chk.stRevoked':'Revocado por Apple','chk.stExpired':'Caducado',
+ 'chk.stInvalid':'Inválido / Incompatible','chk.stWarn':'Aviso · Revisar detalles',
+ 'chk.sumValid':'El certificado está activo en Apple OCSP, dentro de vigencia y listo para firmar.',
+ 'chk.sumValidP12':'El certificado está activo en Apple OCSP y la clave privada es válida. Añade un .mobileprovision para comprobar compatibilidad de perfil.',
+ 'chk.sumValidProv':'El certificado incluido está activo en Apple OCSP y el perfil está vigente (sube el .p12 para validar también contraseña y clave privada).',
+ 'chk.sumRevoked':'Apple ha revocado este certificado en OCSP. Las apps firmadas con él no se podrán verificar ni instalar normalmente.',
+ 'chk.sumExpired':'El certificado o el perfil de aprovisionamiento ha caducado.',
+ 'chk.sumMismatch':'El certificado .p12 no coincide con el perfil .mobileprovision.',
+ 'chk.sumBadP12':'No se pudo abrir el .p12 o falta su clave privada.',
+ 'chk.sumWarn':'Certificado analizado, pero revisa los avisos de abajo antes de firmar.',
+ 'chk.revDetail':'Revocado el {date} · Motivo: {reason}',
+ 'chk.certDays':'Vigencia del certificado','chk.profDays':'Vigencia del perfil',
+ 'chk.daysLeft':'{n} días restantes','chk.dayLeft':'1 día restante','chk.hoursLeft':'{n} h restantes',
+ 'chk.expiredDays':'Caducado hace {n}d','chk.expiredToday':'Caducado hoy','chk.notYet':'Empieza en {n}d',
+ 'chk.issued':'Emitido','chk.expires':'Caduca','chk.expiresFirst':'El perfil caduca antes que el certificado.',
+ 'chk.diagTitle':'Comprobaciones realizadas','chk.certInfoTitle':'Certificado (X.509)','chk.profInfoTitle':'Perfil de aprovisionamiento',
+ 'chk.cP12':'P12 y clave privada','chk.cP12Ok':'Descifrado · clave privada {alg} coincide con el certificado',
+ 'chk.cP12OkId':'Descifrado · clave privada {alg} vinculada por ID','chk.cP12NoKey':'Este .p12 no contiene clave privada (no puede firmar apps)',
+ 'chk.cP12KeyMismatch':'La clave privada del .p12 no corresponde al certificado','chk.cP12WrongPw':'Contraseña incorrecta o archivo .p12 dañado',
+ 'chk.cP12Skipped':'No se subió .p12 (se analizó el certificado embebido en .mobileprovision)',
+ 'chk.cOcsp':'Revocación Apple (OCSP)','chk.cOcspGood':'Activo (Good) · Verificado en directo con Apple OCSP',
+ 'chk.cOcspRevoked':'Revocado por Apple ({reason})','chk.cOcspUnknown':'Apple OCSP devolvió estado «unknown»',
+ 'chk.cOcspNoUrl':'El certificado no tiene URL de OCSP','chk.cOcspNonApple':'Responder ajeno a Apple ({url}) omitido',
+ 'chk.cOcspUnavail':'No se pudo consultar OCSP ({msg})','chk.cDate':'Periodo de validez',
+ 'chk.cDateOk':'Dentro de vigencia ({left})','chk.cDateExp':'Certificado caducado ({left})','chk.cDateFuture':'El certificado aún no entra en vigor',
+ 'chk.cIssuer':'Emisor','chk.cIssuerApple':'Emitido por Apple ({issuer})','chk.cIssuerOther':'Emisor ajeno a Apple: {issuer}',
+ 'chk.cProf':'Perfil Mobile Provision','chk.cProfOk':'{type} · vigente ({left})','chk.cProfExp':'{type} · perfil caducado ({left})',
+ 'chk.cMatch':'Emparejamiento P12 ↔ Perfil','chk.cMatchOk':'El certificado .p12 está autorizado dentro de este perfil',
+ 'chk.cMatchFail':'El certificado .p12 NO figura en DeveloperCertificates de este perfil',
+ 'chk.cUdid':'Comprobación de UDID','chk.cUdidOk':'El UDID está incluido en este perfil ({n} dispositivos)',
+ 'chk.cUdidAll':'Perfil Enterprise válido para todos los dispositivos (no requiere UDID)',
+ 'chk.cUdidNone':'El perfil no contiene lista ProvisionedDevices ({type})',
+ 'chk.cUdidMiss':'El UDID NO aparece en este perfil ({n} dispositivos)',
+ 'chk.cBid':'Compatibilidad de Bundle ID','chk.cBidOk':'Permitido por el perfil ({appId})',
+ 'chk.cBidFail':'Bloqueado por el perfil (permite {appId})','chk.cBidNone':'El perfil no incluye application-identifier',
+ 'chk.fCn':'Nombre común','chk.fType':'Tipo de certificado','chk.fOrg':'Organización','chk.fTeam':'Team ID',
+ 'chk.fIssuer':'Emisor','chk.fSerial':'Número de serie','chk.fKey':'Clave pública','chk.fSha1':'SHA-1 (toca para copiar)',
+ 'chk.fSha256':'SHA-256 (toca para copiar)','chk.fOcsp':'Servidor OCSP',
+ 'chk.pName':'Nombre del perfil','chk.pType':'Tipo de distribución','chk.pAppId':'Application ID','chk.pAppName':'Nombre App ID',
+ 'chk.pTeam':'Equipo','chk.pUuid':'UUID del perfil','chk.pPlat':'Plataformas','chk.pDevices':'Dispositivos incluidos',
+ 'chk.pAllDev':'Todos los dispositivos (Enterprise)','chk.pEnts':'Permisos (Entitlements)',
+ 'chk.useSign':'Usar en Firmar →','chk.copySum':'Copiar resumen','chk.reset':'Comprobar otro',
+ 'chk.loadedSign':'Certificado cargado en Firmar','chk.copiedSum':'Resumen copiado',
+ 'chk.tEnt':'Enterprise / In-House','chk.tAdhoc':'Ad Hoc','chk.tDev':'Desarrollo','chk.tAppstore':'App Store',
+ 'chk.cIosDist':'iOS Distribution','chk.cIosDev':'iOS Development','chk.cAppleDist':'Apple Distribution','chk.cMacDist':'Mac / Developer ID','chk.cOther':'Firma de código',
+ 'chk.showUdids':'Ver los {n} UDID registrados',
+ 't.home':'ZetaSing','t.esign':'ESign — ZetaSing','t.ksign':'KSign — ZetaSing','t.sign':'Firmar — ZetaSing','t.check':'Verificador — ZetaSing','t.dns':'Perfil DNS — ZetaSing','t.certs':'Certificados .zip — ZetaSing','t.guia':'Guía — ZetaSing'
 }};
 const store={
  get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},
@@ -1094,6 +1380,8 @@ const toast=m=>{const el=$('#toast');el.textContent=m;el.classList.add('on');cle
 function copy(v,msg){const d=()=>toast(msg||t('toast.copy'));
  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(v).then(d).catch(fb)}else fb();
  function fb(){const a=document.createElement('textarea');a.value=v;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();try{document.execCommand('copy');d()}catch(e){toast('…')}a.remove()}}
+window.__copy = copy;
+window.__toast = toast;
 const IC_DL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>';
 
 function card(d,img){
@@ -1128,6 +1416,7 @@ function applyLang(){
   $('#themeBtn').setAttribute('aria-label',t('theme.aria'));
   renderGrids(); renderCerts(); setWarn(); route();
   if(window.__signLang) window.__signLang();
+  if(window.__checkLang) window.__checkLang();
 }
 $('#langBtn').onclick=()=>{
   LANG = LANG==='en' ? 'es' : 'en';
@@ -1152,7 +1441,7 @@ function route(){
   document.title=t('t.'+(TITLES_KEYS.includes(h)?h:'home'));
   window.scrollTo(0,0);
 }
-const TITLES_KEYS=['home','esign','ksign','sign','dns','certs','guia'];
+const TITLES_KEYS=['home','esign','ksign','sign','check','dns','certs','guia'];
 
 /* ================= PERFIL ================= */
 function makeProfile(iconB64){
@@ -1852,6 +2141,952 @@ el('signMore').addEventListener('click', () => {
 });
 
 renderIpas(); renderAssets(); updateHint();
+
+/* ================= VERIFICADOR DE CERTIFICADOS ================= */
+const FORGE_URL = 'https://cdn.jsdelivr.net/npm/node-forge@1.3.1/+esm';
+let forgeLib = null;
+async function getForge(){
+  if (!forgeLib) forgeLib = (await import(/* @vite-ignore */ FORGE_URL)).default;
+  return forgeLib;
+}
+
+const CHK = { p12: null, p12Name: '', prov: null, provName: '', zipPairs: [], busy: false, last: null };
+
+function bytesToBin(u8){
+  let out = '';
+  for (let i = 0; i < u8.length; i += 8192) out += String.fromCharCode.apply(null, u8.subarray(i, i + 8192));
+  return out;
+}
+function binToBytes(bin){
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i) & 0xff;
+  return out;
+}
+function u8ToHex(u8){
+  let s = '';
+  for (let i = 0; i < u8.length; i++) s += u8[i].toString(16).padStart(2, '0');
+  return s;
+}
+function u8ToB64(u8){ return btoa(bytesToBin(u8)); }
+function b64ToU8(b64){ return binToBytes(atob(String(b64 || '').replace(/\s+/g, ''))); }
+function fmtHexColon(hex){ return hex.toUpperCase().replace(/(..)(?=.)/g, '$1:'); }
+
+async function shaHex(algo, u8){
+  if (globalThis.crypto && crypto.subtle){
+    const buf = await crypto.subtle.digest(algo, u8);
+    return u8ToHex(new Uint8Array(buf)).toUpperCase();
+  }
+  const forge = await getForge();
+  const md = algo === 'SHA-1' ? forge.md.sha1.create() : forge.md.sha256.create();
+  md.update(bytesToBin(u8));
+  return md.digest().toHex().toUpperCase();
+}
+
+function parseAsn1Date(node){
+  const s = String(node && node.value || '').trim();
+  const isUtc = node && node.type === 23;
+  const m = isUtc
+    ? s.match(/^(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})?Z$/)
+    : s.match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})?(?:\.\d+)?(Z|[+-]\d{4})?$/);
+  if (!m) return null;
+  let y = +m[1];
+  if (isUtc) y += y >= 50 ? 1900 : 2000;
+  const tz = m[7] && m[7] !== 'Z' ? `${m[7].slice(0,3)}:${m[7].slice(3)}` : 'Z';
+  const ms = Date.parse(`${String(y).padStart(4,'0')}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6] || '00'}${tz}`);
+  return Number.isNaN(ms) ? null : new Date(ms);
+}
+
+function parseNameAttrs(nameNode, forge){
+  const map = { '2.5.4.3':'CN', '2.5.4.10':'O', '2.5.4.11':'OU', '2.5.4.6':'C', '0.9.2342.19200300.100.1.1':'UID' };
+  const attrs = {};
+  for (const rdn of (nameNode && nameNode.value) || []){
+    for (const atv of rdn.value || []){
+      if (!atv.value || atv.value.length < 2) continue;
+      const oid = forge.asn1.derToOid(atv.value[0].value);
+      const vn = atv.value[1];
+      let val = '';
+      try { val = vn.type === 12 ? forge.util.decodeUtf8(vn.value) : String(vn.value || ''); }
+      catch(e){ val = String(vn.value || ''); }
+      const k = map[oid] || oid;
+      if (!attrs[k]) attrs[k] = val;
+    }
+  }
+  return attrs;
+}
+
+async function parseX509Der(u8, forge, localKeyId = ''){
+  const asn1 = forge.asn1;
+  const root = asn1.fromDer(forge.util.createBuffer(bytesToBin(u8)), false);
+  const tbs = root && root.value && root.value[0];
+  if (!tbs || !Array.isArray(tbs.value)) throw new Error('Invalid X.509');
+  const idx = (tbs.value[0] && tbs.value[0].tagClass === asn1.Class.CONTEXT_SPECIFIC && tbs.value[0].type === 0) ? 1 : 0;
+  if (tbs.value.length < idx + 6) throw new Error('Incomplete X.509');
+
+  const serialNode = tbs.value[idx];
+  const issuerNode = tbs.value[idx + 2];
+  const valNode = tbs.value[idx + 3];
+  const subjectNode = tbs.value[idx + 4];
+  const spkiNode = tbs.value[idx + 5];
+
+  let serialHex = u8ToHex(binToBytes(serialNode.value)).toUpperCase();
+  if (serialHex.length > 2 && serialHex.startsWith('00')) serialHex = serialHex.slice(2);
+
+  const issuer = parseNameAttrs(issuerNode, forge);
+  const subject = parseNameAttrs(subjectNode, forge);
+  const notBefore = parseAsn1Date(valNode.value[0]);
+  const notAfter = parseAsn1Date(valNode.value[1]);
+
+  let keyAlg = '', keyLabel = '', rsaN = '', rsaE = '', ecPubHex = '';
+  const algNode = spkiNode.value && spkiNode.value[0];
+  const pubBitNode = spkiNode.value && spkiNode.value[1];
+  if (algNode && algNode.value && algNode.value[0]){
+    keyAlg = asn1.derToOid(algNode.value[0].value);
+    const bitRaw = (pubBitNode && (pubBitNode.bitStringContents || (typeof pubBitNode.value === 'string' ? pubBitNode.value : ''))) || '';
+    const bitOctets = bitRaw.slice(1);
+    if (keyAlg === '1.2.840.113549.1.1.1' && (Array.isArray(pubBitNode && pubBitNode.value) || bitOctets)){
+      const rsaSeq = Array.isArray(pubBitNode.value) ? pubBitNode.value[0] : asn1.fromDer(forge.util.createBuffer(bitOctets), false);
+      const nb = binToBytes(rsaSeq.value[0].value);
+      const eb = binToBytes(rsaSeq.value[1].value);
+      let lead = 0; while (lead < nb.length && nb[lead] === 0) lead++;
+      const bits = (nb.length - lead) * 8;
+      rsaN = u8ToHex(nb).replace(/^0+/, '') || '0';
+      rsaE = u8ToHex(eb).replace(/^0+/, '') || '0';
+      keyLabel = `RSA ${bits}-bit`;
+    } else if (keyAlg === '1.2.840.10045.2.1'){
+      const curveOid = algNode.value[1] ? asn1.derToOid(algNode.value[1].value) : '';
+      const curves = { '1.2.840.10045.3.1.7':'P-256', '1.3.132.0.34':'P-384', '1.3.132.0.35':'P-521' };
+      ecPubHex = u8ToHex(binToBytes(bitOctets));
+      keyLabel = 'ECDSA ' + (curves[curveOid] || curveOid || 'EC');
+    } else {
+      keyLabel = keyAlg;
+    }
+  }
+
+  let isCa = false, ocspUrl = '', caIssuersUrl = '', certTypeKey = 'chk.cOther';
+  const extWrap = tbs.value.find(c => c.tagClass === asn1.Class.CONTEXT_SPECIFIC && c.type === 3);
+  const extSeq = extWrap && extWrap.value && extWrap.value[0];
+  for (const ext of (extSeq && extSeq.value) || []){
+    const ec = ext.value || [];
+    if (ec.length < 2) continue;
+    const oid = asn1.derToOid(ec[0].value);
+    const valBytes = ec[ec.length - 1].value;
+    if (oid === '2.5.29.19'){
+      try {
+        const bc = asn1.fromDer(forge.util.createBuffer(valBytes), false);
+        if (bc.value && bc.value[0] && bc.value[0].type === asn1.Type.BOOLEAN){
+          isCa = bc.value[0].value.charCodeAt(0) !== 0;
+        }
+      } catch(e){}
+    } else if (oid === '1.3.6.1.5.5.7.1.1'){
+      try {
+        const aia = asn1.fromDer(forge.util.createBuffer(valBytes), false);
+        for (const ad of aia.value || []){
+          if (!ad.value || ad.value.length < 2) continue;
+          const m = asn1.derToOid(ad.value[0].value);
+          const loc = ad.value[1];
+          if (loc.tagClass === asn1.Class.CONTEXT_SPECIFIC && loc.type === 6){
+            const uri = String(loc.value || '').trim();
+            if (m === '1.3.6.1.5.5.7.48.1' && !ocspUrl) ocspUrl = uri;
+            if (m === '1.3.6.1.5.5.7.48.2' && !caIssuersUrl) caIssuersUrl = uri;
+          }
+        }
+      } catch(e){}
+    } else if (oid === '1.2.840.113635.100.6.1.2') certTypeKey = 'chk.cIosDev';
+    else if (oid === '1.2.840.113635.100.6.1.4') certTypeKey = 'chk.cIosDist';
+    else if (oid === '1.2.840.113635.100.6.1.7' || oid === '1.2.840.113635.100.6.1.13') certTypeKey = 'chk.cMacDist';
+    else if (oid === '1.2.840.113635.100.6.1.12' && certTypeKey === 'chk.cOther') certTypeKey = 'chk.cAppleDist';
+  }
+
+  const cn = subject.CN || '';
+  if (certTypeKey === 'chk.cOther'){
+    if (/iPhone Distribution|iOS Distribution/i.test(cn)) certTypeKey = 'chk.cIosDist';
+    else if (/Apple Distribution/i.test(cn)) certTypeKey = 'chk.cAppleDist';
+    else if (/iPhone Developer|Apple Development/i.test(cn)) certTypeKey = 'chk.cIosDev';
+    else if (/Developer ID/i.test(cn)) certTypeKey = 'chk.cMacDist';
+  }
+
+  const [sha1, sha256] = await Promise.all([shaHex('SHA-1', u8), shaHex('SHA-256', u8)]);
+  const isAppleIssuer = /Apple/i.test(issuer.O || '') || /Apple/i.test(issuer.CN || '');
+
+  return {
+    der: u8, b64: u8ToB64(u8), localKeyId, serialHex, issuer, subject,
+    cn: cn || subject.O || serialHex,
+    teamId: subject.OU || subject.UID || '',
+    issuerLabel: [issuer.CN, issuer.OU].filter(Boolean).join(' · ') || issuer.O || '—',
+    isAppleIssuer, isCa, notBefore, notAfter,
+    keyAlg, keyLabel, rsaN, rsaE, ecPubHex,
+    ocspUrl, caIssuersUrl, certTypeKey, sha1, sha256
+  };
+}
+
+function getLocalKeyIdHex(bag){
+  const attr = bag && bag.attributes && bag.attributes.localKeyId && bag.attributes.localKeyId[0];
+  if (!attr) return '';
+  return u8ToHex(binToBytes(String(attr))).toUpperCase();
+}
+
+async function parseP12Bundle(bytes, password){
+  const forge = await getForge();
+  const p12Asn1 = forge.asn1.fromDer(forge.util.createBuffer(bytesToBin(bytes)), false);
+
+  let p12;
+  try {
+    p12 = forge.pkcs12.pkcs12FromAsn1(p12Asn1, false, password);
+  } catch(e){
+    if (password === ''){
+      try { p12 = forge.pkcs12.pkcs12FromAsn1(p12Asn1, false, null); }
+      catch(e2){ throw e; }
+    } else {
+      throw e;
+    }
+  }
+
+  const certBags = p12.getBags({ bagType: forge.pki.oids.certBag })[forge.pki.oids.certBag] || [];
+  const keyBags = [
+    ...(p12.getBags({ bagType: forge.pki.oids.pkcs8ShroudedKeyBag })[forge.pki.oids.pkcs8ShroudedKeyBag] || []),
+    ...(p12.getBags({ bagType: forge.pki.oids.keyBag })[forge.pki.oids.keyBag] || [])
+  ];
+
+  const certs = [];
+  for (const b of certBags){
+    try {
+      const node = b.asn1 || (b.cert ? forge.pki.certificateToAsn1(b.cert) : null);
+      if (!node) continue;
+      const der = binToBytes(forge.asn1.toDer(node).getBytes());
+      certs.push(await parseX509Der(der, forge, getLocalKeyIdHex(b)));
+    } catch(e){}
+  }
+  if (!certs.length) throw new Error('No X.509 certificates in .p12');
+
+  const keys = keyBags.map(b => {
+    const info = { localKeyId: getLocalKeyIdHex(b), rsaN: '', rsaE: '', ecPubHex: '', alg: '' };
+    if (b.key && b.key.n && b.key.e){
+      info.rsaN = b.key.n.toString(16).replace(/^0+/, '').toLowerCase();
+      info.rsaE = b.key.e.toString(16).replace(/^0+/, '').toLowerCase();
+      info.alg = 'RSA';
+    } else if (b.asn1 && b.asn1.value && b.asn1.value.length >= 3){
+      try {
+        const oid = forge.asn1.derToOid(b.asn1.value[1].value[0].value);
+        info.alg = oid === '1.2.840.10045.2.1' ? 'ECDSA' : oid;
+        if (oid === '1.2.840.10045.2.1'){
+          const ecSeq = forge.asn1.fromDer(forge.util.createBuffer(b.asn1.value[2].value), false);
+          const pubWrap = (ecSeq.value || []).find(n => n.tagClass === forge.asn1.Class.CONTEXT_SPECIFIC && n.type === 1);
+          const bit = pubWrap && pubWrap.value && pubWrap.value[0];
+          const bitRaw = bit ? (bit.bitStringContents || (typeof bit.value === 'string' ? bit.value : '')) : '';
+          if (bitRaw.length > 1) info.ecPubHex = u8ToHex(binToBytes(bitRaw.slice(1)));
+        }
+      } catch(e){}
+    }
+    return info;
+  });
+
+  const keyMatchesCert = (k, c) => {
+    if (k.rsaN && c.rsaN) return k.rsaN === c.rsaN && k.rsaE === c.rsaE;
+    if (k.ecPubHex && c.ecPubHex) return k.ecPubHex === c.ecPubHex;
+    return false;
+  };
+
+  let leaf = certs.find(c => !c.isCa && keys.some(k => keyMatchesCert(k, c)))
+    || certs.find(c => !c.isCa && c.localKeyId && keys.some(k => k.localKeyId && k.localKeyId === c.localKeyId))
+    || certs.find(c => !c.isCa)
+    || certs[0];
+
+  let keyMatch = 'no_key';
+  let matchedKey = null;
+  if (keys.length){
+    matchedKey = keys.find(k => keyMatchesCert(k, leaf));
+    if (matchedKey) keyMatch = 'matched';
+    else {
+      matchedKey = keys.find(k => k.localKeyId && leaf.localKeyId && k.localKeyId === leaf.localKeyId);
+      if (matchedKey) keyMatch = 'matched_id';
+      else keyMatch = 'mismatch';
+    }
+  }
+
+  return {
+    leaf,
+    extraCerts: certs.filter(c => c !== leaf),
+    keyMatch,
+    keyAlg: (matchedKey && matchedKey.alg) || (keys[0] && keys[0].alg) || ''
+  };
+}
+
+function findAsciiBytes(haystack, needle, from = 0){
+  const n = new Uint8Array(needle.length);
+  for (let i = 0; i < needle.length; i++) n[i] = needle.charCodeAt(i);
+  outer: for (let i = from; i <= haystack.length - n.length; i++){
+    for (let j = 0; j < n.length; j++) if (haystack[i + j] !== n[j]) continue outer;
+    return i;
+  }
+  return -1;
+}
+
+function plistNodeToJs(node){
+  if (!node) return null;
+  switch (node.tagName){
+    case 'dict': {
+      const obj = {};
+      const ch = [...node.children];
+      for (let i = 0; i < ch.length; i++){
+        if (ch[i].tagName === 'key' && ch[i + 1]){
+          obj[ch[i].textContent] = plistNodeToJs(ch[i + 1]);
+          i++;
+        }
+      }
+      return obj;
+    }
+    case 'array': return [...node.children].map(plistNodeToJs);
+    case 'string': return node.textContent;
+    case 'integer': return parseInt(node.textContent, 10);
+    case 'real': return parseFloat(node.textContent);
+    case 'true': return true;
+    case 'false': return false;
+    case 'date': {
+      const ms = Date.parse(node.textContent.trim());
+      return Number.isNaN(ms) ? null : new Date(ms);
+    }
+    case 'data': return node.textContent.replace(/\s+/g, '');
+    default: return node.textContent;
+  }
+}
+
+async function parseFullProfile(bytes){
+  const i1 = findAsciiBytes(bytes, '<plist');
+  const i2 = i1 >= 0 ? findAsciiBytes(bytes, '</plist>', i1) : -1;
+  if (i1 < 0 || i2 < 0) throw new Error(tt('sign.errProv'));
+  const xml = new TextDecoder('utf-8').decode(bytes.subarray(i1, i2 + 8));
+  const doc = new DOMParser().parseFromString(xml, 'text/xml');
+  if (doc.querySelector('parsererror')) throw new Error(tt('sign.errProv'));
+  const rootDict = doc.querySelector('plist > dict');
+  if (!rootDict) throw new Error(tt('sign.errProv'));
+
+  const data = plistNodeToJs(rootDict) || {};
+  const ent = data.Entitlements || {};
+  const devCertB64 = Array.isArray(data.DeveloperCertificates) ? data.DeveloperCertificates : [];
+  const forge = await getForge();
+  const certs = [];
+  for (const b64 of devCertB64){
+    try { certs.push(await parseX509Der(b64ToU8(b64), forge)); }
+    catch(e){}
+  }
+
+  const devices = Array.isArray(data.ProvisionedDevices) ? data.ProvisionedDevices : [];
+  let kindKey = 'chk.tAppstore';
+  if (data.ProvisionsAllDevices === true) kindKey = 'chk.tEnt';
+  else if (devices.length) kindKey = ent['get-task-allow'] === true ? 'chk.tDev' : 'chk.tAdhoc';
+
+  return {
+    name: data.Name || '',
+    appIdName: data.AppIDName || '',
+    teamName: data.TeamName || '',
+    teamIds: Array.isArray(data.TeamIdentifier) ? data.TeamIdentifier : [],
+    appId: ent['application-identifier'] || '',
+    createdAt: data.CreationDate instanceof Date ? data.CreationDate : null,
+    expiresAt: data.ExpirationDate instanceof Date ? data.ExpirationDate : null,
+    ttl: typeof data.TimeToLive === 'number' ? data.TimeToLive : null,
+    allDevices: data.ProvisionsAllDevices === true,
+    devices,
+    platforms: Array.isArray(data.Platform) ? data.Platform : [],
+    uuid: data.UUID || '',
+    entitlements: ent,
+    kindKey,
+    certs
+  };
+}
+
+function profileAllowsBid(appId, team, bid){
+  if (!appId) return null;
+  const teamPrefix = team ? team + '.' : '';
+  const profileBid = teamPrefix && appId.startsWith(teamPrefix)
+    ? appId.slice(teamPrefix.length)
+    : appId.replace(/^[A-Z0-9]{10}\./, '');
+  const wildcardPrefix = profileBid === '*' ? '' : profileBid.endsWith('.*') ? profileBid.slice(0, -1) : null;
+  return wildcardPrefix === null ? bid === profileBid : bid.startsWith(wildcardPrefix);
+}
+
+/* ---------- UI del verificador ---------- */
+function renderChkAssets(){
+  const rows = [];
+  if (CHK.p12) rows.push(`<div class="filerow"><span class="fi"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><div class="fn"><b>${esc(CHK.p12Name)}</b><span>p12 · ${mb(CHK.p12.length)}</span></div><button class="fx" data-chk-rm="p12" aria-label="${tt('sign.remove')}">&times;</button></div>`);
+  if (CHK.prov) rows.push(`<div class="filerow"><span class="fi"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/></svg></span><div class="fn"><b>${esc(CHK.provName)}</b><span>mobileprovision · ${mb(CHK.prov.length)}</span></div><button class="fx" data-chk-rm="prov" aria-label="${tt('sign.remove')}">&times;</button></div>`);
+  el('chkAssetList').innerHTML = rows.join('');
+}
+
+function updateChkHint(){
+  const hint = el('chkHint'), txt = el('chkHintTxt'), go = el('chkGo');
+  if (!hint || !txt) return;
+  const hasAny = Boolean(CHK.p12 || CHK.prov);
+  go.disabled = CHK.busy || !hasAny;
+  hint.classList.toggle('ok', hasAny);
+  if (CHK.p12 && CHK.prov) txt.textContent = tt('chk.readyBoth');
+  else if (CHK.p12) txt.textContent = tt('chk.readyP12');
+  else if (CHK.prov) txt.textContent = tt('chk.readyProv');
+  else txt.textContent = tt('chk.needFile');
+  el('chkGoTxt').textContent = CHK.busy ? tt('chk.checking') : tt('chk.go');
+}
+
+function clearChkZipBox(){
+  CHK.zipPairs = [];
+  const zb = el('chkZipBox');
+  zb.hidden = true;
+  zb.innerHTML = '';
+}
+
+function renderChkZipPicker(){
+  const zb = el('chkZipBox');
+  if (!CHK.zipPairs.length){ zb.hidden = true; zb.innerHTML = ''; return; }
+  zb.hidden = false;
+  zb.innerHTML = `<b>${tt('chk.zipPick')}</b><div class="chk-ziplist">${
+    CHK.zipPairs.map((p, i) => `<button type="button" class="chk-zipbtn" data-zip-idx="${i}">${esc(p.label)}</button>`).join('')
+  }</div>`;
+}
+
+async function loadZipPair(idx){
+  const pair = CHK.zipPairs[idx];
+  if (!pair) return;
+  if (pair.p12){ CHK.p12 = await pair.p12.entry.async('uint8array'); CHK.p12Name = pair.p12.name; }
+  if (pair.prov){ CHK.prov = await pair.prov.entry.async('uint8array'); CHK.provName = pair.prov.name; }
+  el('chkZipBox').querySelectorAll('.chk-zipbtn').forEach((b, i) => b.classList.toggle('on', i === idx));
+  CHK.last = null; el('chkResult').classList.remove('on');
+  renderChkAssets(); updateChkHint();
+}
+
+el('chkZipBox').addEventListener('click', e => {
+  const b = e.target.closest('[data-zip-idx]');
+  if (b) loadZipPair(+b.dataset.zipIdx);
+});
+
+async function handleChkZip(file){
+  ovl(tt('chk.loading'));
+  try {
+    const bytes = await readBytes(file);
+    const { default: JSZip } = await import(JSZIP_URL);
+    const zip = await JSZip.loadAsync(bytes);
+    const groups = new Map();
+    for (const [path, entry] of Object.entries(zip.files)){
+      if (entry.dir || /(^|\/)__MACOSX\//.test(path) || /\/\._/.test(path)) continue;
+      const base = path.split('/').pop();
+      const isP12 = extOk(base, ['.p12', '.pfx']);
+      const isProv = extOk(base, ['.mobileprovision', '.provisionprofile']);
+      if (!isP12 && !isProv) continue;
+      const folder = path.includes('/') ? path.slice(0, path.lastIndexOf('/')) : '';
+      const label = (folder.split('/').pop() || base.replace(/\.[^.]+$/, ''));
+      const g = groups.get(folder) || { label, p12: null, prov: null };
+      if (isP12 && !g.p12) g.p12 = { name: base, entry };
+      if (isProv && !g.prov) g.prov = { name: base, entry };
+      groups.set(folder, g);
+    }
+    const list = [...groups.values()].filter(g => g.p12 || g.prov);
+    ovlOff();
+    if (!list.length){ ovl(tt('chk.zipNone'), true); return; }
+    CHK.zipPairs = list;
+    if (list.length === 1){
+      clearChkZipBox();
+      if (list[0].p12){ CHK.p12 = await list[0].p12.entry.async('uint8array'); CHK.p12Name = list[0].p12.name; }
+      if (list[0].prov){ CHK.prov = await list[0].prov.entry.async('uint8array'); CHK.provName = list[0].prov.name; }
+      CHK.last = null; el('chkResult').classList.remove('on');
+      renderChkAssets(); updateChkHint();
+    } else {
+      renderChkZipPicker();
+      await loadZipPair(0);
+    }
+  } catch(e){
+    ovl(tt('chk.errZip'), true);
+  }
+}
+
+async function takeChkP12(f){
+  if (!f) return;
+  if (extOk(f.name, ['.zip'])){ await handleChkZip(f); return; }
+  if (!extOk(f.name, ['.p12', '.pfx'])){ ovl(tt('sign.errP12'), true); return; }
+  clearChkZipBox();
+  CHK.p12 = await readBytes(f); CHK.p12Name = f.name;
+  CHK.last = null; el('chkResult').classList.remove('on');
+  renderChkAssets(); updateChkHint();
+}
+
+async function takeChkProv(f){
+  if (!f) return;
+  if (extOk(f.name, ['.zip'])){ await handleChkZip(f); return; }
+  if (!extOk(f.name, ['.mobileprovision', '.provisionprofile'])){ ovl(tt('sign.errProv'), true); return; }
+  clearChkZipBox();
+  CHK.prov = await readBytes(f); CHK.provName = f.name;
+  CHK.last = null; el('chkResult').classList.remove('on');
+  renderChkAssets(); updateChkHint();
+}
+
+el('chkP12Input').addEventListener('change', e => { takeChkP12(e.target.files[0]); e.target.value = ''; });
+el('chkProvInput').addEventListener('change', e => { takeChkProv(e.target.files[0]); e.target.value = ''; });
+el('chkZipInput').addEventListener('change', e => { if (e.target.files[0]) handleChkZip(e.target.files[0]); e.target.value = ''; });
+
+el('chkAssetList').addEventListener('click', e => {
+  const b = e.target.closest('[data-chk-rm]'); if (!b) return;
+  if (b.dataset.chkRm === 'p12'){ CHK.p12 = null; CHK.p12Name = ''; el('chkP12Pw').value = ''; }
+  else { CHK.prov = null; CHK.provName = ''; }
+  CHK.last = null; el('chkResult').classList.remove('on');
+  renderChkAssets(); updateChkHint();
+});
+
+[['chkP12Drop','chkP12Input'],['chkProvDrop','chkProvInput']].forEach(([dId, iId]) => {
+  const d = el(dId), i = el(iId);
+  if (!d || !i) return;
+  d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); i.click(); } });
+  ['dragenter','dragover'].forEach(ev => d.addEventListener(ev, e => { e.preventDefault(); d.classList.add('over'); }));
+  ['dragleave','dragend'].forEach(ev => d.addEventListener(ev, () => d.classList.remove('over')));
+  d.addEventListener('drop', e => {
+    e.preventDefault(); d.classList.remove('over');
+    const fs = [...e.dataTransfer.files];
+    if (!fs.length) return;
+    if (extOk(fs[0].name, ['.zip'])) handleChkZip(fs[0]);
+    else if (iId === 'chkP12Input') takeChkP12(fs[0]);
+    else takeChkProv(fs[0]);
+  });
+});
+
+el('chkPwEye').addEventListener('click', () => {
+  const i = el('chkP12Pw');
+  const visible = i.classList.toggle('revealed');
+  el('chkPwEye').setAttribute('aria-pressed', String(visible));
+});
+
+function fmtDateTime(d){
+  if (!(d instanceof Date) || Number.isNaN(d.getTime())) return '—';
+  const loc = (document.documentElement.lang === 'es') ? 'es' : 'en';
+  return new Intl.DateTimeFormat(loc, { dateStyle: 'medium', timeStyle: 'short' }).format(d);
+}
+
+function calcSpan(start, end, now){
+  if (!(end instanceof Date)) return null;
+  const endMs = end.getTime();
+  const startMs = start instanceof Date ? start.getTime() : now;
+  const diff = endMs - now;
+  const total = Math.max(1, endMs - startMs);
+  const pct = diff <= 0 ? 0 : Math.max(2, Math.min(100, (diff / total) * 100));
+  const daysAbs = Math.floor(Math.abs(diff) / 86400000);
+  const hoursAbs = Math.floor((Math.abs(diff) % 86400000) / 3600000);
+
+  let label, cls = 'ok', expired = false, future = false;
+  if (start instanceof Date && now < startMs){
+    future = true; cls = 'bad';
+    const dWait = Math.ceil((startMs - now) / 86400000);
+    label = tt('chk.notYet').replace('{n}', dWait);
+  } else if (diff <= 0){
+    expired = true; cls = 'bad';
+    label = daysAbs === 0 ? tt('chk.expiredToday') : tt('chk.expiredDays').replace('{n}', daysAbs);
+  } else if (daysAbs === 0){
+    cls = 'warn';
+    label = tt('chk.hoursLeft').replace('{n}', Math.max(1, hoursAbs));
+  } else {
+    cls = daysAbs <= 30 ? 'warn' : 'ok';
+    label = daysAbs === 1 ? tt('chk.dayLeft') : tt('chk.daysLeft').replace('{n}', daysAbs);
+  }
+  return { diff, daysAbs, pct, label, cls, expired, future, start, end };
+}
+
+function fmtReason(code, raw){
+  const es = document.documentElement.lang === 'es';
+  const map = es ? {
+    unspecified:'No especificado', keyCompromise:'Clave comprometida', cACompromise:'CA comprometida',
+    affiliationChanged:'Afiliación cambiada', superseded:'Reemplazado', cessationOfOperation:'Cese de operación',
+    certificateHold:'Certificado retenido (certificateHold)', removeFromCRL:'Eliminado de CRL',
+    privilegeWithdrawn:'Privilegio retirado', aACompromise:'AA comprometida'
+  } : {
+    unspecified:'Unspecified', keyCompromise:'Key compromise', cACompromise:'CA compromise',
+    affiliationChanged:'Affiliation changed', superseded:'Superseded', cessationOfOperation:'Cessation of operation',
+    certificateHold:'Certificate hold', removeFromCRL:'Removed from CRL',
+    privilegeWithdrawn:'Privilege withdrawn', aACompromise:'AA compromise'
+  };
+  return map[raw] || raw || (code != null ? `code ${code}` : '—');
+}
+
+function checkIcoSvg(kind){
+  if (kind === 'ok') return '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  if (kind === 'bad') return '<svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/></svg>';
+  if (kind === 'warn') return '<svg viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.3 3.9 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1" stroke-linecap="round"/></svg>';
+}
+
+function renderCheckResult(res){
+  const box = el('chkResult');
+  if (!box) return;
+  if (!res){ box.classList.remove('on'); box.innerHTML = ''; return; }
+
+  const now = Date.now();
+  const cert = res.cert;
+  const prof = res.prof;
+  const ocsp = res.ocsp;
+  const certSpan = cert ? calcSpan(cert.notBefore, cert.notAfter, now) : null;
+  const profSpan = prof ? calcSpan(prof.createdAt, prof.expiresAt, now) : null;
+
+  const checks = [];
+  let hasFatal = false;
+  let hasWarn = false;
+
+  // 1. P12 check
+  if (res.hasP12){
+    if (res.p12Err){
+      hasFatal = true;
+      checks.push({ k:'bad', t:tt('chk.cP12'), d:tt('chk.cP12WrongPw') + (res.p12Detail ? ` (${res.p12Detail})` : '') });
+    } else if (res.keyMatch === 'matched'){
+      checks.push({ k:'ok', t:tt('chk.cP12'), d:tt('chk.cP12Ok').replace('{alg}', res.keyAlg || cert.keyLabel || '') });
+    } else if (res.keyMatch === 'matched_id'){
+      checks.push({ k:'ok', t:tt('chk.cP12'), d:tt('chk.cP12OkId').replace('{alg}', res.keyAlg || cert.keyLabel || '') });
+    } else if (res.keyMatch === 'no_key'){
+      hasFatal = true;
+      checks.push({ k:'bad', t:tt('chk.cP12'), d:tt('chk.cP12NoKey') });
+    } else {
+      hasFatal = true;
+      checks.push({ k:'bad', t:tt('chk.cP12'), d:tt('chk.cP12KeyMismatch') });
+    }
+  } else if (prof){
+    hasWarn = true;
+    checks.push({ k:'info', t:tt('chk.cP12'), d:tt('chk.cP12Skipped') });
+  }
+
+  // 2. OCSP check
+  let isRevoked = false;
+  if (cert){
+    if (ocsp && ocsp.status === 'good'){
+      checks.push({ k:'ok', t:tt('chk.cOcsp'), d:tt('chk.cOcspGood') });
+    } else if (ocsp && ocsp.status === 'revoked'){
+      hasFatal = true; isRevoked = true;
+      const rsn = fmtReason(ocsp.revocationReasonCode, ocsp.revocationReason);
+      checks.push({ k:'bad', t:tt('chk.cOcsp'), d:tt('chk.cOcspRevoked').replace('{reason}', rsn) });
+    } else if (ocsp && ocsp.status === 'unknown'){
+      hasWarn = true;
+      checks.push({ k:'warn', t:tt('chk.cOcsp'), d:tt('chk.cOcspUnknown') });
+    } else if (ocsp && ocsp.status === 'no_ocsp'){
+      hasWarn = true;
+      checks.push({ k:'warn', t:tt('chk.cOcsp'), d:tt('chk.cOcspNoUrl') });
+    } else if (ocsp && ocsp.status === 'non_apple_ocsp'){
+      hasWarn = true;
+      checks.push({ k:'warn', t:tt('chk.cOcsp'), d:tt('chk.cOcspNonApple').replace('{url}', ocsp.ocspUrl || '') });
+    } else {
+      hasWarn = true;
+      checks.push({ k:'warn', t:tt('chk.cOcsp'), d:tt('chk.cOcspUnavail').replace('{msg}', (ocsp && ocsp.message) || 'error') });
+    }
+  }
+
+  // 3. Cert validity window
+  let isCertExpired = false;
+  if (certSpan){
+    if (certSpan.future){
+      hasFatal = true;
+      checks.push({ k:'bad', t:tt('chk.cDate'), d:tt('chk.cDateFuture') });
+    } else if (certSpan.expired){
+      hasFatal = true; isCertExpired = true;
+      checks.push({ k:'bad', t:tt('chk.cDate'), d:tt('chk.cDateExp').replace('{left}', certSpan.label) });
+    } else {
+      if (certSpan.cls === 'warn') hasWarn = true;
+      checks.push({ k:certSpan.cls, t:tt('chk.cDate'), d:tt('chk.cDateOk').replace('{left}', certSpan.label) });
+    }
+  }
+
+  // 4. Apple issuer
+  if (cert){
+    if (cert.isAppleIssuer){
+      checks.push({ k:'ok', t:tt('chk.cIssuer'), d:tt('chk.cIssuerApple').replace('{issuer}', cert.issuerLabel) });
+    } else {
+      hasWarn = true;
+      checks.push({ k:'warn', t:tt('chk.cIssuer'), d:tt('chk.cIssuerOther').replace('{issuer}', cert.issuerLabel) });
+    }
+  }
+
+  // 5. Provisioning profile
+  let isProfExpired = false;
+  let isMismatch = false;
+  if (res.hasProv){
+    if (res.provErr){
+      hasFatal = true;
+      checks.push({ k:'bad', t:tt('chk.cProf'), d:res.provErr });
+    } else if (prof){
+      if (profSpan && profSpan.expired){
+        hasFatal = true; isProfExpired = true;
+        checks.push({ k:'bad', t:tt('chk.cProf'), d:tt('chk.cProfExp').replace('{type}', tt(prof.kindKey)).replace('{left}', profSpan.label) });
+      } else {
+        if (profSpan && profSpan.cls === 'warn') hasWarn = true;
+        checks.push({ k:profSpan ? profSpan.cls : 'ok', t:tt('chk.cProf'), d:tt('chk.cProfOk').replace('{type}', tt(prof.kindKey)).replace('{left}', profSpan ? profSpan.label : '—') });
+      }
+      if (cert && res.hasP12 && !res.p12Err){
+        const matched = prof.certs.some(pc => pc.sha256 === cert.sha256 || pc.sha1 === cert.sha1);
+        if (matched){
+          checks.push({ k:'ok', t:tt('chk.cMatch'), d:tt('chk.cMatchOk') });
+        } else {
+          hasFatal = true; isMismatch = true;
+          checks.push({ k:'bad', t:tt('chk.cMatch'), d:tt('chk.cMatchFail') });
+        }
+      }
+      const qUdid = (res.testUdid || '').trim().toLowerCase();
+      if (qUdid){
+        if (prof.allDevices) checks.push({ k:'ok', t:tt('chk.cUdid'), d:tt('chk.cUdidAll') });
+        else if (!prof.devices.length) checks.push({ k:'warn', t:tt('chk.cUdid'), d:tt('chk.cUdidNone').replace('{type}', tt(prof.kindKey)) });
+        else if (prof.devices.some(u => u.toLowerCase() === qUdid)) checks.push({ k:'ok', t:tt('chk.cUdid'), d:tt('chk.cUdidOk').replace('{n}', prof.devices.length) });
+        else { hasWarn = true; checks.push({ k:'bad', t:tt('chk.cUdid'), d:tt('chk.cUdidMiss').replace('{n}', prof.devices.length) }); }
+      }
+      const qBid = (res.testBid || '').trim();
+      if (qBid){
+        const team = prof.teamIds[0] || '';
+        const allowed = profileAllowsBid(prof.appId, team, qBid);
+        if (allowed === null) checks.push({ k:'warn', t:tt('chk.cBid'), d:tt('chk.cBidNone') });
+        else if (allowed) checks.push({ k:'ok', t:tt('chk.cBid'), d:tt('chk.cBidOk').replace('{appId}', prof.appId) });
+        else { hasWarn = true; checks.push({ k:'bad', t:tt('chk.cBid'), d:tt('chk.cBidFail').replace('{appId}', prof.appId) }); }
+      }
+    }
+  }
+
+  let heroClass = 'valid', statusTxt = tt('chk.stValid'), sumTxt = tt('chk.sumValid');
+  if (isRevoked){
+    heroClass = 'revoked'; statusTxt = tt('chk.stRevoked'); sumTxt = tt('chk.sumRevoked');
+  } else if (res.p12Err || (res.hasP12 && (res.keyMatch === 'no_key' || res.keyMatch === 'mismatch'))){
+    heroClass = 'invalid'; statusTxt = tt('chk.stInvalid'); sumTxt = tt('chk.sumBadP12');
+  } else if (isMismatch){
+    heroClass = 'invalid'; statusTxt = tt('chk.stInvalid'); sumTxt = tt('chk.sumMismatch');
+  } else if (isCertExpired || isProfExpired || (certSpan && certSpan.future)){
+    heroClass = 'expired'; statusTxt = tt('chk.stExpired'); sumTxt = tt('chk.sumExpired');
+  } else if (hasFatal){
+    heroClass = 'invalid'; statusTxt = tt('chk.stInvalid'); sumTxt = tt('chk.sumWarn');
+  } else if (hasWarn){
+    heroClass = 'warn'; statusTxt = tt('chk.stWarn');
+    sumTxt = (!res.hasP12 && res.hasProv && ocsp && ocsp.status === 'good') ? tt('chk.sumValidProv') : tt('chk.sumWarn');
+  } else if (res.hasP12 && !res.hasProv){
+    sumTxt = tt('chk.sumValidP12');
+  }
+
+  const titleName = (cert && cert.cn) || (prof && prof.name) || CHK.p12Name || CHK.provName || 'Certificate';
+  const subParts = [
+    (cert && cert.subject.O) || (prof && prof.teamName) || '',
+    (cert && cert.teamId) || (prof && prof.teamIds[0]) || ''
+  ].filter(Boolean);
+  const typeLabel = prof ? tt(prof.kindKey) : (cert ? tt(cert.certTypeKey) : '');
+
+  let revHtml = '';
+  if (isRevoked && ocsp){
+    const revDate = ocsp.revocationTime ? fmtDateTime(new Date(ocsp.revocationTime)) : '—';
+    const rsn = fmtReason(ocsp.revocationReasonCode, ocsp.revocationReason);
+    revHtml = `<div class="chk-revbox"><b>${tt('chk.stRevoked')}:</b> ${esc(tt('chk.revDetail').replace('{date}', revDate).replace('{reason}', rsn))}</div>`;
+  }
+
+  const meters = [];
+  if (certSpan){
+    const barCls = isRevoked ? 'bad' : certSpan.cls;
+    meters.push(`
+      <div class="chk-meter">
+        <div class="chk-mhead"><span>${tt('chk.certDays')}</span><b class="${barCls}">${esc(certSpan.label)}</b></div>
+        <div class="chk-bar"><div class="chk-fill ${barCls}" style="width:${isRevoked ? 100 : certSpan.pct}%"></div></div>
+        <div class="chk-dates"><span>${tt('chk.issued')}: ${esc(fmtDateTime(certSpan.start))}</span><span>${tt('chk.expires')}: ${esc(fmtDateTime(certSpan.end))}</span></div>
+      </div>`);
+  }
+  if (profSpan){
+    const shorter = certSpan && profSpan.end < certSpan.end && !certSpan.expired && !profSpan.expired;
+    meters.push(`
+      <div class="chk-meter">
+        <div class="chk-mhead"><span>${tt('chk.profDays')}</span><b class="${profSpan.cls}">${esc(profSpan.label)}</b></div>
+        <div class="chk-bar"><div class="chk-fill ${profSpan.cls}" style="width:${profSpan.pct}%"></div></div>
+        <div class="chk-dates"><span>${tt('chk.issued')}: ${esc(fmtDateTime(profSpan.start))}</span><span>${tt('chk.expires')}: ${esc(fmtDateTime(profSpan.end))}</span></div>
+        ${shorter ? `<p style="font-size:12px;color:var(--muted);margin-top:8px">${tt('chk.expiresFirst')}</p>` : ''}
+      </div>`);
+  }
+
+  const kvField = (lbl, val, mono, copyVal) => `
+    <div class="chk-field">
+      <label>${lbl}</label>
+      <div class="v ${mono ? 'mono-v' : ''} ${copyVal ? 'chk-copy' : ''}" ${copyVal ? `data-chk-copy="${esc(copyVal)}"` : ''}>${esc(val || '—')}</div>
+    </div>`;
+
+  let certCardHtml = '';
+  if (cert){
+    certCardHtml = `
+      <div class="chk-card">
+        <h3>${tt('chk.certInfoTitle')}</h3>
+        <div class="chk-kv">
+          ${kvField(tt('chk.fCn'), cert.cn)}
+          ${kvField(tt('chk.fType'), tt(cert.certTypeKey))}
+          ${kvField(tt('chk.fOrg'), cert.subject.O || '—')}
+          ${kvField(tt('chk.fTeam'), cert.teamId || '—', true, cert.teamId)}
+          ${kvField(tt('chk.fIssuer'), cert.issuerLabel)}
+          ${kvField(tt('chk.fSerial'), cert.serialHex, true, cert.serialHex)}
+          ${kvField(tt('chk.fKey'), cert.keyLabel)}
+          ${kvField(tt('chk.fOcsp'), cert.ocspUrl || '—', true)}
+          ${kvField(tt('chk.fSha1'), fmtHexColon(cert.sha1), true, cert.sha1)}
+          ${kvField(tt('chk.fSha256'), fmtHexColon(cert.sha256), true, cert.sha256)}
+        </div>
+      </div>`;
+  }
+
+  let profCardHtml = '';
+  if (prof){
+    const entKeys = Object.keys(prof.entitlements || {});
+    const qUdid = (res.testUdid || '').trim().toLowerCase();
+    const udidsHtml = prof.devices.length ? `
+      <details class="adv" style="margin-top:12px;margin-bottom:0">
+        <summary><span class="t">${tt('chk.showUdids').replace('{n}', prof.devices.length)}</span><svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="inner"><div class="chk-udids">${prof.devices.map(u => `<div class="${qUdid && u.toLowerCase() === qUdid ? 'hit' : ''}">${esc(u)}</div>`).join('')}</div></div>
+      </details>` : '';
+
+    profCardHtml = `
+      <div class="chk-card">
+        <h3>${tt('chk.profInfoTitle')}</h3>
+        <div class="chk-kv">
+          ${kvField(tt('chk.pName'), prof.name)}
+          ${kvField(tt('chk.pType'), tt(prof.kindKey))}
+          ${kvField(tt('chk.pAppId'), prof.appId || '—', true, prof.appId)}
+          ${kvField(tt('chk.pAppName'), prof.appIdName || '—')}
+          ${kvField(tt('chk.pTeam'), [prof.teamName, prof.teamIds.join(', ')].filter(Boolean).join(' · ') || '—')}
+          ${kvField(tt('chk.pUuid'), prof.uuid || '—', true, prof.uuid)}
+          ${kvField(tt('chk.pPlat'), prof.platforms.join(', ') || 'iOS')}
+          ${kvField(tt('chk.pDevices'), prof.allDevices ? tt('chk.pAllDev') : String(prof.devices.length))}
+        </div>
+        ${entKeys.length ? `<div class="field"><label>${tt('chk.pEnts')}</label><div class="chk-tags">${entKeys.map(k => {
+          const val = prof.entitlements[k];
+          const extra = (typeof val === 'string' || typeof val === 'boolean') ? `: ${val}` : '';
+          return `<span class="chk-tag">${esc(k + extra)}</span>`;
+        }).join('')}</div></div>` : ''}
+        ${udidsHtml}
+      </div>`;
+  }
+
+  const canUseSign = Boolean(CHK.p12 && !res.p12Err && res.keyMatch !== 'no_key' && res.keyMatch !== 'mismatch');
+  box.innerHTML = `
+    <div class="chk-hero ${heroClass}">
+      <div class="chk-top">
+        <span class="chk-pill ${heroClass === 'expired' ? 'invalid' : heroClass}">${esc(statusTxt)}</span>
+        ${typeLabel ? `<span class="chk-type">${esc(typeLabel)}</span>` : ''}
+      </div>
+      <h2>${esc(titleName)}</h2>
+      ${subParts.length ? `<p class="chk-sub">${esc(subParts.join(' · '))}</p>` : ''}
+      <p class="chk-sum">${esc(sumTxt)}</p>
+      ${revHtml}
+    </div>
+    ${meters.length ? `<div class="chk-meters">${meters.join('')}</div>` : ''}
+    <div class="chk-card">
+      <h3>${tt('chk.diagTitle')}</h3>
+      <div class="chk-list">${checks.map(c => `
+        <div class="chk-item ${c.k}">
+          <span class="chk-ico">${checkIcoSvg(c.k)}</span>
+          <div class="ct"><b>${esc(c.t)}</b><span>${esc(c.d)}</span></div>
+        </div>`).join('')}
+      </div>
+    </div>
+    ${certCardHtml}
+    ${profCardHtml}
+    <div class="chk-actions">
+      ${canUseSign ? `<button type="button" class="signbtn" id="chkUseSign">${tt('chk.useSign')}</button>` : ''}
+      <div class="chk-act2">
+        <button type="button" class="dbtn" id="chkCopySum">${tt('chk.copySum')}</button>
+        <button type="button" class="dbtn" id="chkReset">${tt('chk.reset')}</button>
+      </div>
+    </div>`;
+  box.classList.add('on');
+
+  const useBtn = el('chkUseSign');
+  if (useBtn) useBtn.onclick = () => {
+    S.p12 = CHK.p12; S.p12Name = CHK.p12Name;
+    el('p12Pw').value = el('chkP12Pw').value || '';
+    if (CHK.prov){ S.prov = CHK.prov; S.provName = CHK.provName; }
+    renderAssets(); updateHint();
+    if (window.__toast) window.__toast(tt('chk.loadedSign'));
+    location.hash = '#/sign';
+  };
+
+  el('chkCopySum').onclick = () => {
+    const lines = [
+      `ZetaSing · ${statusTxt}`,
+      `Cert: ${titleName}`,
+      cert && cert.teamId ? `Team ID: ${cert.teamId}` : '',
+      ocsp ? `OCSP: ${ocsp.status}${ocsp.revocationTime ? ' (' + fmtDateTime(new Date(ocsp.revocationTime)) + ')' : ''}` : '',
+      certSpan ? `${tt('chk.certDays')}: ${certSpan.label} (${fmtDateTime(certSpan.end)})` : '',
+      prof ? `Profile: ${prof.name} (${tt(prof.kindKey)})` : '',
+      profSpan ? `${tt('chk.profDays')}: ${profSpan.label} (${fmtDateTime(profSpan.end)})` : '',
+      cert ? `SHA-1: ${cert.sha1}` : ''
+    ].filter(Boolean).join('\n');
+    if (window.__copy) window.__copy(lines, tt('chk.copiedSum'));
+  };
+
+  el('chkReset').onclick = () => {
+    CHK.p12 = null; CHK.p12Name = ''; CHK.prov = null; CHK.provName = ''; CHK.last = null;
+    clearChkZipBox();
+    el('chkP12Pw').value = ''; el('chkUdid').value = ''; el('chkBid').value = '';
+    renderChkAssets(); updateChkHint(); renderCheckResult(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  box.querySelectorAll('[data-chk-copy]').forEach(n => {
+    n.onclick = () => { if (window.__copy) window.__copy(n.dataset.chkCopy); else navigator.clipboard?.writeText(n.dataset.chkCopy).then(() => toastCopy()); };
+  });
+}
+
+el('chkGo').addEventListener('click', async () => {
+  if (CHK.busy || (!CHK.p12 && !CHK.prov)) return;
+  CHK.busy = true; updateChkHint();
+
+  const res = {
+    hasP12: Boolean(CHK.p12),
+    hasProv: Boolean(CHK.prov),
+    p12Err: '', p12Detail: '', keyMatch: 'no_key', keyAlg: '',
+    provErr: '', prof: null, cert: null, extraCerts: [], ocsp: null,
+    testUdid: el('chkUdid').value, testBid: el('chkBid').value
+  };
+
+  try {
+    ovl(tt('chk.loading'));
+    const pw = el('chkP12Pw').value || '';
+
+    if (CHK.p12){
+      try {
+        const parsed = await parseP12Bundle(CHK.p12, pw);
+        res.cert = parsed.leaf;
+        res.extraCerts = parsed.extraCerts;
+        res.keyMatch = parsed.keyMatch;
+        res.keyAlg = parsed.keyAlg;
+      } catch(e){
+        res.p12Err = 'parse';
+        res.p12Detail = e && e.message ? e.message : '';
+      }
+    }
+
+    if (CHK.prov){
+      try {
+        res.prof = await parseFullProfile(CHK.prov);
+        if (!res.cert && res.prof.certs.length) res.cert = res.prof.certs[0];
+      } catch(e){
+        res.provErr = e && e.message ? e.message : tt('sign.errProv');
+      }
+    }
+
+    if (res.cert){
+      ovl(tt('chk.ocspLoading'));
+      try {
+        const resp = await fetch('/api/ocsp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            certDer: res.cert.b64,
+            issuersDer: res.extraCerts.map(c => c.b64)
+          })
+        });
+        res.ocsp = resp.ok ? await resp.json() : { status: 'error', message: `HTTP ${resp.status}` };
+      } catch(e){
+        res.ocsp = { status: 'error', message: e && e.message ? e.message : 'network' };
+      }
+    }
+
+    ovlOff();
+    CHK.last = res;
+    renderCheckResult(res);
+    el('chkResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch(err){
+    ovl(err && err.message ? err.message : String(err), true);
+  } finally {
+    CHK.busy = false; updateChkHint();
+  }
+});
+
+window.__checkLang = () => {
+  updateChkHint(); renderChkAssets(); renderChkZipPicker();
+  if (CHK.last) renderCheckResult(CHK.last);
+};
+
+renderChkAssets(); updateChkHint();
 </script>
 </body>
 </html>
