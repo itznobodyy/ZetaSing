@@ -1,18 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ZetaSign</title>
 <meta name="description" content="ZetaSign: OTA install of ESign and KSign with company certificates for iPhone. No PC.">
-<meta name="theme-color" content="#fff8f1">
+<meta name="theme-color" content="#141010">
 <script>
 (function(){try{
-  var t=localStorage.getItem('zs.theme')||'light';
+  var t=localStorage.getItem('zs.theme')||'dark';
   var l=localStorage.getItem('zs.lang')||'en';
   document.documentElement.dataset.theme=t;
   document.documentElement.lang=l;
   document.documentElement.style.colorScheme=t==='dark'?'dark':'light';
+  var m=document.querySelector('meta[name="theme-color"]');
+  if(m) m.content=t==='dark'?'#141010':'#fff8f1';
 }catch(e){}})();
 </script>
 
@@ -875,7 +877,7 @@ details.adv .inner{padding:0 18px 18px}
 <footer>
   <div class="fb">ZetaSign</div>
   <div class="fl"><a href="#/" data-i18n="nav.home">Home</a><a href="#/esign">ESign</a><a href="#/ksign">KSign</a><a href="#/sign" data-i18n="nav.sign">Sign</a><a href="#/check" data-i18n="nav.check">Check</a><a href="#/dns" data-i18n="nav.dns">DNS</a><a href="#/certs" data-i18n="nav.certs">Certificates</a><a href="#/guia" data-i18n="nav.guide">Guide</a></div>
-  <p class="disc" data-i18n="footer.disc"><b>Notice:</b> educational content for personal use. Apps, certificates and profiles belong to their owners. Plists are served from khoindvn's server. Use at your own risk.</p>
+  <p class="disc" data-i18n="footer.disc">&copy; 2026 <b>ZetaSign</b> · All rights reserved. Third-party trademarks, apps and certificates belong to their respective owners.</p>
 </footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
@@ -998,7 +1000,7 @@ en:{
  'f4.q':'Is the certificate permanent?','f4.a':'No. Company accounts get revoked without warning when Apple closes them. When that happens, change seal and sign again.',
  'f5.q':'What is the profile actually for?','f5.a':'Two things: enabling the encrypted DNS that lets signed apps connect, and putting ZetaSign on your home screen with its icon, like a normal app.',
  'f6.q':'Does it work on iPad?','f6.a':'Yes, with iPadOS 14 or later and always from Safari.',
- 'footer.disc':'<b>Notice:</b> educational content for personal use. Apps, certificates and profiles belong to their owners. Plists are served from khoindvn\'s server. Use at your own risk.',
+ 'footer.disc':'&copy; 2026 <b>ZetaSign</b> · All rights reserved. Third-party trademarks, apps and certificates belong to their respective owners.',
  'modal.t':'Manual install','modal.p':'The install did not launch from this browser. Do it like this:',
  'modal.1':'Open this page in <b>Safari</b> on the iPhone.','modal.2':'Press and hold the link below and choose "Copy".',
  'modal.3':'Paste it in the address bar and tap "Go".','modal.4':'Confirm the install.','modal.open':'Open anyway',
@@ -1160,7 +1162,7 @@ es:{
  'f4.q':'¿El certificado es permanente?','f4.a':'No. Las cuentas de empresa se revocan sin aviso cuando Apple las cierra. Cuando pase, cambia de sello y vuelve a firmar.',
  'f5.q':'¿Para qué sirve el perfil exactamente?','f5.a':'Para dos cosas: activar el DNS cifrado que deja conectar a las apps firmadas, y dejarte ZetaSign en la pantalla de inicio con su icono, como una app normal.',
  'f6.q':'¿Funciona en iPad?','f6.a':'Sí, con iPadOS 14 o superior y siempre desde Safari.',
- 'footer.disc':'<b>Aviso:</b> contenido con fines educativos y de uso personal. Apps, certificados y perfiles pertenecen a sus titulares. Los plists se sirven desde el servidor de khoindvn. Úsalo bajo tu responsabilidad.',
+ 'footer.disc':'&copy; 2026 <b>ZetaSign</b> · Todos los derechos reservados. Las marcas, aplicaciones y certificados de terceros pertenecen a sus respectivos titulares.',
  'modal.t':'Instalación manual','modal.p':'La instalación no se ha lanzado desde este navegador. Hazlo así:',
  'modal.1':'Abre esta página en <b>Safari</b> del iPhone.','modal.2':'Mantén pulsado el enlace de abajo y elige «Copiar».',
  'modal.3':'Pégalo en la barra de direcciones y pulsa «Ir».','modal.4':'Confirma la instalación.','modal.open':'Abrir igual',
@@ -1401,6 +1403,8 @@ $('#themeBtn').onclick=()=>{
   const next = document.documentElement.dataset.theme==='dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme=next;
   document.documentElement.style.colorScheme=next==='dark'?'dark':'light';
+  const m=document.querySelector('meta[name="theme-color"]');
+  if(m) m.content=next==='dark'?'#141010':'#fff8f1';
   store.set('zs.theme',next);
 };
 
