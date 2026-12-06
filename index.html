@@ -482,7 +482,6 @@ details.adv .inner{padding:0 18px 18px}
 .chk-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chk-tag{font-family:ui-monospace,monospace;font-size:11px;padding:4px 9px;border-radius:8px;background:var(--soft);color:var(--deep);border:1px solid var(--line)}
 .chk-udids{max-height:190px;overflow:auto;margin-top:8px;padding:10px;border-radius:10px;background:#fffaf6;border:1px solid var(--line);font-family:ui-monospace,monospace;font-size:11.5px;color:var(--body);line-height:1.7}
-.chk-udids .hit{background:#dcf4e8;color:#146446;padding:1px 5px;border-radius:5px;font-weight:700}
 .chk-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
 .chk-act2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .chk-act2 .dbtn{margin-top:0}
@@ -504,7 +503,6 @@ details.adv .inner{padding:0 18px 18px}
 [data-theme="dark"] .chk-item.bad .chk-ico{background:#421c18;color:#ff9d90}
 [data-theme="dark"] .chk-item.warn{background:#272013;border-color:#4e3f1d}
 [data-theme="dark"] .chk-item.warn .chk-ico{background:#3c2f14;color:#f3cb73}
-[data-theme="dark"] .chk-udids .hit{background:#1c3a2b;color:#7ee0b4}
 </style>
 </head>
 <body>
@@ -772,20 +770,6 @@ details.adv .inner{padding:0 18px 18px}
         </div>
       </section>
 
-      <details class="adv">
-        <summary><span class="snum">02</span><span class="t" data-i18n="chk.s2">Extra checks</span><span class="stag opt" data-i18n="sign.opt">Optional</span><svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="inner">
-          <div class="field">
-            <label for="chkUdid"><span data-i18n="chk.udid">Device UDID</span><span data-i18n="chk.udidHint">For Ad-Hoc / Dev profiles</span></label>
-            <div class="urlrow"><input id="chkUdid" type="text" autocomplete="off" spellcheck="false" placeholder="00008110-001234567890001E"></div>
-          </div>
-          <div class="field">
-            <label for="chkBid"><span data-i18n="chk.bid">Test Bundle ID</span><span data-i18n="chk.bidHint">Check profile compatibility</span></label>
-            <div class="urlrow"><input id="chkBid" type="text" autocomplete="off" spellcheck="false" placeholder="com.example.app"></div>
-          </div>
-        </div>
-      </details>
-
       <div class="hint" id="chkHint">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1" stroke-linecap="round"/></svg>
         <span id="chkHintTxt"></span>
@@ -1022,12 +1006,10 @@ en:{
  'lang.btn':'ES','lang.aria':'Switch to Spanish','theme.aria':'Toggle dark mode',
  'chk.eyebrow':'Certificate inspector · OCSP','chk.title':'Check Cert',
  'chk.desc':'Inspect your .p12 certificate and .mobileprovision profile locally. Verify password, private key, days remaining, compatibility, and live Apple OCSP revocation status.',
- 'chk.s1':'Certificate files','chk.req':'.P12 / Provision','chk.s2':'Extra checks',
+ 'chk.s1':'Certificate files','chk.req':'.P12 / Provision',
  'chk.p12Drop':'P12 Certificate','chk.p12Type':'.p12 / .pfx (or .zip)',
  'chk.provDrop':'Mobile Provision','chk.provType':'.mobileprovision (optional if .p12 loaded)',
  'chk.pwHint':'Leave blank if none','chk.zipBtn':'+ Import from .zip package',
- 'chk.udid':'Device UDID','chk.udidHint':'For Ad-Hoc / Dev profiles',
- 'chk.bid':'Test Bundle ID','chk.bidHint':'Check profile compatibility',
  'chk.go':'Check certificate','chk.checking':'Checking…',
  'chk.needFile':'Load a .p12 certificate, a .mobileprovision profile, or a .zip package.',
  'chk.readyBoth':'P12 and mobileprovision loaded. Ready for full verification.',
@@ -1068,12 +1050,6 @@ en:{
  'chk.cProf':'Mobile Provision','chk.cProfOk':'{type} · active ({left})','chk.cProfExp':'{type} · profile expired ({left})',
  'chk.cMatch':'P12 ↔ Profile match','chk.cMatchOk':'P12 certificate is authorized in this provisioning profile',
  'chk.cMatchFail':'P12 certificate is NOT in this profile\'s DeveloperCertificates',
- 'chk.cUdid':'Device UDID check','chk.cUdidOk':'UDID is registered in this profile ({n} devices)',
- 'chk.cUdidAll':'Enterprise profile provisions all devices (UDID check not needed)',
- 'chk.cUdidNone':'Profile has no ProvisionedDevices list ({type})',
- 'chk.cUdidMiss':'UDID is NOT listed in this profile ({n} devices)',
- 'chk.cBid':'Bundle ID compatibility','chk.cBidOk':'Allowed by profile ({appId})',
- 'chk.cBidFail':'Blocked by profile (allows {appId})','chk.cBidNone':'Profile has no application-identifier',
  'chk.fCn':'Common name','chk.fType':'Certificate type','chk.fOrg':'Organization','chk.fTeam':'Team ID',
  'chk.fIssuer':'Issuer','chk.fSerial':'Serial number','chk.fKey':'Public key','chk.fSha1':'SHA-1 (tap to copy)',
  'chk.fSha256':'SHA-256 (tap to copy)','chk.fOcsp':'OCSP responder',
@@ -1192,12 +1168,10 @@ es:{
  'lang.btn':'EN','lang.aria':'Cambiar a inglés','theme.aria':'Cambiar modo oscuro',
  'chk.eyebrow':'Inspector · OCSP','chk.title':'Verificar',
  'chk.desc':'Analiza tu certificado .p12 y tu perfil .mobileprovision en tu navegador. Comprueba contraseña, clave privada, días restantes, compatibilidad y estado real en Apple (OCSP).',
- 'chk.s1':'Archivos del certificado','chk.req':'.P12 / Perfil','chk.s2':'Comprobaciones extra',
+ 'chk.s1':'Archivos del certificado','chk.req':'.P12 / Perfil',
  'chk.p12Drop':'Certificado P12','chk.p12Type':'.p12 / .pfx (o .zip)',
  'chk.provDrop':'Mobile Provision','chk.provType':'.mobileprovision (opcional si subes .p12)',
  'chk.pwHint':'Déjalo vacío si no tiene','chk.zipBtn':'+ Importar desde paquete .zip',
- 'chk.udid':'UDID del dispositivo','chk.udidHint':'Para perfiles Ad-Hoc / Dev',
- 'chk.bid':'Probar Bundle ID','chk.bidHint':'Comprobar compatibilidad del perfil',
  'chk.go':'Comprobar certificado','chk.checking':'Comprobando…',
  'chk.needFile':'Carga un certificado .p12, un perfil .mobileprovision o un paquete .zip.',
  'chk.readyBoth':'P12 y mobileprovision cargados. Listo para verificación completa.',
@@ -1238,12 +1212,6 @@ es:{
  'chk.cProf':'Perfil Mobile Provision','chk.cProfOk':'{type} · vigente ({left})','chk.cProfExp':'{type} · perfil caducado ({left})',
  'chk.cMatch':'Emparejamiento P12 ↔ Perfil','chk.cMatchOk':'El certificado .p12 está autorizado dentro de este perfil',
  'chk.cMatchFail':'El certificado .p12 NO figura en DeveloperCertificates de este perfil',
- 'chk.cUdid':'Comprobación de UDID','chk.cUdidOk':'El UDID está incluido en este perfil ({n} dispositivos)',
- 'chk.cUdidAll':'Perfil Enterprise válido para todos los dispositivos (no requiere UDID)',
- 'chk.cUdidNone':'El perfil no contiene lista ProvisionedDevices ({type})',
- 'chk.cUdidMiss':'El UDID NO aparece en este perfil ({n} dispositivos)',
- 'chk.cBid':'Compatibilidad de Bundle ID','chk.cBidOk':'Permitido por el perfil ({appId})',
- 'chk.cBidFail':'Bloqueado por el perfil (permite {appId})','chk.cBidNone':'El perfil no incluye application-identifier',
  'chk.fCn':'Nombre común','chk.fType':'Tipo de certificado','chk.fOrg':'Organización','chk.fTeam':'Team ID',
  'chk.fIssuer':'Emisor','chk.fSerial':'Número de serie','chk.fKey':'Clave pública','chk.fSha1':'SHA-1 (toca para copiar)',
  'chk.fSha256':'SHA-256 (toca para copiar)','chk.fOcsp':'Servidor OCSP',
@@ -2494,16 +2462,6 @@ async function parseFullProfile(bytes){
   };
 }
 
-function profileAllowsBid(appId, team, bid){
-  if (!appId) return null;
-  const teamPrefix = team ? team + '.' : '';
-  const profileBid = teamPrefix && appId.startsWith(teamPrefix)
-    ? appId.slice(teamPrefix.length)
-    : appId.replace(/^[A-Z0-9]{10}\./, '');
-  const wildcardPrefix = profileBid === '*' ? '' : profileBid.endsWith('.*') ? profileBid.slice(0, -1) : null;
-  return wildcardPrefix === null ? bid === profileBid : bid.startsWith(wildcardPrefix);
-}
-
 /* ---------- UI del verificador ---------- */
 function renderChkAssets(){
   const rows = [];
@@ -2816,21 +2774,6 @@ function renderCheckResult(res){
           checks.push({ k:'bad', t:tt('chk.cMatch'), d:tt('chk.cMatchFail') });
         }
       }
-      const qUdid = (res.testUdid || '').trim().toLowerCase();
-      if (qUdid){
-        if (prof.allDevices) checks.push({ k:'ok', t:tt('chk.cUdid'), d:tt('chk.cUdidAll') });
-        else if (!prof.devices.length) checks.push({ k:'warn', t:tt('chk.cUdid'), d:tt('chk.cUdidNone').replace('{type}', tt(prof.kindKey)) });
-        else if (prof.devices.some(u => u.toLowerCase() === qUdid)) checks.push({ k:'ok', t:tt('chk.cUdid'), d:tt('chk.cUdidOk').replace('{n}', prof.devices.length) });
-        else { hasWarn = true; checks.push({ k:'bad', t:tt('chk.cUdid'), d:tt('chk.cUdidMiss').replace('{n}', prof.devices.length) }); }
-      }
-      const qBid = (res.testBid || '').trim();
-      if (qBid){
-        const team = prof.teamIds[0] || '';
-        const allowed = profileAllowsBid(prof.appId, team, qBid);
-        if (allowed === null) checks.push({ k:'warn', t:tt('chk.cBid'), d:tt('chk.cBidNone') });
-        else if (allowed) checks.push({ k:'ok', t:tt('chk.cBid'), d:tt('chk.cBidOk').replace('{appId}', prof.appId) });
-        else { hasWarn = true; checks.push({ k:'bad', t:tt('chk.cBid'), d:tt('chk.cBidFail').replace('{appId}', prof.appId) }); }
-      }
     }
   }
 
@@ -2916,11 +2859,10 @@ function renderCheckResult(res){
   let profCardHtml = '';
   if (prof){
     const entKeys = Object.keys(prof.entitlements || {});
-    const qUdid = (res.testUdid || '').trim().toLowerCase();
     const udidsHtml = prof.devices.length ? `
       <details class="adv" style="margin-top:12px;margin-bottom:0">
         <summary><span class="t">${tt('chk.showUdids').replace('{n}', prof.devices.length)}</span><svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="inner"><div class="chk-udids">${prof.devices.map(u => `<div class="${qUdid && u.toLowerCase() === qUdid ? 'hit' : ''}">${esc(u)}</div>`).join('')}</div></div>
+        <div class="inner"><div class="chk-udids">${prof.devices.map(u => `<div>${esc(u)}</div>`).join('')}</div></div>
       </details>` : '';
 
     profCardHtml = `
@@ -3005,7 +2947,7 @@ function renderCheckResult(res){
   el('chkReset').onclick = () => {
     CHK.p12 = null; CHK.p12Name = ''; CHK.prov = null; CHK.provName = ''; CHK.last = null;
     clearChkZipBox();
-    el('chkP12Pw').value = ''; el('chkUdid').value = ''; el('chkBid').value = '';
+    el('chkP12Pw').value = '';
     renderChkAssets(); updateChkHint(); renderCheckResult(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -3023,8 +2965,7 @@ el('chkGo').addEventListener('click', async () => {
     hasP12: Boolean(CHK.p12),
     hasProv: Boolean(CHK.prov),
     p12Err: '', p12Detail: '', keyMatch: 'no_key', keyAlg: '',
-    provErr: '', prof: null, cert: null, extraCerts: [], ocsp: null,
-    testUdid: el('chkUdid').value, testBid: el('chkBid').value
+    provErr: '', prof: null, cert: null, extraCerts: [], ocsp: null
   };
 
   try {
