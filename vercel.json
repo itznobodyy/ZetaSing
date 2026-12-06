@@ -1,5 +1,15 @@
 {
+  "trailingSlash": false,
   "functions": {
     "api/*.js": { "maxDuration": 60 }
-  }
+  },
+  "rewrites": [
+    { "source": "/esign", "destination": "/index.html" },
+    { "source": "/ksign", "destination": "/index.html" },
+    { "source": "/sign", "destination": "/index.html" },
+    { "source": "/check", "destination": "/index.html" },
+    { "source": "/dns", "destination": "/index.html" },
+    { "source": "/certs", "destination": "/index.html" },
+    { "source": "/guia", "destination": "/index.html" }
+  ]
 }
